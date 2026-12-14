@@ -1,0 +1,132 @@
+<settings>
+    <setting propertyKey="@Properties.AccentColor" title="@Strings.SAccent">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.ColorLime</listEntry>
+            <listEntry value="1">@Strings.ColorCyan</listEntry>
+            <listEntry value="2">@Strings.ColorMagenta</listEntry>
+            <listEntry value="3">@Strings.ColorOrange</listEntry>
+            <listEntry value="4">@Strings.ColorViolet</listEntry>
+            <listEntry value="5">@Strings.ColorGrass</listEntry>
+            <listEntry value="6">@Strings.ColorWhite</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.SecondColor" title="@Strings.SSecond">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.ColorLime</listEntry>
+            <listEntry value="1">@Strings.ColorCyan</listEntry>
+            <listEntry value="2">@Strings.ColorMagenta</listEntry>
+            <listEntry value="3">@Strings.ColorOrange</listEntry>
+            <listEntry value="4">@Strings.ColorViolet</listEntry>
+            <listEntry value="5">@Strings.ColorGrass</listEntry>
+            <listEntry value="6">@Strings.ColorWhite</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.BgStyle" title="@Strings.SBg">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.BgBlack</listEntry>
+            <listEntry value="1">@Strings.BgInk</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.TimeFontStyle" title="@Strings.SFont">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FontMchi</listEntry>
+            <listEntry value="1">@Strings.FontSystem</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.LeftRing" title="@Strings.SLeftRing">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.ROff</listEntry>
+            <listEntry value="1">@Strings.RSteps</listEntry>
+            <listEntry value="2">@Strings.RBodyBattery</listEntry>
+            <listEntry value="3">@Strings.RBattery</listEntry>
+            <listEntry value="4">@Strings.RActiveMin</listEntry>
+            <listEntry value="5">@Strings.RFloors</listEntry>
+            <listEntry value="6">@Strings.RStress</listEntry>
+            <listEntry value="7">@Strings.RMchi</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.RightRing" title="@Strings.SRightRing">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.ROff</listEntry>
+            <listEntry value="1">@Strings.RSteps</listEntry>
+            <listEntry value="2">@Strings.RBodyBattery</listEntry>
+            <listEntry value="3">@Strings.RBattery</listEntry>
+            <listEntry value="4">@Strings.RActiveMin</listEntry>
+            <listEntry value="5">@Strings.RFloors</listEntry>
+            <listEntry value="6">@Strings.RStress</listEntry>
+            <listEntry value="7">@Strings.RMchi</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Field1" title="@Strings.SField1">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FOff</listEntry>
+            <listEntry value="1">@Strings.FHr</listEntry>
+            <listEntry value="2">@Strings.FSteps</listEntry>
+            <listEntry value="3">@Strings.FCalories</listEntry>
+            <listEntry value="4">@Strings.FBodyBattery</listEntry>
+            <listEntry value="5">@Strings.FStress</listEntry>
+            <listEntry value="6">@Strings.FBattery</listEntry>
+            <listEntry value="7">@Strings.FDistance</listEntry>
+            <listEntry value="8">@Strings.FFloors</listEntry>
+            <listEntry value="9">@Strings.FActiveMin</listEntry>
+            <listEntry value="10">@Strings.FRecovery</listEntry>
+            <listEntry value="11">@Strings.FTemperature</listEntry>
+            <listEntry value="12">@Strings.FNotifications</listEntry>
+            <listEntry value="13">@Strings.FMchi</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Field2" title="@Strings.SField2">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FOff</listEntry>
+            <listEntry value="1">@Strings.FHr</listEntry>
+            <listEntry value="2">@Strings.FSteps</listEntry>
+            <listEntry value="3">@Strings.FCalories</listEntry>
+            <listEntry value="4">@Strings.FBodyBattery</listEntry>
+            <listEntry value="5">@Strings.FStress</listEntry>
+            <listEntry value="6">@Strings.FBattery</listEntry>
+            <listEntry value="7">@Strings.FDistance</listEntry>
+            <listEntry value="8">@Strings.FFloors</listEntry>
+            <listEntry value="9">@Strings.FActiveMin</listEntry>
+            <listEntry value="10">@Strings.FRecovery</listEntry>
+            <listEntry value="11">@Strings.FTemperature</listEntry>
+            <listEntry value="12">@Strings.FNotifications</listEntry>
+            <listEntry value="13">@Strings.FMchi</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Field3" title="@Strings.SField3">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FOff</listEntry>
+            <listEntry value="1">@Strings.FHr</listEntry>
+            <listEntry value="2">@Strings.FSteps</listEntry>
+            <listEntry value="3">@Strings.FCalories</listEntry>
+            <listEntry value="4">@Strings.FBodyBattery</listEntry>
+            <listEntry value="5">@Strings.FStress</listEntry>
+            <listEntry value="6">@Strings.FBattery</listEntry>
+            <listEntry value="7">@Strings.FDistance</listEntry>
+            <listEntry value="8">@Strings.FFloors</listEntry>
+            <listEntry value="9">@Strings.FActiveMin</listEntry>
+            <listEntry value="10">@Strings.FRecovery</listEntry>
+            <listEntry value="11">@Strings.FTemperature</listEntry>
+            <listEntry value="12">@Strings.FNotifications</listEntry>
+            <listEntry value="13">@Strings.FMchi</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.ShowSeconds" title="@Strings.SSeconds">
+        <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.ShowTicks" title="@Strings.STicks">
+        <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.ShowLogo" title="@Strings.SLogo">
+        <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.ShowFeed" title="@Strings.SFeed">
+        <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.MchiFeedUrl" title="@Strings.SFeedUrl" prompt="@Strings.SFeedUrlPrompt">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.MchiToken" title="@Strings.SToken" prompt="@Strings.STokenPrompt">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+</settings>

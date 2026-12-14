@@ -1,0 +1,17 @@
+# Сборка
+bin/
+gen/
+*.prg
+*.prg.debug.xml
+*.iq
+
+# Ключ разработчика — личный, в репозиторий не кладём
+*.der
+*.pem
+developer_key*
+
+# Редакторы и ОС
+.vscode/*.log
+.DS_Store
+Thumbs.db
+__pycache__/
