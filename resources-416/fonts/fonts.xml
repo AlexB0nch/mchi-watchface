@@ -1,4 +1,5 @@
 <fonts>
-    <!-- Цифры времени: Unbounded Bold (шрифт mchi.site). Пересобрать: tools/make_font.py -->
+    <!-- Цифры времени и недели: Unbounded Bold (шрифт mchi.site). Пересобрать: tools/make_font.py -->
     <font id="TimeFont" filename="time.fnt" antialias="true" filter="0123456789"/>
+    <font id="NumFont" filename="num.fnt" antialias="true" filter="0123456789"/>
 </fonts>

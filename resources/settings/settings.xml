@@ -10,7 +10,7 @@
             <listEntry value="6">@Strings.ColorWhite</listEntry>
         </settingConfig>
     </setting>
-    <setting propertyKey="@Properties.SecondColor" title="@Strings.SSecond">
+    <setting propertyKey="@Properties.RoadColor" title="@Strings.SRoad">
         <settingConfig type="list">
             <listEntry value="0">@Strings.ColorLime</listEntry>
             <listEntry value="1">@Strings.ColorCyan</listEntry>
@@ -31,39 +31,6 @@
         <settingConfig type="list">
             <listEntry value="0">@Strings.FontMchi</listEntry>
             <listEntry value="1">@Strings.FontSystem</listEntry>
-        </settingConfig>
-    </setting>
-    <setting propertyKey="@Properties.TopStyle" title="@Strings.STop">
-        <settingConfig type="list">
-            <listEntry value="0">@Strings.TopChips</listEntry>
-            <listEntry value="1">@Strings.TopLogo</listEntry>
-            <listEntry value="2">@Strings.TopNone</listEntry>
-        </settingConfig>
-    </setting>
-    <setting propertyKey="@Properties.LeftRing" title="@Strings.SLeftRing">
-        <settingConfig type="list">
-            <listEntry value="0">@Strings.ROff</listEntry>
-            <listEntry value="1">@Strings.RSteps</listEntry>
-            <listEntry value="2">@Strings.RBodyBattery</listEntry>
-            <listEntry value="3">@Strings.RBattery</listEntry>
-            <listEntry value="4">@Strings.RActiveMin</listEntry>
-            <listEntry value="5">@Strings.RFloors</listEntry>
-            <listEntry value="6">@Strings.RStress</listEntry>
-            <listEntry value="7">@Strings.RMchi</listEntry>
-            <listEntry value="8">@Strings.RWeekKm</listEntry>
-        </settingConfig>
-    </setting>
-    <setting propertyKey="@Properties.RightRing" title="@Strings.SRightRing">
-        <settingConfig type="list">
-            <listEntry value="0">@Strings.ROff</listEntry>
-            <listEntry value="1">@Strings.RSteps</listEntry>
-            <listEntry value="2">@Strings.RBodyBattery</listEntry>
-            <listEntry value="3">@Strings.RBattery</listEntry>
-            <listEntry value="4">@Strings.RActiveMin</listEntry>
-            <listEntry value="5">@Strings.RFloors</listEntry>
-            <listEntry value="6">@Strings.RStress</listEntry>
-            <listEntry value="7">@Strings.RMchi</listEntry>
-            <listEntry value="8">@Strings.RWeekKm</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.Field1" title="@Strings.SField1">
@@ -110,7 +77,7 @@
             <listEntry value="17">@Strings.FLastScore</listEntry>
         </settingConfig>
     </setting>
-    <setting propertyKey="@Properties.Field3" title="@Strings.SField3">
+    <setting propertyKey="@Properties.Row1" title="@Strings.SRow1">
         <settingConfig type="list">
             <listEntry value="0">@Strings.FOff</listEntry>
             <listEntry value="1">@Strings.FHr</listEntry>
@@ -132,7 +99,7 @@
             <listEntry value="17">@Strings.FLastScore</listEntry>
         </settingConfig>
     </setting>
-    <setting propertyKey="@Properties.Field4" title="@Strings.SField4">
+    <setting propertyKey="@Properties.Row2" title="@Strings.SRow2">
         <settingConfig type="list">
             <listEntry value="0">@Strings.FOff</listEntry>
             <listEntry value="1">@Strings.FHr</listEntry>
@@ -158,12 +125,6 @@
         <settingConfig type="boolean"/>
     </setting>
     <setting propertyKey="@Properties.ShowElephant" title="@Strings.SElephant">
-        <settingConfig type="boolean"/>
-    </setting>
-    <setting propertyKey="@Properties.ShowToday" title="@Strings.SToday">
-        <settingConfig type="boolean"/>
-    </setting>
-    <setting propertyKey="@Properties.ShowTicks" title="@Strings.STicks">
         <settingConfig type="boolean"/>
     </setting>
     <setting propertyKey="@Properties.DemoData" title="@Strings.SDemo">
