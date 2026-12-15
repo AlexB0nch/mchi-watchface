@@ -1,4 +1,11 @@
 <settings>
+    <setting propertyKey="@Properties.Language" title="@Strings.SLanguage">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.LangAuto</listEntry>
+            <listEntry value="1">@Strings.LangRu</listEntry>
+            <listEntry value="2">@Strings.LangEn</listEntry>
+        </settingConfig>
+    </setting>
     <setting propertyKey="@Properties.AccentColor" title="@Strings.SAccent">
         <settingConfig type="list">
             <listEntry value="0">@Strings.ColorLime</listEntry>
@@ -20,6 +27,9 @@
             <listEntry value="5">@Strings.ColorGrass</listEntry>
             <listEntry value="6">@Strings.ColorWhite</listEntry>
         </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Gradients" title="@Strings.SGradients">
+        <settingConfig type="boolean"/>
     </setting>
     <setting propertyKey="@Properties.BgStyle" title="@Strings.SBg">
         <settingConfig type="list">

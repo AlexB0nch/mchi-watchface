@@ -3,7 +3,7 @@ project.manifest = manifest.xml
 # Проверка типов: 0 = выкл, 1 = мягкая. Код написан без строгих аннотаций.
 project.typecheck = 0
 
-# Цифры времени (шрифт Unbounded) нарезаны под размер экрана каждой модели.
+# Цифры времени (шрифт Saira) нарезаны под размер экрана каждой модели.
 epix2.resourcePath = $(epix2.resourcePath);resources-416
 epix2pro42mm.resourcePath = $(epix2pro42mm.resourcePath);resources-390
 epix2pro47mm.resourcePath = $(epix2pro47mm.resourcePath);resources-416

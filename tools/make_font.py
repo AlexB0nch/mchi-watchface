@@ -5,9 +5,9 @@ Garmin не умеет TTF на часах, поэтому цифры време
 в картинку-атлас. Скрипт берёт любой TTF и делает шрифт нужной высоты.
 
 Пример:
-    python tools/make_font.py fonts/Unbounded-Bold.ttf 79 resources-416/fonts/time
-    python tools/make_font.py fonts/Unbounded-Bold.ttf 74 resources-390/fonts/time
-    python tools/make_font.py fonts/Unbounded-Bold.ttf 86 resources-454/fonts/time
+    python tools/make_font.py fonts/Saira-BlackItalic.ttf 96 resources-416/fonts/time
+    python tools/make_font.py fonts/Saira-BlackItalic.ttf 90 resources-390/fonts/time
+    python tools/make_font.py fonts/Saira-BlackItalic.ttf 105 resources-454/fonts/time
 
 Аргументы: путь к TTF, высота цифр в пикселях, путь вывода без расширения.
 Опционально --chars "0123456789" и --spacing 4.
@@ -52,23 +52,25 @@ def main() -> None:
     x = pad
     atlas_w = sum((b[2] - b[0]) + pad for b in boxes.values()) + pad
     atlas_h = line_h + pad * 2
-    atlas = Image.new("RGBA", (atlas_w, atlas_h), (255, 255, 255, 0))
     mask = Image.new("L", (atlas_w, atlas_h), 0)
     draw = ImageDraw.Draw(mask)
 
-    gap = round(size * 0.06) + args.spacing
     lines = []
     for ch, (l, t, r, b) in boxes.items():
         w, h = r - l, b - t
         y = pad + (t - top)
         draw.text((x - l, pad - top), ch, font=font, fill=255, anchor="ls")
+        # Родные отступы шрифта: у курсива соседние цифры частично заходят друг под друга.
+        advance = round(font.getlength(ch)) + args.spacing
         lines.append(
             f"char id={ord(ch)} x={x} y={y} width={w} height={h} "
-            f"xoffset=0 yoffset={t - top} xadvance={w + gap} page=0 chnl=15"
+            f"xoffset={l} yoffset={t - top} xadvance={advance} page=0 chnl=15"
         )
         x += w + pad
 
-    atlas.putalpha(mask)
+    # Белые цифры на чёрном фоне без прозрачности: сглаживание Garmin берёт из яркости,
+    # а прозрачность превращает в чёрно-белую маску с зубчатыми краями.
+    atlas = mask.convert("RGB")
     png_name = os.path.basename(args.out) + ".png"
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     atlas.save(args.out + ".png")

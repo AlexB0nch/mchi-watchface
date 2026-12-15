@@ -18,7 +18,7 @@ INK = (12, 10, 34, 255)      # #0C0A22 — фон mchi.site
 LIME = (198, 243, 43, 255)   # #C6F32B — акцент mchi.site
 
 # Ширина слоника под размер экрана
-ELEPHANT_WIDTH = {"390": 79, "416": 84, "454": 92}
+ELEPHANT_WIDTH = {"390": 72, "416": 77, "454": 84}
 
 
 def load(path: str) -> Image.Image:

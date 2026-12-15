@@ -58,7 +58,7 @@ class MchiRoad {
 
         var center = [_w / 2.0, _w / 2.0];
         _first = 0;
-        while (_first < COUNT - 2 && dist(_pts[_first], center) > _w * 0.44) {
+        while (_first < COUNT - 2 && dist(_pts[_first], center) > _w * 0.46) {
             _first++;
         }
         _last = COUNT - 1;
@@ -82,20 +82,53 @@ class MchiRoad {
         return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
     }
 
+    // Фон. Сначала панель на весь экран, потом левая половина поверх неё до середины дороги.
+    function drawBackground(dc, bg, panel, gradient, panelTo) {
+        if (!gradient) {
+            dc.setColor(Graphics.COLOR_TRANSPARENT, bg);
+            dc.clear();
+            var poly = _pts.slice(0, null);
+            poly.add([_w, 0]);
+            poly.add([_w, _w]);
+            dc.setColor(panel, Graphics.COLOR_TRANSPARENT);
+            dc.fillPolygon(poly);
+            return;
+        }
+
+        // Панель: широкие диагональные полосы от левого верхнего угла к правому нижнему.
+        var steps = 72;
+        var size = _w * 1.0;
+        dc.setPenWidth(_w * 1.4143 / steps + 3);
+        for (var k = 0; k <= steps; k++) {
+            var t = k.toFloat() / steps;
+            var d = 2 * size * t;
+            dc.setColor(MchiColor.mix(panel, panelTo, t * t * (3 - 2 * t)), Graphics.COLOR_TRANSPARENT);
+            dc.drawLine(d, 0, 0, d);
+        }
+
+        // Левая половина: горизонтальные полоски по 2 пикселя до середины дороги.
+        var i = COUNT - 1;
+        for (var y = 0; y < _w; y += 2) {
+            while (i > 0 && _pts[i - 1][1] <= y) {
+                i--;
+            }
+            var x = _pts[i][0];
+            if (i > 0) {
+                var a = _pts[i];
+                var b = _pts[i - 1];
+                x = a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]);
+            }
+            dc.setColor(MchiColor.stops(MchiTheme.LEFT_STOPS, y.toFloat() / _w), Graphics.COLOR_TRANSPARENT);
+            dc.fillRectangle(0, y, x, 2);
+        }
+    }
+
+    // Дорога со слоником поверх фона и цифр времени.
     // frac — доля пройденного, 0..1. elephant может быть null.
-    function draw(dc, frac, bg, panel, done, elephant) {
-        dc.setColor(Graphics.COLOR_TRANSPARENT, bg);
-        dc.clear();
-
-        var poly = _pts.slice(0, null);
-        poly.add([_w, 0]);
-        poly.add([_w, _w]);
-        dc.setColor(panel, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(poly);
-
+    function drawRoad(dc, frac, done, doneTo, elephant) {
         var width = _w * MchiTheme.ROAD_WIDTH;
-        stroke(dc, COUNT - 1, null, width + _w * MchiTheme.ROAD_EDGE * 2, bg);
-        stroke(dc, COUNT - 1, null, width, MchiTheme.INK_700);
+        stroke(dc, 0, COUNT - 1, null, width + _w * MchiTheme.ROAD_EDGE * 2, Graphics.COLOR_BLACK);
+        stroke(dc, 0, COUNT - 1, null, width, MchiTheme.INK_700);
 
         var pos = _first + (_last - _first) * frac;
         var i = Math.floor(pos).toNumber();
@@ -104,7 +137,15 @@ class MchiRoad {
         }
         var here = between(_pts[i], _pts[i + 1], pos - i);
         if (frac > 0) {
-            stroke(dc, i, here, width, done);
+            stroke(dc, 0, i, here, width, done);
+            if (doneTo != null) {
+                // Перелив вдоль пройденного пути: короткие куски поверх сплошной полосы.
+                for (var k = 0; k < i; k += 2) {
+                    var last = k + 3 >= i;
+                    stroke(dc, k, last ? i : k + 3, last ? here : null, width,
+                        MchiColor.mix(done, doneTo, k.toFloat() / i));
+                }
+            }
         }
 
         // Прерывистая разметка
@@ -120,11 +161,11 @@ class MchiRoad {
         }
     }
 
-    // Полоса шириной width по точкам 0..to и дальше до tail (если он есть).
+    // Полоса шириной width по точкам start..to и дальше до tail (если он есть).
     // Рисуется многоугольниками: у толстых линий Garmin края получаются зубчатыми.
-    private function stroke(dc, to, tail, width, color) {
-        var line = _pts.slice(0, to + 1);
-        if (tail != null && dist(line[to], tail) > 0.5) {
+    private function stroke(dc, start, to, tail, width, color) {
+        var line = _pts.slice(start, to + 1);
+        if (tail != null && dist(_pts[to], tail) > 0.5) {
             line.add(tail);
         }
         var n = line.size();

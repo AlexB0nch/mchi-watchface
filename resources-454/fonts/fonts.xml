@@ -1,5 +1,5 @@
 <fonts>
-    <!-- Цифры времени и недели: Unbounded Bold (шрифт mchi.site). Пересобрать: tools/make_font.py -->
+    <!-- Цифры времени: Saira Black Italic, в Always On более тонкий SemiBold Italic. Пересобрать: tools/make_font.py -->
     <font id="TimeFont" filename="time.fnt" antialias="true" filter="0123456789"/>
-    <font id="NumFont" filename="num.fnt" antialias="true" filter="0123456789"/>
+    <font id="AodFont" filename="aod.fnt" antialias="true" filter="0123456789:"/>
 </fonts>
