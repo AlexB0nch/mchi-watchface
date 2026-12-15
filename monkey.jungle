@@ -6,5 +6,5 @@ project.typecheck = 0
 # Цифры времени (шрифт Unbounded) нарезаны под размер экрана каждой модели.
 epix2.resourcePath = $(epix2.resourcePath);resources-416
 epix2pro42mm.resourcePath = $(epix2pro42mm.resourcePath);resources-390
-epix2pro47mm.resourcePath = $(epix2pro47mm.resourcePath);resources-454
+epix2pro47mm.resourcePath = $(epix2pro47mm.resourcePath);resources-416
 epix2pro51mm.resourcePath = $(epix2pro51mm.resourcePath);resources-454

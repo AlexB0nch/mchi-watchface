@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170" width="440" height="340">
+  <!-- Слоник МЧИ: слишком медленный, чтобы победить, слишком упрямый, чтобы бросить -->
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9670FF"/>
+      <stop offset="1" stop-color="#6A3CF0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- линии скорости -->
+  <g stroke="#C6F32B" stroke-width="5" stroke-linecap="round">
+    <line x1="8" y1="62" x2="34" y2="62"/>
+    <line x1="2" y1="80" x2="24" y2="80"/>
+    <line x1="12" y1="98" x2="30" y2="98"/>
+  </g>
+
+  <!-- дальние ноги (темнее) -->
+  <g stroke="#5527D9" stroke-width="19" stroke-linecap="round">
+    <line x1="74" y1="104" x2="58" y2="132"/>
+    <line x1="136" y1="104" x2="124" y2="134"/>
+  </g>
+  <!-- дальние кроссовки -->
+  <g>
+    <rect x="42" y="128" width="27" height="13" rx="6.5" fill="#A5CE18"/>
+    <rect x="108" y="130" width="27" height="13" rx="6.5" fill="#A5CE18"/>
+  </g>
+
+  <!-- хвост -->
+  <path d="M48 76 C36 70 32 84 24 80" fill="none" stroke="#7B4DFF" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="23" cy="80" r="4.5" fill="#5527D9"/>
+
+  <!-- тело -->
+  <ellipse cx="100" cy="84" rx="56" ry="38" fill="url(#body)"/>
+
+  <!-- ближние ноги -->
+  <g stroke="#7B4DFF" stroke-width="20" stroke-linecap="round">
+    <line x1="88" y1="104" x2="102" y2="132"/>
+    <line x1="146" y1="100" x2="166" y2="124"/>
+  </g>
+  <!-- ближние кроссовки с подошвой -->
+  <g>
+    <rect x="94" y="127" width="30" height="14" rx="7" fill="#C6F32B"/>
+    <rect x="94" y="137" width="30" height="4" rx="2" fill="#FFFFFF"/>
+    <rect x="160" y="118" width="30" height="14" rx="7" fill="#C6F32B" transform="rotate(-18 175 125)"/>
+    <rect x="160" y="128" width="30" height="4" rx="2" fill="#FFFFFF" transform="rotate(-18 175 125)"/>
+  </g>
+
+  <!-- голова -->
+  <circle cx="158" cy="58" r="33" fill="#8A5CFF"/>
+  <!-- ухо -->
+  <path d="M140 34 C116 30 108 58 118 76 C126 90 144 84 146 70 Z" fill="#5527D9"/>
+  <path d="M136 42 C122 42 118 60 124 70 C130 78 140 74 140 64 Z" fill="#FF2D8A" opacity=".55"/>
+
+  <!-- хобот вверх: «не сдаюсь» -->
+  <path d="M184 66 C200 64 206 48 200 34" fill="none" stroke="#8A5CFF" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="200" cy="32" r="8.5" fill="#8A5CFF"/>
+  <!-- бивень -->
+  <path d="M180 76 C186 82 194 82 198 76" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- повязка на голову с развевающимися концами -->
+  <path d="M126 42 C146 28 172 28 188 40" fill="none" stroke="#C6F32B" stroke-width="8" stroke-linecap="round"/>
+  <path d="M126 40 C116 30 106 32 96 24" fill="none" stroke="#C6F32B" stroke-width="5" stroke-linecap="round"/>
+  <path d="M126 42 C114 40 104 44 92 40" fill="none" stroke="#C6F32B" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- глаз: прищур упрямства -->
+  <circle cx="168" cy="56" r="5" fill="#0C0A22"/>
+  <circle cx="170" cy="54" r="1.7" fill="#FFFFFF"/>
+  <path d="M160 46 L176 49" stroke="#0C0A22" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- щека -->
+  <ellipse cx="176" cy="70" rx="6" ry="3.5" fill="#FF2D8A" opacity=".5"/>
+</svg>

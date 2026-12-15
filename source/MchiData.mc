@@ -76,6 +76,17 @@ module MchiData {
         return t.format("%d") + "°";
     }
 
+    // 12345 -> "12.3k", чтобы число помещалось сбоку от времени.
+    function compact(n) {
+        if (n == null) {
+            return null;
+        }
+        if (n >= 10000) {
+            return (n / 1000.0).format("%.1f") + "k";
+        }
+        return n.toString();
+    }
+
     // Доля выполнения цели 0..1.
     function ratio(value, goal) {
         if (value == null || goal == null || goal <= 0) {

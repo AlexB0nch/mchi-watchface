@@ -39,15 +39,35 @@ class MchiFeedService extends System.ServiceDelegate {
         );
     }
 
+    // Ответ сервера раскладывается в плоский словарь с короткими ключами,
+    // который циферблат читает из Application.Storage["mchi"].
     function onResponse(code, data) {
         var out = { "code" => code, "ts" => Time.now().value() };
         if (code == 200 && data instanceof Dictionary) {
-            out["title"] = clip(data["title"], 28);
-            out["subtitle"] = clip(data["subtitle"], 32);
-            var r = data["readiness"];
-            if (r instanceof Number || r instanceof Float) {
-                out["readiness"] = r.toNumber();
+            // Тренировка дня: {"today": {...}} или по-старому title/subtitle в корне.
+            var today = data["today"];
+            if (!(today instanceof Dictionary)) {
+                today = data;
             }
+            out["title"] = clip(today["title"], 28);
+            out["subtitle"] = clip(today["subtitle"], 32);
+            out["done"] = today["done"] == true;
+            out["rest"] = today["rest"] == true;
+
+            var week = data["week"];
+            if (week instanceof Dictionary) {
+                out["wkDone"] = num(week["done_km"]);
+                out["wkPlan"] = num(week["plan_km"]);
+                out["wkIdx"] = num(week["index"]);
+                out["wkTotal"] = num(week["total"]);
+            }
+
+            out["next"] = clip(data["next_week"], 12);
+            out["iv"] = clip(data["intervals"], 8);
+            out["gm"] = clip(data["garmin"], 8);
+            out["score"] = num(data["last_score"]);
+            out["race"] = num(data["race_days"]);
+            out["readiness"] = num(data["readiness"]);
         }
         Background.exit(out);
     }
@@ -58,5 +78,12 @@ class MchiFeedService extends System.ServiceDelegate {
             return null;
         }
         return v.length() > max ? v.substring(0, max) : v;
+    }
+
+    function num(v) {
+        if (v instanceof Number || v instanceof Float || v instanceof Double || v instanceof Long) {
+            return v.toFloat();
+        }
+        return null;
     }
 }

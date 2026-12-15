@@ -1,0 +1,4 @@
+<drawables>
+    <!-- Слоник МЧИ на дорожке недели. Пересобрать: python tools/make_images.py -->
+    <bitmap id="Elephant" filename="elephant.png"/>
+</drawables>

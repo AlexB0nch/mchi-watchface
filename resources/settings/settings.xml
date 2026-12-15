@@ -33,6 +33,13 @@
             <listEntry value="1">@Strings.FontSystem</listEntry>
         </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.TopStyle" title="@Strings.STop">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.TopChips</listEntry>
+            <listEntry value="1">@Strings.TopLogo</listEntry>
+            <listEntry value="2">@Strings.TopNone</listEntry>
+        </settingConfig>
+    </setting>
     <setting propertyKey="@Properties.LeftRing" title="@Strings.SLeftRing">
         <settingConfig type="list">
             <listEntry value="0">@Strings.ROff</listEntry>
@@ -43,6 +50,7 @@
             <listEntry value="5">@Strings.RFloors</listEntry>
             <listEntry value="6">@Strings.RStress</listEntry>
             <listEntry value="7">@Strings.RMchi</listEntry>
+            <listEntry value="8">@Strings.RWeekKm</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.RightRing" title="@Strings.SRightRing">
@@ -55,6 +63,7 @@
             <listEntry value="5">@Strings.RFloors</listEntry>
             <listEntry value="6">@Strings.RStress</listEntry>
             <listEntry value="7">@Strings.RMchi</listEntry>
+            <listEntry value="8">@Strings.RWeekKm</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.Field1" title="@Strings.SField1">
@@ -73,6 +82,10 @@
             <listEntry value="11">@Strings.FTemperature</listEntry>
             <listEntry value="12">@Strings.FNotifications</listEntry>
             <listEntry value="13">@Strings.FMchi</listEntry>
+            <listEntry value="14">@Strings.FSeconds</listEntry>
+            <listEntry value="15">@Strings.FWeekKm</listEntry>
+            <listEntry value="16">@Strings.FRaceDays</listEntry>
+            <listEntry value="17">@Strings.FLastScore</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.Field2" title="@Strings.SField2">
@@ -91,6 +104,10 @@
             <listEntry value="11">@Strings.FTemperature</listEntry>
             <listEntry value="12">@Strings.FNotifications</listEntry>
             <listEntry value="13">@Strings.FMchi</listEntry>
+            <listEntry value="14">@Strings.FSeconds</listEntry>
+            <listEntry value="15">@Strings.FWeekKm</listEntry>
+            <listEntry value="16">@Strings.FRaceDays</listEntry>
+            <listEntry value="17">@Strings.FLastScore</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.Field3" title="@Strings.SField3">
@@ -109,18 +126,47 @@
             <listEntry value="11">@Strings.FTemperature</listEntry>
             <listEntry value="12">@Strings.FNotifications</listEntry>
             <listEntry value="13">@Strings.FMchi</listEntry>
+            <listEntry value="14">@Strings.FSeconds</listEntry>
+            <listEntry value="15">@Strings.FWeekKm</listEntry>
+            <listEntry value="16">@Strings.FRaceDays</listEntry>
+            <listEntry value="17">@Strings.FLastScore</listEntry>
         </settingConfig>
     </setting>
-    <setting propertyKey="@Properties.ShowSeconds" title="@Strings.SSeconds">
+    <setting propertyKey="@Properties.Field4" title="@Strings.SField4">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FOff</listEntry>
+            <listEntry value="1">@Strings.FHr</listEntry>
+            <listEntry value="2">@Strings.FSteps</listEntry>
+            <listEntry value="3">@Strings.FCalories</listEntry>
+            <listEntry value="4">@Strings.FBodyBattery</listEntry>
+            <listEntry value="5">@Strings.FStress</listEntry>
+            <listEntry value="6">@Strings.FBattery</listEntry>
+            <listEntry value="7">@Strings.FDistance</listEntry>
+            <listEntry value="8">@Strings.FFloors</listEntry>
+            <listEntry value="9">@Strings.FActiveMin</listEntry>
+            <listEntry value="10">@Strings.FRecovery</listEntry>
+            <listEntry value="11">@Strings.FTemperature</listEntry>
+            <listEntry value="12">@Strings.FNotifications</listEntry>
+            <listEntry value="13">@Strings.FMchi</listEntry>
+            <listEntry value="14">@Strings.FSeconds</listEntry>
+            <listEntry value="15">@Strings.FWeekKm</listEntry>
+            <listEntry value="16">@Strings.FRaceDays</listEntry>
+            <listEntry value="17">@Strings.FLastScore</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.ShowSlogan" title="@Strings.SSlogan">
+        <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.ShowElephant" title="@Strings.SElephant">
+        <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.ShowToday" title="@Strings.SToday">
         <settingConfig type="boolean"/>
     </setting>
     <setting propertyKey="@Properties.ShowTicks" title="@Strings.STicks">
         <settingConfig type="boolean"/>
     </setting>
-    <setting propertyKey="@Properties.ShowLogo" title="@Strings.SLogo">
-        <settingConfig type="boolean"/>
-    </setting>
-    <setting propertyKey="@Properties.ShowFeed" title="@Strings.SFeed">
+    <setting propertyKey="@Properties.DemoData" title="@Strings.SDemo">
         <settingConfig type="boolean"/>
     </setting>
     <setting propertyKey="@Properties.MchiFeedUrl" title="@Strings.SFeedUrl" prompt="@Strings.SFeedUrlPrompt">
