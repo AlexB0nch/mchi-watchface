@@ -120,17 +120,36 @@ class MchiRoad {
         }
     }
 
-    // Толстая линия по точкам 0..to и дальше до tail (если он есть).
+    // Полоса шириной width по точкам 0..to и дальше до tail (если он есть).
+    // Рисуется многоугольниками: у толстых линий Garmin края получаются зубчатыми.
     private function stroke(dc, to, tail, width, color) {
+        var line = _pts.slice(0, to + 1);
+        if (tail != null && dist(line[to], tail) > 0.5) {
+            line.add(tail);
+        }
+        var n = line.size();
+        if (n < 2) {
+            return;
+        }
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(width);
-        for (var i = 0; i <= to; i++) {
-            var p = _pts[i];
-            var q = i < to ? _pts[i + 1] : tail;
-            dc.fillCircle(p[0], p[1], width / 2);
-            if (q != null) {
-                dc.drawLine(p[0], p[1], q[0], q[1]);
+        // В одном многоугольнике не больше 64 точек: по 25 с каждой стороны, с перекрытием.
+        for (var from = 0; from < n - 1; from += 23) {
+            var end = from + 24 < n - 1 ? from + 24 : n - 1;
+            var side = [];
+            var back = [];
+            for (var i = from; i <= end; i++) {
+                var a = line[i > 0 ? i - 1 : 0];
+                var b = line[i < n - 1 ? i + 1 : n - 1];
+                var len = dist(a, b);
+                var nx = -(b[1] - a[1]) / len * width / 2;
+                var ny = (b[0] - a[0]) / len * width / 2;
+                side.add([line[i][0] + nx, line[i][1] + ny]);
+                back.add([line[i][0] - nx, line[i][1] - ny]);
             }
+            for (var i = back.size() - 1; i >= 0; i--) {
+                side.add(back[i]);
+            }
+            dc.fillPolygon(side);
         }
     }
 
