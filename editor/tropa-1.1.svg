@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="416" viewBox="0 0 416 416"><defs><linearGradient id="gp" gradientUnits="userSpaceOnUse" x1="0.00" y1="0.00" x2="416.00" y2="416.00"><stop offset="0" stop-color="#c6f32b"/><stop offset="0.125" stop-color="#c0f230"/><stop offset="0.25" stop-color="#aef13d"/><stop offset="0.375" stop-color="#96ee50"/><stop offset="0.5" stop-color="#7beb66"/><stop offset="0.625" stop-color="#5fe87b"/><stop offset="0.75" stop-color="#47e68e"/><stop offset="0.875" stop-color="#35e49b"/><stop offset="1" stop-color="#2fe3a0"/></linearGradient><linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="0.00" y1="0.00" x2="0.00" y2="416.00"><stop offset="0" stop-color="#2A1470"/><stop offset="0.34" stop-color="#05030F"/><stop offset="0.66" stop-color="#02060A"/><stop offset="1" stop-color="#06404A"/></linearGradient><linearGradient id="gr" gradientUnits="userSpaceOnUse" x1="94.85" y1="449.28" x2="213.00" y2="206.05"><stop offset="0" stop-color="#FF6B1A"/><stop offset="1" stop-color="#FFC93D"/></linearGradient></defs>
+<g id="background">
+<rect width="416" height="416" fill="url(#gp)"/>
+<path d="M94.8 449.3L100.5 442.3L106.1 435.2L111.7 428.1L117.3 421.1L122.9 414.1L128.6 407.0L134.3 400.1L140.1 393.2L145.9 386.3L151.8 379.5L158.0 373.0L164.6 366.8L171.4 360.9L178.2 355.0L185.1 349.2L191.9 343.3L198.5 337.2L204.8 330.7L210.5 323.7L215.2 316.1L218.5 307.7L220.4 298.9L220.8 289.9L220.4 280.9L219.3 272.0L217.9 263.1L216.3 254.2L214.9 245.3L213.8 236.4L213.4 227.4L213.3 218.4L213.1 209.4L212.9 200.4L212.8 191.4L213.2 182.4L213.9 173.4L215.3 164.5L217.2 155.7L220.2 147.2L223.9 139.0L228.2 131.1L232.7 123.3L237.3 115.5L241.6 107.6L245.7 99.6L249.2 91.3L252.1 82.8L254.4 74.1L256.2 65.2L257.8 56.4L259.2 47.5L260.4 38.5L261.5 29.6L262.6 20.6L263.6 11.7L264.5 2.7L265.5 -6.2L266.4 -15.2L267.5 -24.1L0 0L0 416Z" fill="url(#gl)"/></g>
+<g id="hours">
+<text x="210.08" y="199.51" font-family="Saira Black" font-style="italic" font-size="133.79" fill="#FFFFFF" text-anchor="end">12</text></g>
+<g id="minutes">
+<text x="210.08" y="301.02" font-family="Saira Black" font-style="italic" font-size="133.79" fill="#C6F32B" text-anchor="end">09</text></g>
+<g id="road">
+<path d="M94.8 449.3L100.5 442.3L106.1 435.2L111.7 428.1L117.3 421.1L122.9 414.1L128.6 407.0L134.3 400.1L140.1 393.2L145.9 386.3L151.8 379.5L158.0 373.0L164.6 366.8L171.4 360.9L178.2 355.0L185.1 349.2L191.9 343.3L198.5 337.2L204.8 330.7L210.5 323.7L215.2 316.1L218.5 307.7L220.4 298.9L220.8 289.9L220.4 280.9L219.3 272.0L217.9 263.1L216.3 254.2L214.9 245.3L213.8 236.4L213.4 227.4L213.3 218.4L213.1 209.4L212.9 200.4L212.8 191.4L213.2 182.4L213.9 173.4L215.3 164.5L217.2 155.7L220.2 147.2L223.9 139.0L228.2 131.1L232.7 123.3L237.3 115.5L241.6 107.6L245.7 99.6L249.2 91.3L252.1 82.8L254.4 74.1L256.2 65.2L257.8 56.4L259.2 47.5L260.4 38.5L261.5 29.6L262.6 20.6L263.6 11.7L264.5 2.7L265.5 -6.2L266.4 -15.2L267.5 -24.1" fill="none" stroke="#000000" stroke-width="35.78"/>
+<path d="M94.8 449.3L100.5 442.3L106.1 435.2L111.7 428.1L117.3 421.1L122.9 414.1L128.6 407.0L134.3 400.1L140.1 393.2L145.9 386.3L151.8 379.5L158.0 373.0L164.6 366.8L171.4 360.9L178.2 355.0L185.1 349.2L191.9 343.3L198.5 337.2L204.8 330.7L210.5 323.7L215.2 316.1L218.5 307.7L220.4 298.9L220.8 289.9L220.4 280.9L219.3 272.0L217.9 263.1L216.3 254.2L214.9 245.3L213.8 236.4L213.4 227.4L213.3 218.4L213.1 209.4L212.9 200.4L212.8 191.4L213.2 182.4L213.9 173.4L215.3 164.5L217.2 155.7L220.2 147.2L223.9 139.0L228.2 131.1L232.7 123.3L237.3 115.5L241.6 107.6L245.7 99.6L249.2 91.3L252.1 82.8L254.4 74.1L256.2 65.2L257.8 56.4L259.2 47.5L260.4 38.5L261.5 29.6L262.6 20.6L263.6 11.7L264.5 2.7L265.5 -6.2L266.4 -15.2L267.5 -24.1" fill="none" stroke="#1C2452" stroke-width="25.79"/>
+<path d="M94.8 449.3L100.5 442.3L106.1 435.2L111.7 428.1L117.3 421.1L122.9 414.1L128.6 407.0L134.3 400.1L140.1 393.2L145.9 386.3L151.8 379.5L158.0 373.0L164.6 366.8L171.4 360.9L178.2 355.0L185.1 349.2L191.9 343.3L198.5 337.2L204.8 330.7L210.5 323.7L215.2 316.1L218.5 307.7L220.4 298.9L220.8 289.9L220.4 280.9L219.3 272.0L217.9 263.1L216.3 254.2L214.9 245.3L213.8 236.4L213.4 227.4L213.3 218.4L213.1 209.4L213.0 206.0" fill="none" stroke="url(#gr)" stroke-width="25.79"/>
+<path d="M94.8 449.3L100.5 442.3M106.1 435.2L111.7 428.1M117.3 421.1L122.9 414.1M128.6 407.0L134.3 400.1M140.1 393.2L145.9 386.3M151.8 379.5L158.0 373.0M164.6 366.8L171.4 360.9M178.2 355.0L185.1 349.2M191.9 343.3L198.5 337.2M204.8 330.7L210.5 323.7M215.2 316.1L218.5 307.7M220.4 298.9L220.8 289.9M220.4 280.9L219.3 272.0M217.9 263.1L216.3 254.2M214.9 245.3L213.8 236.4M213.4 227.4L213.3 218.4M213.1 209.4L212.9 200.4M212.8 191.4L213.2 182.4M213.9 173.4L215.3 164.5M217.2 155.7L220.2 147.2M223.9 139.0L228.2 131.1M232.7 123.3L237.3 115.5M241.6 107.6L245.7 99.6M249.2 91.3L252.1 82.8M254.4 74.1L256.2 65.2M257.8 56.4L259.2 47.5M260.4 38.5L261.5 29.6M262.6 20.6L263.6 11.7M264.5 2.7L265.5 -6.2M266.4 -15.2L267.5 -24.1" fill="none" stroke="#D8D8E6" stroke-width="2.00"/>
+<path d="M257.8 56.4L257.8 34.7" fill="none" stroke="#FFFFFF" stroke-width="3.00"/>
+<path d="M257.8 34.7L275.1 40.8L257.8 46.8Z" fill="#FFFFFF"/></g>
+<g id="elephant">
+<g transform="translate(213.00 206.05) rotate(-48.70) translate(0 15.81) scale(0.3667) translate(-105 -143)"><defs><linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9670FF"/><stop offset="1" stop-color="#6A3CF0"/></linearGradient></defs>
+<g stroke="#C6F32B" stroke-width="5" stroke-linecap="round"><line x1="8" y1="62" x2="34" y2="62"/><line x1="2" y1="80" x2="24" y2="80"/><line x1="12" y1="98" x2="30" y2="98"/></g>
+<g stroke="#5527D9" stroke-width="19" stroke-linecap="round"><line x1="74" y1="104" x2="58" y2="132"/><line x1="136" y1="104" x2="124" y2="134"/></g>
+<g>
+<rect x="42" y="128" width="27" height="13" rx="6.5" fill="#A5CE18"/>
+<rect x="108" y="130" width="27" height="13" rx="6.5" fill="#A5CE18"/></g>
+<path d="M48 76 C36 70 32 84 24 80" fill="none" stroke="#7B4DFF" stroke-width="5" stroke-linecap="round"/><circle cx="23" cy="80" r="4.5" fill="#5527D9"/><ellipse cx="100" cy="84" rx="56" ry="38" fill="url(#skin)"/>
+<g stroke="#7B4DFF" stroke-width="20" stroke-linecap="round"><line x1="88" y1="104" x2="102" y2="132"/><line x1="146" y1="100" x2="166" y2="124"/></g>
+<g>
+<rect x="94" y="127" width="30" height="14" rx="7" fill="#C6F32B"/>
+<rect x="94" y="137" width="30" height="4" rx="2" fill="#FFFFFF"/>
+<rect x="160" y="118" width="30" height="14" rx="7" fill="#C6F32B" transform="rotate(-18 175 125)"/>
+<rect x="160" y="128" width="30" height="4" rx="2" fill="#FFFFFF" transform="rotate(-18 175 125)"/></g><circle cx="158" cy="58" r="33" fill="#8A5CFF"/>
+<path d="M140 34 C116 30 108 58 118 76 C126 90 144 84 146 70 Z" fill="#5527D9"/>
+<path d="M136 42 C122 42 118 60 124 70 C130 78 140 74 140 64 Z" fill="#FF2D8A" opacity=".55"/>
+<path d="M184 66 C200 64 206 48 200 34" fill="none" stroke="#8A5CFF" stroke-width="15" stroke-linecap="round"/><circle cx="200" cy="32" r="8.5" fill="#8A5CFF"/>
+<path d="M180 76 C186 82 194 82 198 76" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M126 42 C146 28 172 28 188 40" fill="none" stroke="#C6F32B" stroke-width="8" stroke-linecap="round"/>
+<path d="M126 40 C116 30 106 32 96 24" fill="none" stroke="#C6F32B" stroke-width="5" stroke-linecap="round"/>
+<path d="M126 42 C114 40 104 44 92 40" fill="none" stroke="#C6F32B" stroke-width="5" stroke-linecap="round"/><circle cx="168" cy="56" r="5" fill="#0C0A22"/><circle cx="170" cy="54" r="1.7" fill="#FFFFFF"/>
+<path d="M160 46 L176 49" stroke="#0C0A22" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="176" cy="70" rx="6" ry="3.5" fill="#FF2D8A" opacity=".5"/></g></g>
+<g id="sloganTop">
+<text transform="translate(12.80 186.74) rotate(-83.78)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">С</text>
+<text transform="translate(13.80 179.02) rotate(-81.51)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Л</text>
+<text transform="translate(15.14 171.12) rotate(-79.17)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">И</text>
+<text transform="translate(17.14 161.89) rotate(-76.42)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Ш</text>
+<text transform="translate(19.50 153.03) rotate(-73.74)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">К</text>
+<text transform="translate(21.76 145.81) rotate(-71.54)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">О</text>
+<text transform="translate(24.74 137.49) rotate(-68.96)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">М</text>
+<text transform="translate(29.80 125.54) rotate(-65.17)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">М</text>
+<text transform="translate(33.40 118.17) rotate(-62.77)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Е</text>
+<text transform="translate(36.97 111.54) rotate(-60.58)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Д</text>
+<text transform="translate(41.25 104.32) rotate(-58.13)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Л</text>
+<text transform="translate(45.23 98.19) rotate(-56.00)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Е</text>
+<text transform="translate(49.39 92.25) rotate(-53.88)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Н</text>
+<text transform="translate(54.28 85.84) rotate(-51.53)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Н</text>
+<text transform="translate(60.06 78.90) rotate(-48.89)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Ы</text>
+<text transform="translate(66.12 72.27) rotate(-46.27)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Й</text>
+<text transform="translate(70.04 68.28) rotate(-44.64)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">,</text>
+<text transform="translate(76.33 62.34) rotate(-42.11)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Ч</text>
+<text transform="translate(81.97 57.43) rotate(-39.93)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Т</text>
+<text transform="translate(87.69 52.82) rotate(-37.79)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">О</text>
+<text transform="translate(93.67 48.37) rotate(-35.61)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Б</text>
+<text transform="translate(100.76 43.52) rotate(-33.10)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Ы</text>
+<text transform="translate(111.06 37.25) rotate(-29.59)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">П</text>
+<text transform="translate(118.09 33.44) rotate(-27.25)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">О</text>
+<text transform="translate(124.86 30.12) rotate(-25.05)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Б</text>
+<text transform="translate(131.08 27.34) rotate(-23.06)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Е</text>
+<text transform="translate(138.07 24.52) rotate(-20.86)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Д</text>
+<text transform="translate(145.87 21.74) rotate(-18.45)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">И</text>
+<text transform="translate(152.98 19.51) rotate(-16.27)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Т</text>
+<text transform="translate(159.86 17.64) rotate(-14.19)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Ь</text></g>
+<g id="sloganBottom">
+<text transform="translate(11.69 203.80) rotate(91.23)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">С</text>
+<text transform="translate(11.68 211.57) rotate(88.96)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Л</text>
+<text transform="translate(11.99 219.58) rotate(86.62)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">И</text>
+<text transform="translate(12.77 229.00) rotate(83.86)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Ш</text>
+<text transform="translate(13.97 238.08) rotate(81.19)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">К</text>
+<text transform="translate(15.27 245.54) rotate(78.98)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">О</text>
+<text transform="translate(17.15 254.17) rotate(76.40)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">М</text>
+<text transform="translate(20.22 265.38) rotate(73.01)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">У</text>
+<text transform="translate(22.59 272.64) rotate(70.78)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">П</text>
+<text transform="translate(25.29 279.92) rotate(68.51)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Р</text>
+<text transform="translate(28.04 286.53) rotate(66.42)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Я</text>
+<text transform="translate(31.56 294.17) rotate(63.97)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">М</text>
+<text transform="translate(36.17 303.02) rotate(61.06)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Ы</text>
+<text transform="translate(40.69 310.78) rotate(58.44)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Й</text>
+<text transform="translate(43.69 315.50) rotate(56.81)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">,</text>
+<text transform="translate(48.58 322.63) rotate(54.28)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Ч</text>
+<text transform="translate(53.07 328.62) rotate(52.10)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Т</text>
+<text transform="translate(57.68 334.33) rotate(49.96)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">О</text>
+<text transform="translate(62.59 339.95) rotate(47.78)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Б</text>
+<text transform="translate(68.50 346.18) rotate(45.27)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Ы</text>
+<text transform="translate(76.91 354.18) rotate(41.88)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Б</text>
+<text transform="translate(82.44 358.96) rotate(39.75)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Р</text>
+<text transform="translate(88.45 363.76) rotate(37.51)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">О</text>
+<text transform="translate(94.66 368.34) rotate(35.26)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">С</text>
+<text transform="translate(101.05 372.67) rotate(33.00)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">И</text>
+<text transform="translate(107.38 376.61) rotate(30.83)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Т</text>
+<text transform="translate(113.56 380.15) rotate(28.75)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Ь</text></g>
+<g id="weekday">
+<text x="172.22" y="61.99" font-family="Roboto Condensed" font-weight="700" font-size="25.56" fill="#FFFFFF" text-anchor="middle">ВТОРНИК</text></g>
+<g id="date">
+<text x="172.22" y="86.08" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#A9AECD" text-anchor="middle">15 ДЕКАБРЯ</text></g>
+<g id="pulse">
+<path fill="#FF2D8A" d="M79.02 335.30L70.43 326.11A5.39 5.39 0 0 1 79.02 319.72A5.39 5.39 0 0 1 87.61 326.11Z"/>
+<text x="93.16" y="334.05" font-family="Roboto Condensed" font-weight="700" font-size="25.56" fill="#FFFFFF" text-anchor="start">80</text></g>
+<g id="body">
+<path fill="#22E5D6" d="M141.7 314.3L132.6 327.3L138.9 327.3L136.9 336.3L146.1 323.3L139.7 323.3Z"/>
+<text x="153.48" y="334.05" font-family="Roboto Condensed" font-weight="700" font-size="25.56" fill="#FFFFFF" text-anchor="start">88</text></g>
+<g id="site">
+<text transform="translate(303.81 46.21) rotate(30.63)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">m</text>
+<text transform="translate(314.24 52.86) rotate(34.40)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">c</text>
+<text transform="translate(322.18 58.61) rotate(37.39)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">h</text>
+<text transform="translate(328.17 63.38) rotate(39.72)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">i</text>
+<text transform="translate(332.41 67.01) rotate(41.43)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">.</text>
+<text transform="translate(338.05 72.20) rotate(43.76)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">s</text>
+<text transform="translate(343.20 77.33) rotate(45.98)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">i</text>
+<text transform="translate(347.14 81.52) rotate(47.73)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">t</text>
+<text transform="translate(352.44 87.62) rotate(50.19)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">e</text></g>
+<g id="chips">
+<rect x="261.97" y="100.67" width="20.57" height="24.96" rx="12.48" fill="none" stroke="#0C0A22" stroke-width="2"/>
+<text x="272.26" y="118.98" font-family="Roboto Condensed" font-weight="700" font-size="17.04" fill="#0C0A22" text-anchor="middle">I</text>
+<rect x="286.71" y="100.67" width="25.95" height="24.96" rx="12.48" fill="none" stroke="#0C0A22" stroke-width="2"/>
+<text x="299.68" y="118.98" font-family="Roboto Condensed" font-weight="700" font-size="17.04" fill="#0C0A22" text-anchor="middle">G</text>
+<rect x="316.82" y="100.67" width="57.69" height="24.96" rx="12.48" fill="none" stroke="#0C0A22" stroke-width="2"/>
+<text x="345.66" y="118.98" font-family="Roboto Condensed" font-weight="700" font-size="17.04" fill="#0C0A22" text-anchor="middle">ПЛАН</text></g>
+<g id="title">
+<text x="323.65" y="155.17" font-family="Roboto Condensed" font-weight="700" font-size="25.56" fill="#0C0A22" text-anchor="middle">Интервалы</text></g>
+<g id="subtitle">
+<text x="323.65" y="180.10" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">6×800 · Z4</text></g>
+<g id="line1">
+<path d="M260.0 190.5L389.0 190.5" fill="none" stroke="#549c4e" stroke-width="2.00"/></g>
+<g id="line2">
+<path d="M257.9 258.8L386.9 258.8" fill="none" stroke="#549c4e" stroke-width="2.00"/></g>
+<g id="week">
+<text x="274.95" y="227.38" font-family="Roboto Condensed" font-weight="700" font-size="34.78" fill="#0C0A22" text-anchor="start">24</text>
+<text x="315.93" y="222.53" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="start">/42 км</text></g>
+<g id="weekLabel">
+<text x="323.65" y="248.77" font-family="Roboto Condensed" font-weight="700" font-size="17.04" fill="#294534" text-anchor="middle">неделя 5/16</text></g>
+<g id="row1">
+<text x="263.11" y="294.78" font-family="Roboto Condensed" font-weight="700" font-size="34.78" fill="#0C0A22" text-anchor="start">8/10</text>
+<text x="333.22" y="288.71" font-family="Roboto Condensed" font-weight="700" font-size="17.04" fill="#294534" text-anchor="start">оценка</text></g>
+<g id="row2">
+<text x="238.86" y="333.05" font-family="Roboto Condensed" font-weight="700" font-size="34.78" fill="#0C0A22" text-anchor="start">42</text>
+<text x="279.84" y="326.98" font-family="Roboto Condensed" font-weight="700" font-size="17.04" fill="#294534" text-anchor="start">дня до старта</text></g>
+<g id="battery">
+<rect x="237.20" y="349.02" width="34.94" height="17.47" rx="3.00" fill="none" stroke="#0C0A22" stroke-width="2"/>
+<rect x="273.15" y="354.27" width="3.00" height="6.99" rx="0.00" fill="#0C0A22"/>
+<rect x="241.20" y="353.02" width="13.47" height="9.47" rx="0.00" fill="#0C0A22"/>
+<text x="281.30" y="364.80" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="start">50%</text></g>
+<path id="frame" fill="#000000" fill-rule="evenodd" d="M0 0H416V416H0ZM208 0A208 208 0 1 0 208 416A208 208 0 1 0 208 0Z"/>
+</svg>

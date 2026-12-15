@@ -92,6 +92,20 @@ monkeydo bin/mchi-epix2.prg epix2
 
 ## Как менять дизайн самому
 
+### Мышкой, без кода
+
+Откройте [`editor/editor.html`](editor/editor.html) двойным щелчком: элементы двигаются мышкой, размер меняется
+колёсиком, рядом виден циферблат в размер часов. Кнопка «Скопировать правки» даёт список чисел в долях экрана,
+их остаётся перенести в `source/MchiTheme.mc`.
+
+Для CorelDRAW, Inkscape и Figma есть SVG с живым текстом и названными группами: [`editor/tropa-1.1.svg`](editor/tropa-1.1.svg)
+(раскладка версии 1.1) и [`editor/tropa-krupno.svg`](editor/tropa-krupno.svg) (крупная правая часть, проба).
+Перед открытием установите два шрифта из `fonts/`: `Saira-BlackItalic.ttf` и `RobotoCondensed-Bold.ttf`.
+
+Редактор собирается из `tools/editor.src.html` командой `python tools/make_editor.py`.
+
+### В коде
+
 | Хочу поменять | Где |
 |---|---|
 | Цвета, положение строк, размеры шрифтов | [`source/MchiTheme.mc`](source/MchiTheme.mc) — координаты в долях экрана |
@@ -114,4 +128,5 @@ monkeydo bin/mchi-epix2.prg epix2
 
 - Код — MIT, см. [LICENSE](LICENSE).
 - Шрифт [Saira](https://github.com/Omnibus-Type/Saira) — SIL Open Font License 1.1, см. [fonts/OFL.txt](fonts/OFL.txt).
+- Шрифт Roboto Condensed (начертание Bold, выделено из вариативного файла) — Apache License 2.0, см. [fonts/APACHE-2.0.txt](fonts/APACHE-2.0.txt).
 - Слоник и название «МЧИ» принадлежат mchi.site и под MIT не распространяются.

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Редактор циферблата «Тропа»</title>
+<style>
+@font-face{font-family:"Roboto Condensed";font-weight:700;src:url(data:font/woff;base64,@@ROBOTO@@) format("woff")}
+@font-face{font-family:"Saira Black";font-style:italic;src:url(data:font/woff;base64,@@SAIRA@@) format("woff")}
+:root{--bg:#14132b;--card:#1d1c3a;--line:#34335c;--text:#f1f1fa;--dim:#a9aecd;--lime:#c6f32b;--warn:#ffb03d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,"Segoe UI",sans-serif}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;max-width:1280px;margin:0 auto;padding:20px}
+h1{font-size:20px;margin:0}
+h2{font-size:15px;margin:0 0 8px}
+p{margin:0}
+.dim{color:var(--dim);font-size:13px}
+.stage{position:sticky;top:20px;align-self:start;display:grid;gap:14px;justify-items:center}
+#face{width:min(100%,calc(100vh - 220px));min-width:280px;aspect-ratio:1;touch-action:none;display:block;border-radius:50%;background:#000;outline:none;user-select:none}
+#face:focus-visible{box-shadow:0 0 0 3px var(--lime)}
+#face [data-id]{cursor:move}
+.under{display:flex;gap:18px;align-items:center;width:100%;justify-content:center}
+#real{width:125px;height:125px;border-radius:50%;background:#000;flex:none}
+.under p{max-width:380px;min-width:0}
+.side{display:grid;gap:14px;align-content:start;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;color:var(--text);background:#2a2950;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--dim)}
+button.on,button.main{background:var(--lime);border-color:var(--lime);color:#0c0a22;font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+label.ctl{display:grid;grid-template-columns:112px minmax(0,1fr) 74px;gap:10px;align-items:center;margin-top:8px}
+input[type=range]{width:100%;accent-color:var(--lime)}
+input[type=number],input[type=text],textarea{font:inherit;color:var(--text);background:#121127;border:1px solid var(--line);border-radius:7px;padding:5px 7px;width:100%}
+label.ctl input[type=text]{grid-column:2/4}
+ul{list-style:none;margin:0;padding:0;columns:2;column-gap:10px}
+li{display:flex;align-items:center;gap:6px;break-inside:avoid}
+li button{background:none;border:0;padding:4px 2px;text-align:left;flex:1;min-width:0;font-size:14px}
+li button.sel{color:var(--lime);font-weight:600}
+li input{accent-color:var(--lime);width:16px;height:16px;flex:none}
+#warn{color:var(--warn);min-height:1.45em;text-align:center}
+textarea{height:130px;font:13px/1.5 ui-monospace,Consolas,monospace;margin:10px 0}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.stage{position:static}}
+</style>
+</head>
+<body>
+<main>
+  <section class="stage">
+    <svg id="face" viewBox="0 0 416 416" tabindex="0" role="application" aria-label="Макет циферблата"></svg>
+    <p id="warn" role="status"></p>
+    <div class="under">
+      <svg id="real" viewBox="0 0 416 416" aria-hidden="true"></svg>
+      <p class="dim">Маленький циферблат примерно в размер часов (33 мм): по нему видно, читается ли текст.<br>Мышка двигает, колёсико меняет размер, стрелки сдвигают на 1 пиксель, с Shift на 5. Ctrl+Z отменяет.</p>
+    </div>
+  </section>
+
+  <section class="side">
+    <h1>Редактор циферблата «Тропа»</h1>
+    <div class="card">
+      <h2>С чего начать</h2>
+      <div class="row" id="presets"></div>
+      <h2 style="margin-top:14px">Что на правой панели</h2>
+      <div class="row">
+        <button data-mode="mchi">Данные МЧИ</button>
+        <button data-mode="watch">Метрики часов</button>
+      </div>
+    </div>
+    <div class="card" id="props"></div>
+    <div class="card"><h2>Элементы</h2><ul id="list"></ul></div>
+    <div class="card">
+      <h2>Готово</h2>
+      <p class="dim">Скопируйте список правок и пришлите в чат с Claude: по нему раскладка переносится в код циферблата.</p>
+      <textarea id="out" readonly aria-label="Список правок"></textarea>
+      <div class="row">
+        <button class="main" id="copy">Скопировать правки</button>
+        <button id="svg">Скачать SVG</button>
+        <button id="undo">Отменить</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+const W = 416, INK = '#0C0A22', LIME = '#C6F32B';
+const ELEPHANT = `@@ELEPHANT@@`;
+const $ = s => document.querySelector(s);
+
+// Исходная раскладка: те же числа, что в source/MchiTheme.mc. Всё в долях ширины экрана.
+const BASE = {
+  weekday:{n:'День недели',x:.414,y:.128,size:.072,text:'ВТОРНИК'},
+  date:{n:'Дата',x:.414,y:.190,size:.058,text:'15 ДЕКАБРЯ'},
+  hours:{n:'Часы',x:.505,y:.368,size:.228,text:'12'},
+  minutes:{n:'Минуты',x:.505,y:.612,size:.228,text:'09'},
+  pulse:{n:'Пульс',x:.226,y:.782,size:.072,text:'80'},
+  body:{n:'Body Battery',x:.371,y:.782,size:.072,text:'88'},
+  sloganTop:{n:'Слоган, верх',angle:139,radius:.472,size:.037,text:'СЛИШКОМ МЕДЛЕННЫЙ, ЧТОБЫ ПОБЕДИТЬ'},
+  sloganBottom:{n:'Слоган, низ',angle:210,radius:.472,size:.037,text:'СЛИШКОМ УПРЯМЫЙ, ЧТОБЫ БРОСИТЬ'},
+  site:{n:'mchi.site',angle:50,radius:.452,size:.058,text:'mchi.site'},
+  chips:{n:'Значки I, G, план',x:.765,y:.272,size:.048,m:'mchi'},
+  title:{n:'Тренировка',x:.778,y:.352,size:.072,text:'Интервалы',m:'mchi'},
+  subtitle:{n:'Детали',x:.778,y:.416,size:.058,text:'6×800 · Z4',m:'mchi'},
+  line1:{n:'Линия верхняя',x:.780,y:.458,width:.310,m:'mchi'},
+  week:{n:'Км за неделю',x:.778,y:.518,size:.098,label:.058,text:'24',text2:'/42 км',m:'mchi'},
+  weekLabel:{n:'Номер недели',x:.778,y:.584,size:.048,text:'неделя 5/16',m:'mchi'},
+  line2:{n:'Линия нижняя',x:.775,y:.622,width:.310,m:'mchi'},
+  row1:{n:'Оценка',x:.778,y:.680,size:.098,label:.048,text:'8/10',text2:'оценка',m:'mchi'},
+  row2:{n:'До старта',x:.743,y:.772,size:.098,label:.048,text:'42',text2:'дня до старта',m:'mchi'},
+  m1:{n:'Шаги',x:.812,y:.268,size:.098,label:.048,text:'8432',text2:'шагов',m:'watch'},
+  m2:{n:'Дистанция',x:.812,y:.384,size:.098,label:.048,text:'6.2',text2:'км',m:'watch'},
+  m3:{n:'Калории',x:.812,y:.500,size:.098,label:.048,text:'512',text2:'ккал',m:'watch'},
+  m4:{n:'Восстановление',x:.806,y:.616,size:.098,label:.048,text:'18',text2:'ч восст.',m:'watch'},
+  m5:{n:'Активные мин.',x:.794,y:.732,size:.098,label:.048,text:'240',text2:'актив.',m:'watch'},
+  battery:{n:'Заряд',x:.664,y:.860,size:.058,text:'50%'},
+  road:{n:'Дорога',width:.062,points:[[.228,1.080],[.366,.911],[.522,.750],[.513,.549],[.522,.375],[.607,.196],[.643,-.058]]},
+  elephant:{n:'Слоник',scale:1,progress:57},
+};
+for (const id in BASE) BASE[id].show = true;
+
+// Заготовка с крупной правой половиной: меньше строк, больше цифры.
+const BIG = {
+  line1:{show:false}, line2:{show:false}, weekLabel:{show:false},
+  chips:{show:false}, title:{x:.774,y:.300,size:.078}, subtitle:{x:.774,y:.376,size:.074},
+  week:{x:.778,y:.492,size:.164,label:.074}, row1:{x:.770,y:.636,size:.124,label:.060},
+  row2:{x:.748,y:.752,size:.120,label:.056,text2:'до старта'}, battery:{x:.672,y:.856,size:.064},
+  m1:{x:.806,y:.276,size:.104,label:.048}, m2:{x:.818,y:.392,size:.120,label:.056}, m3:{x:.818,y:.512,size:.120,label:.056},
+  m4:{x:.778,y:.632,size:.120,label:.056}, m5:{x:.768,y:.748,size:.116,label:.052},
+};
+const clone = o => JSON.parse(JSON.stringify(o));
+const preset = patch => { const s = clone(BASE); for (const id in patch) Object.assign(s[id], patch[id]); return s; };
+const PRESETS = {'Как сейчас (1.1)':{}, 'Крупная правая часть':BIG};
+
+let state = clone(BASE), mode = 'mchi', sel = 'week', history = [];
+try {
+  const s = JSON.parse(localStorage.getItem('mchi-trail'));
+  if (s && s.state && s.state.road) { state = Object.assign(clone(BASE), s.state); mode = s.mode || mode; }
+} catch (e) {}
+
+// ---------- Геометрия дороги: повторяет source/MchiRoad.mc ----------
+const dist = (p, q) => Math.hypot(p[0]-q[0], p[1]-q[1]);
+const mid = (p, q, t) => [p[0]+(q[0]-p[0])*t, p[1]+(q[1]-p[1])*t];
+function roadPoints(c) {
+  const cr = (a,b,c,d,t) => .5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t), raw = [];
+  for (let i = 0; i < c.length-1; i++) {
+    const a = c[Math.max(i-1,0)], b = c[i], d = c[i+1], e = c[Math.min(i+2,c.length-1)];
+    for (let k = 0; k < 12; k++) raw.push([cr(a[0],b[0],d[0],e[0],k/12)*W, cr(a[1],b[1],d[1],e[1],k/12)*W]);
+  }
+  raw.push(c[c.length-1].map(v => v*W));
+  let total = 0;
+  for (let i = 1; i < raw.length; i++) total += dist(raw[i-1], raw[i]);
+  const step = total/59, pts = [raw[0]];
+  let walked = 0, next = step;
+  for (let i = 1; i < raw.length; i++) {
+    const len = dist(raw[i-1], raw[i]);
+    while (next <= walked+len && pts.length < 59) { pts.push(mid(raw[i-1], raw[i], (next-walked)/len)); next += step; }
+    walked += len;
+  }
+  pts.push(raw[raw.length-1]);
+  const o = [W/2, W/2];
+  let first = 0, last = 59;
+  while (first < 58 && dist(pts[first], o) > W*.46) first++;
+  while (last > first+1 && dist(pts[last], o) > W*.40) last--;
+  return {pts, first, last};
+}
+const line = p => 'M' + p.map(q => q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+const hex = (c, i) => parseInt(c.substr(i,2), 16);
+const mix = (a, b, t) => '#' + [1,3,5].map(i => Math.round(hex(a,i)*(1-t)+hex(b,i)*t).toString(16).padStart(2,'0')).join('');
+
+// ---------- Текст ----------
+// Garmin задаёт размер шрифта высотой строки, а SVG кеглем: отсюда коэффициент 1.172.
+const ctx = document.createElement('canvas').getContext('2d');
+const em = size => size*W/1.172;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const wide = (s, size) => { ctx.font = '700 100px "Roboto Condensed"'; return ctx.measureText(s).width*em(size)/100; };
+const n = v => v.toFixed(2);
+const put = (x, y, size, s, color, anchor='middle') =>
+  `<text x="${n(x)}" y="${n(y+em(size)*.342)}" font-family="Roboto Condensed" font-weight="700" font-size="${n(em(size))}" fill="${color}" text-anchor="${anchor}">${esc(s)}</text>`;
+const digits = (e, color) => {
+  const f = e.size*W/95*134;
+  return `<text x="${n(e.x*W)}" y="${n(e.y*W+f*.347)}" font-family="Saira Black" font-style="italic" font-size="${n(f)}" fill="${color}" text-anchor="end">${esc(e.text)}</text>`;
+};
+// Подпись по дуге: буквы стоят отдельно, чтобы дуга одинаково открывалась в любой программе.
+function arc(e, color, inward) {
+  const r = e.radius*W, f = em(e.size), s = String(e.text);
+  ctx.font = '700 100px "Roboto Condensed"';
+  const adv = t => ctx.measureText(t).width*f/100, total = adv(s);
+  let out = '';
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === ' ') continue;
+    const at = (adv(s.slice(0,i)) + adv(s.slice(0,i+1)))/2 - total/2;
+    const deg = inward ? e.angle + at/r*180/Math.PI : e.angle - at/r*180/Math.PI, a = deg*Math.PI/180;
+    out += `<text transform="translate(${n(W/2+r*Math.cos(a))} ${n(W/2-r*Math.sin(a))}) rotate(${n(inward ? 270-deg : 90-deg)})" font-family="Roboto Condensed" font-weight="700" font-size="${n(f)}" fill="${color}" text-anchor="middle">${esc(s[i])}</text>`;
+  }
+  return out;
+}
+const pair = (e, color, dim) => {
+  const x = e.x*W, y = e.y*W, gap = .014*W, a = wide(e.text,e.size), b = wide(e.text2,e.label), l = x-(a+gap+b)/2;
+  return put(l,y,e.size,e.text,color,'start') + put(l+a+gap,y,e.label,e.text2,dim,'start');
+};
+
+// ---------- Циферблат ----------
+function draw(st, md, uid) {
+  const {pts, first, last} = roadPoints(st.road.points), panel = mix(LIME,'#2FE3A0',.5), dim = mix(panel,INK,.74);
+  const G = (id, body) => st[id].show && (!st[id].m || st[id].m === md) ? `<g id="${uid}${id}" data-id="${id}">${body}</g>` : '';
+  const P = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${n(w)}"/>`;
+  const R = (x, y, w, h, rx, paint) => `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(rx)}" ${paint}/>`;
+  const OUT = `fill="none" stroke="${INK}" stroke-width="2"`, FULL = `fill="${INK}"`;
+
+  const pos = first+(last-first)*st.elephant.progress/100, i = Math.min(58,Math.floor(pos)), here = mid(pts[i],pts[i+1],pos-i);
+  const stops = Array.from({length:9}, (_,k) => { const t = k/8; return `<stop offset="${t}" stop-color="${mix(LIME,'#2FE3A0',t*t*(3-2*t))}"/>`; }).join('');
+  const grad = (id, a, b, body) => `<linearGradient id="${uid}${id}" gradientUnits="userSpaceOnUse" x1="${n(a[0])}" y1="${n(a[1])}" x2="${n(b[0])}" y2="${n(b[1])}">${body}</linearGradient>`;
+  let s = '<defs>' + grad('gp',[0,0],[W,W],stops)
+    + grad('gl',[0,0],[0,W],'<stop offset="0" stop-color="#2A1470"/><stop offset="0.34" stop-color="#05030F"/><stop offset="0.66" stop-color="#02060A"/><stop offset="1" stop-color="#06404A"/>')
+    + grad('gr',pts[0],here,'<stop offset="0" stop-color="#FF6B1A"/><stop offset="1" stop-color="#FFC93D"/>') + '</defs>';
+  s += `<g id="${uid}background"><rect width="${W}" height="${W}" fill="url(#${uid}gp)"/><path d="${line(pts)}L0 0L0 ${W}Z" fill="url(#${uid}gl)"/></g>`;
+  s += G('hours', digits(st.hours,'#FFFFFF')) + G('minutes', digits(st.minutes,LIME));
+
+  // Дорога, разметка, флажок, слоник
+  const rw = st.road.width*W, f = pts[last], q = .052*W;
+  let dash = '';
+  for (let k = 0; k < 59; k += 2) dash += line([pts[k],pts[k+1]]);
+  s += G('road', P(line(pts),'#000000',rw+.024*W) + P(line(pts),'#1C2452',rw)
+    + P(line([...pts.slice(0,i+1),here]),`url(#${uid}gr)`,rw) + P(dash,'#D8D8E6',2) + P(line([f,[f[0],f[1]-q]]),'#FFFFFF',3)
+    + `<path d="${line([[f[0],f[1]-q],[f[0]+q*.8,f[1]-q*.72],[f[0],f[1]-q*.44]])}Z" fill="#FFFFFF"/>`);
+  const a = pts[Math.max(i-3,0)], b = pts[Math.min(i+3,59)], ang = Math.max(-.85, Math.atan2(b[1]-a[1],b[0]-a[0])), k = 77/210*st.elephant.scale;
+  s += G('elephant', `<g transform="translate(${n(here[0])} ${n(here[1])}) rotate(${n(ang*180/Math.PI)}) translate(0 ${n(.038*W)}) scale(${k.toFixed(4)}) translate(-105 -143)">${ELEPHANT.replace(/@U@/g,uid)}</g>`);
+
+  // Левая половина
+  s += G('sloganTop', arc(st.sloganTop,'#9670FF')) + G('sloganBottom', arc(st.sloganBottom,LIME,true));
+  for (const [id,c] of [['weekday','#FFFFFF'],['date','#A9AECD']]) s += G(id, put(st[id].x*W,st[id].y*W,st[id].size,st[id].text,c));
+  for (const id of ['pulse','body']) {
+    const e = st[id], z = e.size*W/1.5, y = e.y*W, l = e.x*W-(z+.01*W+wide(e.text,e.size))/2, x = l+z/2;
+    const icon = id === 'pulse'
+      ? `<path fill="#FF2D8A" d="M${n(x)} ${n(y+z*.5)}L${n(x-z*.43)} ${n(y+z*.04)}A${n(z*.27)} ${n(z*.27)} 0 0 1 ${n(x)} ${n(y-z*.28)}A${n(z*.27)} ${n(z*.27)} 0 0 1 ${n(x+z*.43)} ${n(y+z*.04)}Z"/>`
+      : `<path fill="#22E5D6" d="${line([[.12,-.55],[-.34,.1],[-.02,.1],[-.12,.55],[.34,-.1],[.02,-.1]].map(p => [x+p[0]*z,y+p[1]*z]))}Z"/>`;
+    s += G(id, icon + put(l+z+.01*W,y,e.size,e.text,'#FFFFFF','start'));
+  }
+
+  // Правая панель
+  s += G('site', arc(st.site,INK));
+  {
+    const e = st.chips, h = e.size*W*1.25, pad = e.size*W*.4, gap = .01*W, t = ['I','G','ПЛАН'], w = t.map(v => wide(v,e.size)+pad*2);
+    let x = e.x*W-(w[0]+w[1]+w[2]+gap*2)/2, o = '';
+    t.forEach((v,j) => { o += R(x,e.y*W-h/2,w[j],h,h/2,OUT) + put(x+w[j]/2,e.y*W,e.size,v,INK); x += w[j]+gap; });
+    s += G('chips', o);
+  }
+  for (const id of ['title','subtitle']) s += G(id, put(st[id].x*W,st[id].y*W,st[id].size,st[id].text,INK));
+  for (const id of ['line1','line2']) { const e = st[id]; s += G(id, P(line([[(e.x-e.width/2)*W,e.y*W],[(e.x+e.width/2)*W,e.y*W]]),mix(panel,INK,.35),2)); }
+  s += G('week', pair(st.week,INK,INK)) + G('weekLabel', put(st.weekLabel.x*W,st.weekLabel.y*W,st.weekLabel.size,st.weekLabel.text,dim));
+  s += G('row1', pair(st.row1,INK,dim)) + G('row2', pair(st.row2,INK,dim));
+  for (const id of ['m1','m2','m3','m4','m5']) {
+    const e = st[id];
+    s += G(id, put(e.x*W,e.y*W,e.size,e.text,INK,'end') + put((e.x+.016)*W,(e.y+.01)*W,e.label,e.text2,dim,'start'));
+  }
+  {
+    const e = st.battery, c = e.size/.058, bw = .084*W*c, bh = .042*W*c, gap = .022*W*c, y = e.y*W;
+    const x = e.x*W-(bw+gap+wide(e.text,e.size))/2, p = Math.min(100,Math.max(0,parseFloat(e.text)||0))/100;
+    s += G('battery', R(x,y-bh/2,bw,bh,3,OUT) + R(x+bw+1,y-bh/5,3,bh/2.5,0,FULL) + R(x+4,y-bh/2+4,(bw-8)*p,bh-8,0,FULL) + put(x+bw+gap,y,e.size,e.text,INK,'start'));
+  }
+  // Чёрная рамка вокруг круга
+  return s + `<path id="${uid}frame" pointer-events="none" fill="#000000" fill-rule="evenodd" d="M0 0H${W}V${W}H0ZM${W/2} 0A${W/2} ${W/2} 0 1 0 ${W/2} ${W}A${W/2} ${W/2} 0 1 0 ${W/2} 0Z"/>`;
+}
+
+// ---------- Интерфейс ----------
+// [название, минимум, максимум, множитель для показа]
+const PROPS = {
+  x:['По горизонтали',0,1,W], y:['По вертикали',0,1,W], size:['Размер',.02,.34,W], label:['Размер подписи',.02,.14,W],
+  angle:['Место на дуге, °',0,360,1], radius:['Радиус дуги',.35,.5,W], width:['Ширина',.02,.45,W],
+  scale:['Размер, %',.4,1.8,100], progress:['Путь, %',0,100,1],
+};
+const face = $('#face');
+const remember = () => { history.push(JSON.stringify(state)); if (history.length > 200) history.shift(); };
+const round = v => Math.round(v*1000)/1000;
+const show = k => (PROPS[k] ? (state[sel][k]*PROPS[k][3]).toFixed(PROPS[k][3] === W ? 1 : 0) : state[sel][k]);
+
+function changes() {
+  const out = [];
+  for (const id in BASE) for (const k in BASE[id]) {
+    if (k === 'n' || k === 'm') continue;
+    const a = JSON.stringify(BASE[id][k]), b = JSON.stringify(state[id][k]);
+    if (a !== b) out.push(`${id}.${k}: ${a} → ${b}`);
+  }
+  return out.length ? 'Правки макета «Тропа», доли ширины экрана\n' + out.join('\n') : 'Пока без изменений.';
+}
+function check() {
+  const {pts} = roadPoints(state.road.points), out = [], half = (state.road.width/2+.012)*W;
+  face.querySelectorAll('[data-id]').forEach(g => {
+    const id = g.dataset.id, e = state[id];
+    if (e.angle != null || ['road','elephant','hours','minutes'].includes(id)) return;
+    // Проверяем каждый текст отдельно и только по высоте букв, без пустых полей шрифта.
+    const boxes = [...g.querySelectorAll('text,path,rect')].map(el => {
+      const b = el.getBBox(), text = el.tagName === 'text';
+      return {l:b.x, r:b.x+b.width, t:b.y+(text ? b.height*.2 : 0), b:b.y+b.height*(text ? .8 : 1)};
+    });
+    if (boxes.some(b => [[b.l,b.t],[b.r,b.t],[b.l,b.b],[b.r,b.b]].some(p => dist(p,[W/2,W/2]) > W/2-2))) out.push(e.n+': у самого края экрана');
+    else if (boxes.some(b => b.l+b.r > W*1.12 && pts.some(p => p[1] > b.t && p[1] < b.b && b.l < p[0]+half))) out.push(e.n+': задевает дорогу');
+  });
+  return out.join(' · ');
+}
+function render() {
+  face.innerHTML = draw(state, mode, 'e-');
+  $('#real').innerHTML = draw(state, mode, 'r-');
+  $('#warn').textContent = check();
+  const g = face.querySelector(`[data-id="${sel}"]`);
+  if (g && sel === 'road') {
+    face.insertAdjacentHTML('beforeend', state.road.points.map((p,i) => {
+      const x = Math.min(W-12,Math.max(12,p[0]*W)), y = Math.min(W-12,Math.max(12,p[1]*W));
+      return `<circle data-point="${i}" cx="${x}" cy="${y}" r="8" fill="#fff" stroke="#FF2D8A" stroke-width="3" style="cursor:grab"/>`;
+    }).join(''));
+  } else if (g) {
+    const b = g.getBBox();
+    face.insertAdjacentHTML('beforeend', `<rect x="${b.x-4}" y="${b.y-1}" width="${b.width+8}" height="${b.height+2}" rx="5" fill="none" stroke="#FF2D8A" stroke-width="1.5" stroke-dasharray="5 4" pointer-events="none"/>`);
+  }
+  $('#out').value = changes();
+  document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+  try { localStorage.setItem('mchi-trail', JSON.stringify({state, mode})); } catch (e) {}
+}
+function panel() {
+  const e = state[sel];
+  let h = `<h2>${e.n}</h2>`;
+  if (sel === 'road') h += '<p class="dim">Тяните белые точки на циферблате. Если сдвинуть дорогу влево, правая часть станет шире.</p>';
+  for (const k of ['text','text2']) if (e[k] != null) h += `<label class="ctl"><span>${k === 'text' ? 'Текст' : 'Подпись'}</span><input type="text" data-k="${k}" value="${esc(e[k])}"></label>`;
+  for (const k in PROPS) if (e[k] != null) {
+    const [name,a,b,m] = PROPS[k], step = m === W ? .5 : 1;
+    h += `<label class="ctl"><span>${name}</span><input type="range" data-k="${k}" min="${a*m}" max="${b*m}" step="${step}" value="${show(k)}"><input type="number" data-k="${k}" step="${step}" value="${show(k)}" aria-label="${name}"></label>`;
+  }
+  $('#props').innerHTML = h + '<div class="row" style="margin-top:12px"><button id="one">Вернуть как было</button></div>';
+  $('#one').onclick = () => { remember(); state[sel] = clone(BASE[sel]); all(); };
+  $('#list').innerHTML = Object.keys(BASE).filter(id => !BASE[id].m || BASE[id].m === mode).map(id =>
+    `<li><input type="checkbox" data-show="${id}" ${state[id].show ? 'checked' : ''} aria-label="Показывать: ${BASE[id].n}"><button data-pick="${id}" class="${id === sel ? 'sel' : ''}">${BASE[id].n}</button></li>`).join('');
+}
+const sync = () => document.querySelectorAll('#props [data-k]').forEach(i => { if (i !== document.activeElement) i.value = show(i.dataset.k); });
+const all = () => { render(); panel(); };
+
+function resize(dir) {
+  const e = state[sel];
+  if (e.size) {
+    const k = (e.size*W+dir)/(e.size*W);
+    e.size = round(Math.max(.02,e.size*k));
+    if (e.label) e.label = round(Math.max(.02,e.label*k));
+  } else if (e.width) e.width = round(Math.max(.02,e.width+dir*2/W));
+  else if (e.scale) e.scale = round(Math.max(.4,e.scale+dir*.03));
+}
+function move(e, dx, dy, at) {
+  if (e.x != null) { e.x = round(e.x+dx/W); e.y = round(e.y+dy/W); }
+  else if (e.angle != null && at) e.angle = Math.round((Math.atan2(W/2-at[1],at[0]-W/2)*180/Math.PI+360)%360);
+  else if (e.angle != null) e.angle = (e.angle+(dx||dy)+360)%360;
+  else if (e.progress != null) e.progress = Math.round(Math.min(100,Math.max(0,e.progress+(at ? -dy/3.4 : dx-dy))));
+}
+const spot = ev => { const r = face.getBoundingClientRect(); return [(ev.clientX-r.left)/r.width*W, (ev.clientY-r.top)/r.height*W]; };
+let drag = null;
+face.addEventListener('pointerdown', ev => {
+  const pt = ev.target.closest('[data-point]'), g = ev.target.closest('[data-id]');
+  if (!pt && !g) return;
+  ev.preventDefault();
+  face.focus({preventScroll:true});
+  remember();
+  if (g && g.dataset.id !== sel) { sel = g.dataset.id; all(); }
+  drag = {from:spot(ev), start:clone(state[sel]), point:pt ? +pt.dataset.point : null, moved:false};
+  face.setPointerCapture(ev.pointerId);
+});
+face.addEventListener('pointermove', ev => {
+  if (!drag) return;
+  const p = spot(ev), dx = p[0]-drag.from[0], dy = p[1]-drag.from[1];
+  if (!drag.moved && Math.hypot(dx,dy) < 2) return;
+  drag.moved = true;
+  state[sel] = clone(drag.start);
+  if (drag.point != null) { const q = state.road.points[drag.point]; q[0] = round(q[0]+dx/W); q[1] = round(q[1]+dy/W); }
+  else move(state[sel], dx, dy, p);
+  render(); sync();
+});
+const drop = () => { if (drag && !drag.moved) history.pop(); drag = null; };
+face.addEventListener('pointerup', drop);
+face.addEventListener('pointercancel', drop);
+face.addEventListener('wheel', ev => { ev.preventDefault(); remember(); resize(ev.deltaY < 0 ? 1 : -1); render(); sync(); }, {passive:false});
+face.addEventListener('keydown', ev => {
+  const d = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[ev.key];
+  if (d) { ev.preventDefault(); remember(); const k = ev.shiftKey ? 5 : 1; move(state[sel],d[0]*k,d[1]*k); render(); sync(); }
+  else if (!ev.ctrlKey && '+=-'.includes(ev.key)) { remember(); resize(ev.key === '-' ? -1 : 1); render(); sync(); }
+});
+const undo = () => { if (history.length) { state = JSON.parse(history.pop()); all(); } };
+addEventListener('keydown', ev => {
+  if ((ev.ctrlKey || ev.metaKey) && ev.code === 'KeyZ' && !(ev.target.type === 'text')) { ev.preventDefault(); undo(); }
+});
+$('#props').addEventListener('focusin', ev => { if (ev.target.dataset.k) remember(); });
+$('#props').addEventListener('input', ev => {
+  const k = ev.target.dataset.k;
+  if (!k) return;
+  if (PROPS[k]) { const v = parseFloat(ev.target.value); if (!isFinite(v)) return; state[sel][k] = round(v/PROPS[k][3]); }
+  else state[sel][k] = ev.target.value;
+  render(); sync();
+});
+$('#list').addEventListener('click', ev => {
+  const p = ev.target.dataset.pick, s = ev.target.dataset.show;
+  if (p) { sel = p; all(); } else if (s) { remember(); state[s].show = ev.target.checked; all(); }
+});
+$('#presets').innerHTML = Object.keys(PRESETS).map(name => `<button data-preset="${name}">${name}</button>`).join('');
+$('#presets').onclick = ev => { const p = PRESETS[ev.target.dataset.preset]; if (p) { remember(); state = preset(p); all(); } };
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+  mode = b.dataset.mode;
+  if (BASE[sel].m && BASE[sel].m !== mode) sel = mode === 'mchi' ? 'week' : 'm1';
+  all();
+});
+$('#undo').onclick = undo;
+$('#copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('#out').value); } catch (e) { $('#out').select(); document.execCommand('copy'); }
+  $('#copy').textContent = 'Скопировано';
+  setTimeout(() => { $('#copy').textContent = 'Скопировать правки'; }, 1500);
+};
+const fileSvg = (st, md) => `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="416" height="416" viewBox="0 0 416 416">`
+  + draw(st, md, '').replace(/ (data-id|pointer-events)="[^"]*"/g,'').replace(/<(g|path|text|rect)\b/g,'\n<$1') + '\n</svg>\n';
+$('#svg').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([fileSvg(state,mode)], {type:'image/svg+xml'}));
+  a.download = 'tropa.svg';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+Promise.all([document.fonts.load('700 20px "Roboto Condensed"','Жw'), document.fonts.load('italic 20px "Saira Black"','0')]).finally(all);
+</script>
+</body>
+</html>
