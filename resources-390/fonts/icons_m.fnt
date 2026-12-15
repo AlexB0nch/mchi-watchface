@@ -1,0 +1,26 @@
+info face="icons" size=25 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=2,2
+common lineHeight=25 base=25 scaleW=596 scaleH=29 pages=1 packed=0
+page id=0 file="icons_m.png"
+chars count=22
+char id=65 x=2 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=66 x=29 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=67 x=56 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=68 x=83 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=69 x=110 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=70 x=137 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=71 x=164 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=72 x=191 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=73 x=218 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=74 x=245 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=75 x=272 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=76 x=299 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=77 x=326 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=78 x=353 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=79 x=380 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=80 x=407 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=81 x=434 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=82 x=461 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=83 x=488 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=84 x=515 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=85 x=542 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15
+char id=86 x=569 y=2 width=25 height=25 xoffset=0 yoffset=0 xadvance=25 page=0 chnl=15

@@ -1,8 +1,10 @@
 import Toybox.Activity;
 import Toybox.ActivityMonitor;
 import Toybox.Lang;
+import Toybox.Math;
 import Toybox.SensorHistory;
 import Toybox.System;
+import Toybox.Time;
 import Toybox.Weather;
 
 // Чтение метрик с часов. Каждая функция возвращает null, если данных нет,
@@ -60,8 +62,47 @@ module MchiData {
         return (cm / divisor).format("%.1f");
     }
 
-    // Температура из прогноза Garmin (приходит с телефона).
-    function temperature() {
+    // Пульс за последние четыре часа: 32 точки от старых к новым, null — если данных мало.
+    function heartHistory() {
+        if (!(Toybox has :SensorHistory) || !(SensorHistory has :getHeartRateHistory)) {
+            return null;
+        }
+        var span = 4 * 3600;
+        var it = SensorHistory.getHeartRateHistory({
+            :period => new Time.Duration(span), :order => SensorHistory.ORDER_OLDEST_FIRST });
+        if (it == null) {
+            return null;
+        }
+        var start = Time.now().value() - span;
+        var sum = new [32];
+        var n = new [32];
+        var s = it.next();
+        while (s != null) {
+            if (s.data != null && s.when != null) {
+                var k = ((s.when.value() - start) * 32 / span).toNumber();
+                if (k >= 0 && k < 32) {
+                    sum[k] = (sum[k] != null ? sum[k] : 0) + s.data;
+                    n[k] = (n[k] != null ? n[k] : 0) + 1;
+                }
+            }
+            s = it.next();
+        }
+        // Пропуски (часы сняты) заполняются соседним значением.
+        var out = [];
+        var prev = null;
+        for (var k = 0; k < 32; k++) {
+            if (n[k] != null) {
+                prev = sum[k].toFloat() / n[k];
+            }
+            if (prev != null) {
+                out.add(prev);
+            }
+        }
+        return out.size() >= 4 ? out : null;
+    }
+
+    // Погода из прогноза Garmin (приходит с телефона): [значок, "–3°"] или null.
+    function weather() {
         if (!(Toybox has :Weather)) {
             return null;
         }
@@ -69,11 +110,24 @@ module MchiData {
         if (cond == null || cond.temperature == null) {
             return null;
         }
-        var t = cond.temperature;
+        return [MchiIcon.weather(cond.condition), degrees(cond.temperature)];
+    }
+
+    function temperature() {
+        var now = weather();
+        return now != null ? now[1] : null;
+    }
+
+    function degrees(t) {
         if (System.getDeviceSettings().temperatureUnits == System.UNIT_STATUTE) {
             t = t * 9.0 / 5.0 + 32;
         }
-        return t.format("%d") + "°";
+        return signed(Math.round(t).toNumber()) + "°";
+    }
+
+    // Минус — короткое тире: он той же ширины, что и цифры.
+    function signed(n) {
+        return n < 0 ? "–" + (-n) : n.toString();
     }
 
     // 12345 -> "12.3k", чтобы число помещалось сбоку от времени.

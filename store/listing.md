@@ -11,33 +11,42 @@
 
 Слишком медленный, чтобы победить, слишком упрямый, чтобы бросить.
 
-Циферблат для бегунов с планом от AI-тренера МЧИ (mchi.site). Экран разрезан дорогой:
-это ваша неделя, и по ней к флажку поднимается фиолетовый слоник.
+Циферблат для бегунов с планом от AI-тренера МЧИ (mchi.site). Экран разрезан неоновой дорогой:
+это ваша неделя, и по ней к финишу бежит герой.
 
-- километры недели и номер недели плана;
-- тренировка дня и отметка о выполнении;
-- оценка прошлой тренировки и дни до старта;
-- связь с Intervals.icu и Garmin, готовность плана на следующую неделю;
-- пульс, Body Battery и ещё больше десятка метрик на выбор;
-- 7 цветов панели и дороги, градиенты, русский и английский язык.
+- шесть героев: ослик, черепаха, ленивец, ёж, улитка, слон;
+- два стиля: «День» с ярким слоем и тёмная «Ночь», которая бережёт батарею;
+- пульс с графиком за четыре часа, погода, тренировка дня;
+- километры недели, фитнес, усталость и форма, аэробный и лактатный пороги;
+- готовность, Body Battery, стресс;
+- в каждом блоке вы сами выбираете, что показывать; русский и английский язык.
 
-Без подключения к МЧИ циферблат показывает шаги, километры, калории и восстановление.
+Без подключения к МЧИ циферблат показывает пульс, погоду, дистанцию, шаги, калории, Body Battery и стресс.
 
 ## Description (English)
 
 Too slow to win, too stubborn to quit.
 
-A watch face for runners following a plan from the MCHI AI coach (mchi.site). A winding road
-splits the screen: it is your training week, and a purple elephant climbs it towards the flag.
+A watch face for runners following a plan from the MCHI AI coach (mchi.site). A neon road
+splits the screen: it is your training week, and a hero runs along it towards the finish.
 
-- weekly distance and plan week number;
-- today's workout and whether it is done;
-- last workout score and days to race;
-- Intervals.icu and Garmin connection status, next week's plan status;
-- heart rate, Body Battery and more than ten other metrics to choose from;
-- 7 colours for the panel and the road, gradients, English and Russian.
+- six heroes: donkey, turtle, sloth, hedgehog, snail, elephant;
+- two styles: bright Day and dark Night, which saves battery;
+- heart rate with a four-hour graph, weather, today's workout;
+- weekly distance, fitness, fatigue and form, aerobic and lactate thresholds;
+- readiness, Body Battery, stress;
+- you choose what each block shows; English and Russian.
 
-Without an MCHI connection it shows steps, distance, calories and recovery time.
+Without an MCHI connection it shows heart rate, weather, distance, steps, calories, Body Battery and stress.
+
+## Что нового в 1.2.0 (What's New)
+
+Новая правая часть слоями, два стиля («День» и «Ночь»), неоновая дорога, шесть героев на выбор,
+график пульса и погода, фитнес, усталость и форма, пороги, готовность и стресс, заряд полосой вдоль дороги.
+
+New layered right side, two styles (Day and Night), neon road, six heroes to choose from,
+heart rate graph and weather, fitness, fatigue and form, thresholds, readiness and stress,
+battery shown as a lane along the road.
 
 ## Что нового в 1.1.0 (What's New)
 
@@ -50,8 +59,9 @@ language choice, gradients, mchi.site along the edge.
 ## Картинки
 
 - `store/screenshot.png` — обычный режим, снимок из симулятора Epix (Gen 2), демо-данные.
+- `store/screenshot-night.png` — стиль «Ночь» с тренировкой и порогами.
 - `store/screenshot-always-on.png` — Always On.
-- `store/cover.png` — квадратная обложка со слоником.
+- `store/cover.png` — квадратная обложка с осликом.
 
 ## Обновление
 

@@ -6,41 +6,42 @@
             <listEntry value="2">@Strings.LangEn</listEntry>
         </settingConfig>
     </setting>
-    <setting propertyKey="@Properties.AccentColor" title="@Strings.SAccent">
+    <setting propertyKey="@Properties.Style" title="@Strings.SStyle">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.ColorLime</listEntry>
-            <listEntry value="1">@Strings.ColorCyan</listEntry>
-            <listEntry value="2">@Strings.ColorMagenta</listEntry>
-            <listEntry value="3">@Strings.ColorOrange</listEntry>
-            <listEntry value="4">@Strings.ColorViolet</listEntry>
-            <listEntry value="5">@Strings.ColorGrass</listEntry>
-            <listEntry value="6">@Strings.ColorWhite</listEntry>
+            <listEntry value="0">@Strings.StyleCut</listEntry>
+            <listEntry value="1">@Strings.StyleNight</listEntry>
         </settingConfig>
     </setting>
-    <setting propertyKey="@Properties.RoadColor" title="@Strings.SRoad">
+    <setting propertyKey="@Properties.Hero" title="@Strings.SHero">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.ColorLime</listEntry>
-            <listEntry value="1">@Strings.ColorCyan</listEntry>
-            <listEntry value="2">@Strings.ColorMagenta</listEntry>
-            <listEntry value="3">@Strings.ColorOrange</listEntry>
-            <listEntry value="4">@Strings.ColorViolet</listEntry>
-            <listEntry value="5">@Strings.ColorGrass</listEntry>
-            <listEntry value="6">@Strings.ColorWhite</listEntry>
+            <listEntry value="0">@Strings.HeroDonkey</listEntry>
+            <listEntry value="1">@Strings.HeroTurtle</listEntry>
+            <listEntry value="2">@Strings.HeroSloth</listEntry>
+            <listEntry value="3">@Strings.HeroHedgehog</listEntry>
+            <listEntry value="4">@Strings.HeroSnail</listEntry>
+            <listEntry value="5">@Strings.HeroElephant</listEntry>
+            <listEntry value="6">@Strings.HeroNone</listEntry>
         </settingConfig>
     </setting>
-    <setting propertyKey="@Properties.Gradients" title="@Strings.SGradients">
-        <settingConfig type="boolean"/>
-    </setting>
-    <setting propertyKey="@Properties.BgStyle" title="@Strings.SBg">
+    <setting propertyKey="@Properties.Block1" title="@Strings.SBlock1">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.BgBlack</listEntry>
-            <listEntry value="1">@Strings.BgInk</listEntry>
+            <listEntry value="0">@Strings.B1HrWeather</listEntry>
+            <listEntry value="1">@Strings.B1WorkoutWeather</listEntry>
+            <listEntry value="2">@Strings.B1WorkoutHr</listEntry>
         </settingConfig>
     </setting>
-    <setting propertyKey="@Properties.TimeFontStyle" title="@Strings.SFont">
+    <setting propertyKey="@Properties.Block2" title="@Strings.SBlock2">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.FontMchi</listEntry>
-            <listEntry value="1">@Strings.FontSystem</listEntry>
+            <listEntry value="0">@Strings.B2KmLoad</listEntry>
+            <listEntry value="1">@Strings.B2KmThresholds</listEntry>
+            <listEntry value="2">@Strings.B2LoadThresholds</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Block3" title="@Strings.SBlock3">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.B3ReadyBody</listEntry>
+            <listEntry value="1">@Strings.B3BodyStress</listEntry>
+            <listEntry value="2">@Strings.B3ReadyStress</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.Field1" title="@Strings.SField1">
@@ -87,54 +88,44 @@
             <listEntry value="17">@Strings.FLastScore</listEntry>
         </settingConfig>
     </setting>
-    <setting propertyKey="@Properties.Row1" title="@Strings.SRow1">
+    <setting propertyKey="@Properties.AccentColor" title="@Strings.SAccent">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.FOff</listEntry>
-            <listEntry value="1">@Strings.FHr</listEntry>
-            <listEntry value="2">@Strings.FSteps</listEntry>
-            <listEntry value="3">@Strings.FCalories</listEntry>
-            <listEntry value="4">@Strings.FBodyBattery</listEntry>
-            <listEntry value="5">@Strings.FStress</listEntry>
-            <listEntry value="6">@Strings.FBattery</listEntry>
-            <listEntry value="7">@Strings.FDistance</listEntry>
-            <listEntry value="8">@Strings.FFloors</listEntry>
-            <listEntry value="9">@Strings.FActiveMin</listEntry>
-            <listEntry value="10">@Strings.FRecovery</listEntry>
-            <listEntry value="11">@Strings.FTemperature</listEntry>
-            <listEntry value="12">@Strings.FNotifications</listEntry>
-            <listEntry value="13">@Strings.FMchi</listEntry>
-            <listEntry value="14">@Strings.FSeconds</listEntry>
-            <listEntry value="15">@Strings.FWeekKm</listEntry>
-            <listEntry value="16">@Strings.FRaceDays</listEntry>
-            <listEntry value="17">@Strings.FLastScore</listEntry>
+            <listEntry value="0">@Strings.ColorLime</listEntry>
+            <listEntry value="1">@Strings.ColorCyan</listEntry>
+            <listEntry value="2">@Strings.ColorMagenta</listEntry>
+            <listEntry value="3">@Strings.ColorOrange</listEntry>
+            <listEntry value="4">@Strings.ColorViolet</listEntry>
+            <listEntry value="5">@Strings.ColorGrass</listEntry>
+            <listEntry value="6">@Strings.ColorWhite</listEntry>
         </settingConfig>
     </setting>
-    <setting propertyKey="@Properties.Row2" title="@Strings.SRow2">
+    <setting propertyKey="@Properties.RoadColor" title="@Strings.SRoad">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.FOff</listEntry>
-            <listEntry value="1">@Strings.FHr</listEntry>
-            <listEntry value="2">@Strings.FSteps</listEntry>
-            <listEntry value="3">@Strings.FCalories</listEntry>
-            <listEntry value="4">@Strings.FBodyBattery</listEntry>
-            <listEntry value="5">@Strings.FStress</listEntry>
-            <listEntry value="6">@Strings.FBattery</listEntry>
-            <listEntry value="7">@Strings.FDistance</listEntry>
-            <listEntry value="8">@Strings.FFloors</listEntry>
-            <listEntry value="9">@Strings.FActiveMin</listEntry>
-            <listEntry value="10">@Strings.FRecovery</listEntry>
-            <listEntry value="11">@Strings.FTemperature</listEntry>
-            <listEntry value="12">@Strings.FNotifications</listEntry>
-            <listEntry value="13">@Strings.FMchi</listEntry>
-            <listEntry value="14">@Strings.FSeconds</listEntry>
-            <listEntry value="15">@Strings.FWeekKm</listEntry>
-            <listEntry value="16">@Strings.FRaceDays</listEntry>
-            <listEntry value="17">@Strings.FLastScore</listEntry>
+            <listEntry value="0">@Strings.ColorLime</listEntry>
+            <listEntry value="1">@Strings.ColorCyan</listEntry>
+            <listEntry value="2">@Strings.ColorMagenta</listEntry>
+            <listEntry value="3">@Strings.ColorOrange</listEntry>
+            <listEntry value="4">@Strings.ColorViolet</listEntry>
+            <listEntry value="5">@Strings.ColorGrass</listEntry>
+            <listEntry value="6">@Strings.ColorWhite</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Gradients" title="@Strings.SGradients">
+        <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.BgStyle" title="@Strings.SBg">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.BgBlack</listEntry>
+            <listEntry value="1">@Strings.BgInk</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.TimeFontStyle" title="@Strings.SFont">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FontMchi</listEntry>
+            <listEntry value="1">@Strings.FontSystem</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.ShowSlogan" title="@Strings.SSlogan">
-        <settingConfig type="boolean"/>
-    </setting>
-    <setting propertyKey="@Properties.ShowElephant" title="@Strings.SElephant">
         <settingConfig type="boolean"/>
     </setting>
     <setting propertyKey="@Properties.DemoData" title="@Strings.SDemo">

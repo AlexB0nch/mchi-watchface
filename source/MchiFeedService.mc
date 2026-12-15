@@ -68,6 +68,19 @@ class MchiFeedService extends System.ServiceDelegate {
             out["score"] = num(data["last_score"]);
             out["race"] = num(data["race_days"]);
             out["readiness"] = num(data["readiness"]);
+
+            // Нагрузка из Intervals и пороги пульса
+            var load = data["load"];
+            if (load instanceof Dictionary) {
+                out["fit"] = num(load["fitness"]);
+                out["fat"] = num(load["fatigue"]);
+                out["form"] = num(load["form"]);
+            }
+            var thr = data["thresholds"];
+            if (thr instanceof Dictionary) {
+                out["aet"] = num(thr["aet"]);
+                out["lthr"] = num(thr["lthr"]);
+            }
         }
         Background.exit(out);
     }

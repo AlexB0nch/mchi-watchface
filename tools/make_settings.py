@@ -13,19 +13,17 @@ FACE = [
     # english, русский
     ("TOO SLOW TO WIN", "СЛИШКОМ МЕДЛЕННЫЙ, ЧТОБЫ ПОБЕДИТЬ"),
     ("TOO STUBBORN TO QUIT", "СЛИШКОМ УПРЯМЫЙ, ЧТОБЫ БРОСИТЬ"),
-    ("PLAN", "ПЛАН"),
     ("Rest day", "Отдых"),
-    ("week", "неделя"),
     ("km", "км"),
     ("mi", "ми"),
     # подписи полей, в том же порядке, что FIELDS ниже (первая — «Выключено»)
     ("-,bpm,steps,kcal,body,stress,battery,km,floors,active,recovery h,temp,alerts,ready,sec,km / week,race,score",
      "-,пульс,шагов,ккал,body,стресс,заряд,км,этажей,актив.,ч восст.,темп.,уведом.,готов,сек,км / нед,старт,оценка"),
-    ("day to race,days to race,days to race", "день до старта,дня до старта,дней до старта"),
     ("SUNDAY,MONDAY,TUESDAY,WEDNESDAY,THURSDAY,FRIDAY,SATURDAY",
      "ВОСКРЕСЕНЬЕ,ПОНЕДЕЛЬНИК,ВТОРНИК,СРЕДА,ЧЕТВЕРГ,ПЯТНИЦА,СУББОТА"),
     ("JANUARY,FEBRUARY,MARCH,APRIL,MAY,JUNE,JULY,AUGUST,SEPTEMBER,OCTOBER,NOVEMBER,DECEMBER",
      "ЯНВАРЯ,ФЕВРАЛЯ,МАРТА,АПРЕЛЯ,МАЯ,ИЮНЯ,ИЮЛЯ,АВГУСТА,СЕНТЯБРЯ,ОКТЯБРЯ,НОЯБРЯ,ДЕКАБРЯ"),
+    ("d", "дн"),
 ]
 FACE_EN = "|".join(f[0] for f in FACE)
 FACE_RU = "|".join(f[1] for f in FACE)
@@ -36,11 +34,13 @@ S = [
     ("FaceEn", FACE_EN, FACE_EN), ("FaceRu", FACE_RU, FACE_RU),
     # заголовки настроек
     ("SLanguage", "Language / Язык", "Язык / Language"), ("SGradients", "Gradients", "Градиенты"),
-    ("SAccent", "Panel color", "Цвет панели"), ("SRoad", "Road color", "Цвет пройденной дороги"),
+    ("SAccent", "Main color", "Основной цвет"), ("SRoad", "Road color", "Цвет пройденной дороги"),
     ("SBg", "Background", "Фон"), ("SFont", "Time font", "Шрифт времени"),
-    ("SField1", "Under time, left", "Под временем, слева"), ("SField2", "Under time, right", "Под временем, справа"),
-    ("SRow1", "Panel, row 1", "Панель, строка 1"), ("SRow2", "Panel, row 2", "Панель, строка 2"),
-    ("SSlogan", "Slogan around the edge", "Слоган по краю"), ("SElephant", "Elephant on the road", "Слоник на дороге"),
+    ("SField1", "Under time, line 1", "Под временем, строка 1"), ("SField2", "Under time, line 2", "Под временем, строка 2"),
+    ("SStyle", "Style", "Стиль"), ("SHero", "Hero on the road", "Герой на дороге"),
+    ("SBlock1", "Top block", "Верхний блок"), ("SBlock2", "Middle block", "Средний блок"),
+    ("SBlock3", "Lower block", "Нижний блок"),
+    ("SSlogan", "Slogan around the edge", "Слоган по краю"),
     ("SDemo", "Demo MCHI data", "Демо-данные МЧИ"),
     ("SFeedUrl", "mchi.site feed URL", "Адрес фида mchi.site"),
     ("SFeedUrlPrompt", "https://mchi.site/api/watch/today", "https://mchi.site/api/watch/today"),
@@ -53,6 +53,19 @@ COLORS = [("ColorLime", "Lime", "Лайм"), ("ColorCyan", "Cyan", "Бирюза
           ("ColorWhite", "White", "Белый")]
 LANG = [("LangAuto", "Same as watch / Как на часах", "Как на часах / Same as watch"),
         ("LangRu", "Русский", "Русский"), ("LangEn", "English", "English")]
+STYLE = [("StyleCut", "Layers: day", "Слои: день"), ("StyleNight", "Layers: night (saves battery)", "Слои: ночь (экономит батарею)")]
+HERO = [("HeroDonkey", "Donkey", "Ослик"), ("HeroTurtle", "Turtle", "Черепаха"), ("HeroSloth", "Sloth", "Ленивец"),
+        ("HeroHedgehog", "Hedgehog", "Ёж"), ("HeroSnail", "Snail", "Улитка"), ("HeroElephant", "Elephant", "Слон"),
+        ("HeroNone", "Nobody", "Никого")]
+BLOCK1 = [("B1HrWeather", "Heart rate and weather", "Пульс и погода"),
+          ("B1WorkoutWeather", "Workout and weather", "Тренировка и погода"),
+          ("B1WorkoutHr", "Workout and heart rate", "Тренировка и пульс")]
+BLOCK2 = [("B2KmLoad", "Week km; fitness, fatigue, form", "Км недели; фитнес, усталость, форма"),
+          ("B2KmThresholds", "Week km; heart rate thresholds", "Км недели; пороги пульса"),
+          ("B2LoadThresholds", "Fitness, fatigue, form; thresholds", "Фитнес, усталость, форма; пороги")]
+BLOCK3 = [("B3ReadyBody", "Readiness and Body Battery", "Готовность и Body Battery"),
+          ("B3BodyStress", "Body Battery and stress", "Body Battery и стресс"),
+          ("B3ReadyStress", "Readiness and stress", "Готовность и стресс")]
 BG = [("BgBlack", "Black (saves battery)", "Чёрный (экономит батарею)"), ("BgInk", "Ink (mchi.site)", "Чернильный (mchi.site)")]
 FONT = [("FontMchi", "Sport (Saira)", "Спортивный (Saira)"), ("FontSystem", "Garmin system", "Системный Garmin")]
 FIELDS = [("FOff", "Off", "Выключено"), ("FHr", "Heart rate", "Пульс"), ("FSteps", "Steps", "Шаги"),
@@ -64,7 +77,7 @@ FIELDS = [("FOff", "Off", "Выключено"), ("FHr", "Heart rate", "Пуль
           ("FSeconds", "Seconds", "Секунды"), ("FWeekKm", "MCHI week km", "Км за неделю (МЧИ)"),
           ("FRaceDays", "Days to race (MCHI)", "Дней до старта (МЧИ)"), ("FLastScore", "Last workout score (MCHI)", "Оценка прошлой тренировки (МЧИ)")]
 
-ALL = S + LANG + COLORS + BG + FONT + FIELDS
+ALL = S + LANG + STYLE + HERO + BLOCK1 + BLOCK2 + BLOCK3 + COLORS + BG + FONT + FIELDS
 
 
 def lst(prop, title, items):
@@ -90,11 +103,12 @@ def main():
 
     parts = [
         lst("Language", "SLanguage", LANG),
+        lst("Style", "SStyle", STYLE), lst("Hero", "SHero", HERO),
+        lst("Block1", "SBlock1", BLOCK1), lst("Block2", "SBlock2", BLOCK2), lst("Block3", "SBlock3", BLOCK3),
+        lst("Field1", "SField1", FIELDS), lst("Field2", "SField2", FIELDS),
         lst("AccentColor", "SAccent", COLORS), lst("RoadColor", "SRoad", COLORS), boolean("Gradients", "SGradients"),
         lst("BgStyle", "SBg", BG), lst("TimeFontStyle", "SFont", FONT),
-        lst("Field1", "SField1", FIELDS), lst("Field2", "SField2", FIELDS),
-        lst("Row1", "SRow1", FIELDS), lst("Row2", "SRow2", FIELDS),
-        boolean("ShowSlogan", "SSlogan"), boolean("ShowElephant", "SElephant"), boolean("DemoData", "SDemo"),
+        boolean("ShowSlogan", "SSlogan"), boolean("DemoData", "SDemo"),
         text("MchiFeedUrl", "SFeedUrl", "SFeedUrlPrompt"), text("MchiToken", "SToken", "STokenPrompt"),
     ]
     open("resources/settings/settings.xml", "w", encoding="utf-8", newline="\n").write(

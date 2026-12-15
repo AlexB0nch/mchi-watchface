@@ -2,17 +2,18 @@ import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
 
-// Дорога недели: она же граница между чёрной половиной и цветной панелью.
+// Дорога недели: она же граница между чёрной половиной и цветными слоями.
 // Форма задаётся опорными точками MchiTheme.ROAD.
 class MchiRoad {
 
-    // Панель рисуется одним многоугольником, а Garmin разрешает в нём 64 точки:
+    // Левая половина рисуется одним многоугольником, а Garmin разрешает в нём 64 точки:
     // 60 точек дороги и 2 угла экрана.
     private const COUNT = 60;
 
     private var _w;
     private var _pts = [];
-    private var _first = 0;   // видимый участок: низ экрана (старт) и верх (финиш)
+    private var _normals = [];   // единичный вектор вправо от дороги в каждой точке
+    private var _first = 0;      // видимый участок: низ экрана (старт) и верх (финиш)
     private var _last = 0;
 
     function initialize(width) {
@@ -56,6 +57,13 @@ class MchiRoad {
         }
         _pts.add(raw[raw.size() - 1]);
 
+        for (var i = 0; i < COUNT; i++) {
+            var a = _pts[i > 0 ? i - 1 : 0];
+            var b = _pts[i < COUNT - 1 ? i + 1 : COUNT - 1];
+            var len = dist(a, b);
+            _normals.add([-(b[1] - a[1]) / len, (b[0] - a[0]) / len]);
+        }
+
         var center = [_w / 2.0, _w / 2.0];
         _first = 0;
         while (_first < COUNT - 2 && dist(_pts[_first], center) > _w * 0.46) {
@@ -82,30 +90,56 @@ class MchiRoad {
         return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
     }
 
-    // Фон. Сначала панель на весь экран, потом левая половина поверх неё до середины дороги.
-    function drawBackground(dc, bg, panel, gradient, panelTo) {
-        if (!gradient) {
-            dc.setColor(Graphics.COLOR_TRANSPARENT, bg);
+    // Край дороги на высоте y: side = 1 справа, -1 слева.
+    function edge(y, side) {
+        var i = COUNT - 1;
+        while (i > 1 && _pts[i - 1][1] <= y) {
+            i--;
+        }
+        var a = _pts[i];
+        var b = _pts[i - 1];
+        var x = a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]);
+        return x + side * _w * MchiTheme.ROAD_HALF / _normals[i][0];
+    }
+
+    // Фон. Сначала слои на весь экран, потом левая половина поверх них до середины дороги.
+    function drawBackground(dc, night, bg, panel, gradient, panelTo) {
+        var cuts = MchiTheme.CUTS;
+        if (night) {
+            dc.setColor(MchiTheme.LAYER_TOP, MchiTheme.LAYER_TOP);
             dc.clear();
+            band(dc, cuts[0], cuts[1], MchiTheme.NIGHT_MID);
+            band(dc, cuts[1], cuts[2], MchiTheme.NIGHT_LOW);
+            for (var i = 0; i < 3; i++) {
+                band(dc, cuts[i] - 0.0024, cuts[i] + 0.0024, panel);
+            }
+        } else {
+            if (gradient) {
+                // Широкие диагональные полосы от левого верхнего угла к правому нижнему.
+                var steps = 72;
+                dc.setPenWidth(_w * 1.4143 / steps + 3);
+                for (var k = 0; k <= steps; k++) {
+                    var t = k.toFloat() / steps;
+                    var d = 2.0 * _w * t;
+                    dc.setColor(MchiColor.mix(panel, panelTo, t * t * (3 - 2 * t)), Graphics.COLOR_TRANSPARENT);
+                    dc.drawLine(d, 0, 0, d);
+                }
+            } else {
+                dc.setColor(panel, panel);
+                dc.clear();
+            }
+            band(dc, -0.1, cuts[0], MchiTheme.LAYER_TOP);
+            band(dc, cuts[1], cuts[2], MchiTheme.LAYER_LOW);
+        }
+
+        if (!gradient) {
             var poly = _pts.slice(0, null);
-            poly.add([_w, 0]);
-            poly.add([_w, _w]);
-            dc.setColor(panel, Graphics.COLOR_TRANSPARENT);
+            poly.add([0, 0]);
+            poly.add([0, _w]);
+            dc.setColor(bg, Graphics.COLOR_TRANSPARENT);
             dc.fillPolygon(poly);
             return;
         }
-
-        // Панель: широкие диагональные полосы от левого верхнего угла к правому нижнему.
-        var steps = 72;
-        var size = _w * 1.0;
-        dc.setPenWidth(_w * 1.4143 / steps + 3);
-        for (var k = 0; k <= steps; k++) {
-            var t = k.toFloat() / steps;
-            var d = 2 * size * t;
-            dc.setColor(MchiColor.mix(panel, panelTo, t * t * (3 - 2 * t)), Graphics.COLOR_TRANSPARENT);
-            dc.drawLine(d, 0, 0, d);
-        }
-
         // Левая половина: горизонтальные полоски по 2 пикселя до середины дороги.
         var i = COUNT - 1;
         for (var y = 0; y < _w; y += 2) {
@@ -123,100 +157,161 @@ class MchiRoad {
         }
     }
 
-    // Дорога со слоником поверх фона и цифр времени.
-    // frac — доля пройденного, 0..1. elephant может быть null.
-    function drawRoad(dc, frac, done, doneTo, elephant) {
-        var width = _w * MchiTheme.ROAD_WIDTH;
-        stroke(dc, 0, COUNT - 1, null, width + _w * MchiTheme.ROAD_EDGE * 2, Graphics.COLOR_BLACK);
-        stroke(dc, 0, COUNT - 1, null, width, MchiTheme.INK_700);
+    // Слой с косым верхом и низом. Левый край спрятан под чёрной половиной.
+    private function band(dc, from, to, color) {
+        var k = _w * MchiTheme.CUT_SLOPE;
+        var l = _w * 0.2;
+        var r = _w * 1.03;
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon([[l, _w * from + k], [r, _w * from - k], [r, _w * to - k], [l, _w * to + k]]);
+    }
+
+    // Неоновая дорога с героем поверх фона и цифр времени.
+    // frac — доля пройденного, 0..1. stops — цвета пройденного снизу вверх. hero может быть null.
+    function drawRoad(dc, frac, stops, hero) {
+        stroke(dc, 0, COUNT - 1, null, 0, _w * MchiTheme.ROAD_HALF * 2, Graphics.COLOR_BLACK);
 
         var pos = _first + (_last - _first) * frac;
         var i = Math.floor(pos).toNumber();
         if (i > COUNT - 2) {
             i = COUNT - 2;
         }
-        var here = between(_pts[i], _pts[i + 1], pos - i);
+        var part = pos - i;
+        var at = _w * MchiTheme.NEON_AT;
+        var core = _w * MchiTheme.NEON_CORE;
+        for (var side = -1; side <= 1; side += 2) {
+            stroke(dc, i, COUNT - 1, null, at * side, core * 0.55, MchiTheme.ROAD_DIM);
+        }
         if (frac > 0) {
-            stroke(dc, 0, i, here, width, done);
-            if (doneTo != null) {
-                // Перелив вдоль пройденного пути: короткие куски поверх сплошной полосы.
-                for (var k = 0; k < i; k += 2) {
-                    var last = k + 3 >= i;
-                    stroke(dc, k, last ? i : k + 3, last ? here : null, width,
-                        MchiColor.mix(done, doneTo, k.toFloat() / i));
+            // Сначала сияние, потом яркая линия: короткими кусками, чтобы цвет перетекал.
+            for (var pass = 0; pass < 2; pass++) {
+                for (var k = 0; k <= i; k += 4) {
+                    var end = k + 4 < i ? k + 4 : i;
+                    var color = MchiColor.stops(stops, k.toFloat() / (i > 0 ? i : 1));
+                    if (pass == 0) {
+                        color = MchiColor.mix(0x000000, color, 0.28);
+                    }
+                    for (var side = -1; side <= 1; side += 2) {
+                        stroke(dc, k, end, end == i ? part : null, at * side,
+                            pass == 0 ? _w * MchiTheme.NEON_GLOW : core, color);
+                    }
                 }
             }
         }
 
-        // Прерывистая разметка
-        dc.setPenWidth(_w > 430 ? 3 : 2);
-        dc.setColor(MchiTheme.PAPER, Graphics.COLOR_TRANSPARENT);
-        for (var k = 0; k < COUNT - 1; k += 2) {
-            dc.drawLine(_pts[k][0], _pts[k][1], _pts[k + 1][0], _pts[k + 1][1]);
+        // Разметка точками
+        var r = _w > 430 ? 2 : 1.4;
+        for (var k = 0; k < COUNT; k++) {
+            dc.setColor(k <= pos ? MchiTheme.ROAD_DOTS : MchiTheme.ROAD_DIM, Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(_pts[k][0], _pts[k][1], r);
         }
 
-        drawFlag(dc, _pts[_last]);
-        if (elephant != null) {
-            drawElephant(dc, elephant, i, here);
+        drawFinish(dc);
+        if (hero != null) {
+            var here = between(_pts[i], _pts[i + 1], part);
+            // В начале недели герой ждёт внизу дороги, но целиком на экране.
+            for (var k = i; here[1] > _w * 0.83 && k < COUNT - 1; k++) {
+                here = _pts[k + 1];
+            }
+            // Он чуть левее середины дороги: справа от него цифры.
+            // Вверху дорога уходит вдаль, поэтому герой там меньше и не закрывает дату.
+            var far = here[1] / _w;
+            var size = far >= 0.45 ? 1.0 : 0.6 + 0.4 * (far > 0.1 ? far - 0.1 : 0) / 0.35;
+            var w = hero.getWidth() * size;
+            var x = here[0] - w * 0.54;
+            var y = here[1] - hero.getHeight() * size * 0.55;
+            if (far > 0.40 && far < 0.60 && x + w > _w * 0.579) {
+                x = _w * 0.579 - w;
+            }
+            if (size == 1.0) {
+                dc.drawBitmap(x, y, hero);
+            } else {
+                var t = new Graphics.AffineTransform();
+                t.scale(size, size);
+                dc.drawBitmap2(x, y, hero, { :transform => t, :filterMode => Graphics.FILTER_MODE_BILINEAR });
+            }
         }
     }
 
-    // Полоса шириной width по точкам start..to и дальше до tail (если он есть).
-    // Рисуется многоугольниками: у толстых линий Garmin края получаются зубчатыми.
-    private function stroke(dc, start, to, tail, width, color) {
-        var line = _pts.slice(start, to + 1);
-        if (tail != null && dist(_pts[to], tail) > 0.5) {
-            line.add(tail);
-        }
-        var n = line.size();
-        if (n < 2) {
-            return;
-        }
+    // Полоса вдоль дороги от точки start до to (и ещё на долю tail дальше).
+    // offset — сдвиг вправо от середины. Рисуется многоугольниками: у толстых линий
+    // Garmin края получаются зубчатыми.
+    private function stroke(dc, start, to, tail, offset, width, color) {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        var a = offset + width / 2;
+        var b = offset - width / 2;
         // В одном многоугольнике не больше 64 точек: по 25 с каждой стороны, с перекрытием.
-        for (var from = 0; from < n - 1; from += 23) {
-            var end = from + 24 < n - 1 ? from + 24 : n - 1;
-            var side = [];
+        for (var from = start; from == start || from < to; from += 23) {
+            var end = from + 24 < to ? from + 24 : to;
+            var line = [];
             var back = [];
             for (var i = from; i <= end; i++) {
-                var a = line[i > 0 ? i - 1 : 0];
-                var b = line[i < n - 1 ? i + 1 : n - 1];
-                var len = dist(a, b);
-                var nx = -(b[1] - a[1]) / len * width / 2;
-                var ny = (b[0] - a[0]) / len * width / 2;
-                side.add([line[i][0] + nx, line[i][1] + ny]);
-                back.add([line[i][0] - nx, line[i][1] - ny]);
+                var p = _pts[i];
+                var n = _normals[i];
+                line.add([p[0] + n[0] * a, p[1] + n[1] * a]);
+                back.add([p[0] + n[0] * b, p[1] + n[1] * b]);
             }
-            for (var i = back.size() - 1; i >= 0; i--) {
-                side.add(back[i]);
+            if (end == to && tail != null && tail > 0.05 && to < COUNT - 1) {
+                var p = between(_pts[to], _pts[to + 1], tail);
+                var n = _normals[to];
+                line.add([p[0] + n[0] * a, p[1] + n[1] * a]);
+                back.add([p[0] + n[0] * b, p[1] + n[1] * b]);
             }
-            dc.fillPolygon(side);
+            if (line.size() > 1) {
+                for (var i = back.size() - 1; i >= 0; i--) {
+                    line.add(back[i]);
+                }
+                dc.fillPolygon(line);
+            }
         }
     }
 
-    private function drawFlag(dc, p) {
-        var s = _w * 0.052;
-        dc.setColor(MchiTheme.WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(3);
-        dc.drawLine(p[0], p[1], p[0], p[1] - s);
-        dc.fillPolygon([[p[0], p[1] - s], [p[0] + s * 0.8, p[1] - s * 0.72], [p[0], p[1] - s * 0.44]]);
+    // Финиш недели: клетчатая лента поперёк дороги.
+    private function drawFinish(dc) {
+        var p = _pts[_last];
+        var n = _normals[_last];
+        var half = _w * 0.0265;
+        var c = half / 3;
+        for (var k = 0; k < 6; k++) {
+            for (var j = 0; j < 2; j++) {
+                var u = -half + k * c;
+                var v = j * c;
+                dc.setColor((k + j) % 2 == 1 ? MchiTheme.WHITE : MchiTheme.INK_900, Graphics.COLOR_TRANSPARENT);
+                // вдоль дороги вверх — это вектор (n.y, -n.x)
+                dc.fillPolygon([
+                    [p[0] + n[0] * u + n[1] * v, p[1] + n[1] * u - n[0] * v],
+                    [p[0] + n[0] * (u + c) + n[1] * v, p[1] + n[1] * (u + c) - n[0] * v],
+                    [p[0] + n[0] * (u + c) + n[1] * (v + c), p[1] + n[1] * (u + c) - n[0] * (v + c)],
+                    [p[0] + n[0] * u + n[1] * (v + c), p[1] + n[1] * u - n[0] * (v + c)]
+                ]);
+            }
+        }
     }
 
-    // Слоник лезет вверх по дороге, наклон повторяет её изгиб.
-    private function drawElephant(dc, bitmap, i, here) {
-        var a = _pts[i > 3 ? i - 3 : 0];
-        var b = _pts[i + 3 < COUNT ? i + 3 : COUNT - 1];
-        var angle = Math.atan2(b[1] - a[1], b[0] - a[0]);
-        if (angle < -0.85) {
-            angle = -0.85;   // круче 49° он выглядит стоящим на хвосте
+    // Заряд часов: вторая полоса справа от дороги, заполняется снизу вверх.
+    function drawLane(dc, level, on, off) {
+        var from = 0;
+        while (_pts[from][1] > _w * MchiTheme.LANE_FROM) {
+            from++;
         }
-        var feet = _w * 0.038;   // ноги — у правого края полотна
-        var t = new Graphics.AffineTransform();
-        t.rotate(angle.toFloat());
-        t.translate(-bitmap.getWidth() / 2.0, feet - bitmap.getHeight());
-        dc.drawBitmap2(here[0], here[1], bitmap, {
-            :transform => t,
-            :filterMode => Graphics.FILTER_MODE_BILINEAR
-        });
+        var to = from;
+        while (_pts[to + 1][1] >= _w * MchiTheme.LANE_TO) {
+            to++;
+        }
+        var at = _w * MchiTheme.LANE_AT;
+        var width = _w * MchiTheme.LANE_WIDTH;
+        stroke(dc, from, to, null, at, width, off);
+        cap(dc, to, 0, at, width, off);
+        var pos = from + (to - from) * level;
+        var i = Math.floor(pos).toNumber();
+        stroke(dc, from, i, pos - i, at, width, on);
+        cap(dc, from, 0, at, width, on);
+        cap(dc, i, pos - i, at, width, on);
+    }
+
+    private function cap(dc, i, tail, at, width, color) {
+        var p = tail > 0 ? between(_pts[i], _pts[i + 1], tail) : _pts[i];
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(p[0] + _normals[i][0] * at, p[1] + _normals[i][1] * at, width / 2);
     }
 }

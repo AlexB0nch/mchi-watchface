@@ -30,12 +30,17 @@ enum {
     F_LAST_SCORE = 17
 }
 
-// Циферблат «Тропа»: слева время, справа панель МЧИ, между ними дорога недели.
+// Циферблат «Тропа»: слева время, справа слои с данными, между ними дорога недели.
 class MchiFaceView extends WatchUi.WatchFace {
 
     private const CENTER = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
     private const RIGHT = Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER;
     private const LEFT = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
+
+    // Части строки для row(): текст, значок, промежуток
+    private const TEXT = 0;
+    private const ICON = 1;
+    private const GAP = 2;
 
     private var _w = 0;
     private var _lowPower = false;   // часы «спят» (рука опущена)
@@ -44,17 +49,18 @@ class MchiFaceView extends WatchUi.WatchFace {
     // Шрифты, картинки, строки
     private var _timeFont = null;
     private var _aodFont = null;
-    private var _small = null;
     private var _medium = null;
     private var _large = null;
-    private var _xl = null;
+    private var _siteFont = null;
     private var _sloganFont = null;
-    private var _elephant = null;
+    private var _icons = [];         // [шрифт значков, его размер в пикселях]
+    private var _fonts = {};         // Roboto Condensed по высоте строки в пикселях
+    private var _fits = {};          // подобранный размер каждой строки
+    private var _hero = null;
 
     // Тексты на выбранном языке, порядок — в tools/make_settings.py (FACE)
     private var _str = {};
     private var _captions = [];
-    private var _raceWords = [];
     private var _days = [];
     private var _months = [];
 
@@ -64,16 +70,20 @@ class MchiFaceView extends WatchUi.WatchFace {
     private var _scene = null;
     private var _sceneKey = "";
 
+    // График пульса пересчитывается раз в пять минут
+    private var _spark = null;
+    private var _sparkAt = null;
+
     // Настройки
+    private var _night = false;
     private var _accent = MchiTheme.LIME;
     private var _accentTo = MchiTheme.LIME;
-    private var _roadColor = MchiTheme.ORANGE;
-    private var _roadTo = MchiTheme.ORANGE;
+    private var _roadStops = MchiTheme.NEON;
     private var _gradient = true;
     private var _bg = 0x000000;
-    private var _fields = [F_HR, F_BODY_BATTERY, F_LAST_SCORE, F_RACE_DAYS];
+    private var _blocks = [0, 0, 0];
+    private var _fields = [F_RACE_DAYS, F_STRESS];
     private var _showSlogan = true;
-    private var _showElephant = true;
     private var _demo = false;
 
     function initialize() {
@@ -87,21 +97,33 @@ class MchiFaceView extends WatchUi.WatchFace {
         _burnIn = (ds has :requiresBurnInProtection) && ds.requiresBurnInProtection;
 
         _road = new MchiRoad(_w);
-        _elephant = WatchUi.loadResource(Rez.Drawables.Elephant);
         _aodFont = WatchUi.loadResource(Rez.Fonts.AodFont);
-        _small = vector(MchiTheme.SIZE_SMALL, Graphics.FONT_XTINY);
-        _medium = vector(MchiTheme.SIZE_MEDIUM, Graphics.FONT_XTINY);
-        _large = vector(MchiTheme.SIZE_LARGE, Graphics.FONT_TINY);
-        _xl = vector(MchiTheme.SIZE_XL, Graphics.FONT_MEDIUM);
-        _sloganFont = vector(MchiTheme.SIZE_SLOGAN, null);
+        _icons = [
+            [WatchUi.loadResource(Rez.Fonts.IconsS), _w * 19 / 416.0],
+            [WatchUi.loadResource(Rez.Fonts.IconsM), _w * 27 / 416.0],
+            [WatchUi.loadResource(Rez.Fonts.IconsL), _w * 37 / 416.0]
+        ];
+        _medium = vector(_w * MchiTheme.SIZE_MEDIUM, Graphics.FONT_XTINY);
+        _large = vector(_w * MchiTheme.SIZE_LARGE, Graphics.FONT_TINY);
+        _siteFont = vector(_w * MchiTheme.SIZE_SITE, null);
+        _sloganFont = vector(_w * MchiTheme.SIZE_SLOGAN, null);
     }
 
-    private function vector(size, fallback) {
+    private function vector(height, fallback) {
         var f = Graphics.getVectorFont({
             :face => ["RobotoCondensedBold", "RobotoCondensedRegular"],
-            :size => (_w * size + 0.5).toNumber()
+            :size => (height + 0.5).toNumber()
         });
         return f != null ? f : fallback;
+    }
+
+    // Шрифт по высоте строки, из запаса.
+    private function fontOf(height) {
+        var key = (height + 0.5).toNumber();
+        if (!_fonts.hasKey(key)) {
+            _fonts.put(key, vector(key, Graphics.FONT_XTINY));
+        }
+        return _fonts.get(key);
     }
 
     // ------------------------------------------------------------------
@@ -109,23 +131,21 @@ class MchiFaceView extends WatchUi.WatchFace {
     // ------------------------------------------------------------------
 
     function loadSettings() as Void {
-        var panel = readNumber("AccentColor", 0);
+        _night = readNumber("Style", 0) == 1;
+        var accent = readNumber("AccentColor", 0);
+        _accent = pick(MchiTheme.ACCENTS, accent);
+        _accentTo = pick(MchiTheme.ACCENTS_TO, accent);
         var road = readNumber("RoadColor", 3);
-        _accent = pick(MchiTheme.ACCENTS, panel);
-        _accentTo = pick(MchiTheme.ACCENTS_TO, panel);
-        _roadColor = pick(MchiTheme.ACCENTS, road);
-        _roadTo = pick(MchiTheme.ACCENTS_TO, road);
+        _roadStops = road == 3 ? MchiTheme.NEON
+            : [[0.0, pick(MchiTheme.ACCENTS, road)], [1.0, pick(MchiTheme.ACCENTS_TO, road)]];
         _gradient = readBool("Gradients", true);
         _bg = pick(MchiTheme.BACKGROUNDS, readNumber("BgStyle", 0));
-        _fields = [
-            readNumber("Field1", F_HR),
-            readNumber("Field2", F_BODY_BATTERY),
-            readNumber("Row1", F_LAST_SCORE),
-            readNumber("Row2", F_RACE_DAYS)
-        ];
+        _blocks = [readNumber("Block1", 0), readNumber("Block2", 0), readNumber("Block3", 0)];
+        _fields = [readNumber("Field1", F_RACE_DAYS), readNumber("Field2", F_STRESS)];
         _showSlogan = readBool("ShowSlogan", true);
-        _showElephant = readBool("ShowElephant", true);
         _demo = readBool("DemoData", false);
+        _hero = loadHero(readNumber("Hero", 0));
+        _sparkAt = null;
 
         // Шрифт времени: 0 — спортивный Saira, 1 — системный Garmin.
         if (readNumber("TimeFontStyle", 0) == 0) {
@@ -137,19 +157,31 @@ class MchiFaceView extends WatchUi.WatchFace {
         _sceneKey = "";
     }
 
+    // Порядок — список HERO в tools/make_settings.py.
+    private function loadHero(choice) {
+        switch (choice) {
+            case 0: return WatchUi.loadResource(Rez.Drawables.HeroDonkey);
+            case 1: return WatchUi.loadResource(Rez.Drawables.HeroTurtle);
+            case 2: return WatchUi.loadResource(Rez.Drawables.HeroSloth);
+            case 3: return WatchUi.loadResource(Rez.Drawables.HeroHedgehog);
+            case 4: return WatchUi.loadResource(Rez.Drawables.HeroSnail);
+            case 5: return WatchUi.loadResource(Rez.Drawables.HeroElephant);
+        }
+        return null;
+    }
+
     // 0 — как на часах, 1 — русский, 2 — английский.
     private function loadLanguage(choice) {
         var ru = choice == 1
             || (choice == 0 && System.getDeviceSettings().systemLanguage == System.LANGUAGE_RUS);
         var s = split(WatchUi.loadResource(ru ? Rez.Strings.FaceRu : Rez.Strings.FaceEn), "|");
         _str = {
-            :sloganTop => s[0], :sloganBottom => s[1], :plan => s[2], :rest => s[3],
-            :week => s[4], :km => s[5], :mi => s[6]
+            :sloganTop => s[0], :sloganBottom => s[1], :rest => s[2],
+            :km => s[3], :mi => s[4], :day => s[8]
         };
-        _captions = split(s[7], ",");
-        _raceWords = split(s[8], ",");
-        _days = split(s[9], ",");
-        _months = split(s[10], ",");
+        _captions = split(s[5], ",");
+        _days = split(s[6], ",");
+        _months = split(s[7], ",");
     }
 
     private function readNumber(key, def) {
@@ -181,17 +213,21 @@ class MchiFaceView extends WatchUi.WatchFace {
         }
 
         var feed = freshFeed();
-        drawScene(dc, weekProgress(feed), hm);
+        var level = System.getSystemStats().battery;
+        drawScene(dc, weekProgress(feed), hm, level);
         if (_showSlogan && _sloganFont != null) {
             drawSlogan(dc);
         }
         drawLeft(dc, clock, feed);
-        drawPanel(dc, clock, feed);
+        drawTop(dc, feed);
+        drawMiddle(dc, feed);
+        drawLower(dc, feed);
+        drawBottom(dc, level);
     }
 
-    // Фон, цифры времени и дорога со слоником: цифры чуть заходят под дорогу.
-    private function drawScene(dc, frac, hm) {
-        var key = (frac * 100).toNumber() + "|" + hm[0] + hm[1];
+    // Фон, цифры времени, дорога с героем и полоса заряда: цифры чуть заходят под дорогу.
+    private function drawScene(dc, frac, hm, level) {
+        var key = (frac * 100).toNumber() + "|" + hm[0] + hm[1] + "|" + level.toNumber();
         if (!key.equals(_sceneKey)) {
             _sceneKey = key;
             try {
@@ -200,7 +236,7 @@ class MchiFaceView extends WatchUi.WatchFace {
                 }
                 var sdc = _scene.getDc();
                 sdc.setAntiAlias(true);
-                paintScene(sdc, frac, hm);
+                paintScene(sdc, frac, hm, level);
             } catch (ex) {
                 _scene = null;   // не хватило графической памяти — рисуем прямо на экран
             }
@@ -208,16 +244,18 @@ class MchiFaceView extends WatchUi.WatchFace {
         if (_scene != null) {
             dc.drawBitmap(0, 0, _scene);
         } else {
-            paintScene(dc, frac, hm);
+            paintScene(dc, frac, hm, level);
         }
     }
 
-    private function paintScene(dc, frac, hm) {
-        _road.drawBackground(dc, _bg, _accent, _gradient, _accentTo);
+    private function paintScene(dc, frac, hm, level) {
+        _road.drawBackground(dc, _night, _bg, _accent, _gradient, _accentTo);
         var x = _w * MchiTheme.X_TIME;
         put(dc, x, _w * MchiTheme.Y_HOURS, _timeFont, hm[0], MchiTheme.WHITE, RIGHT);
         put(dc, x, _w * MchiTheme.Y_MINUTES, _timeFont, hm[1], _accent, RIGHT);
-        _road.drawRoad(dc, frac, _roadColor, _gradient ? _roadTo : null, _showElephant ? _elephant : null);
+        _road.drawRoad(dc, frac, _roadStops, _hero);
+        _road.drawLane(dc, level / 100.0, level <= 15 ? MchiTheme.SIGNAL : (_night ? _accent : MchiTheme.INK_900),
+            _night ? 0x3A3D66 : MchiColor.mix(panelColor(), MchiTheme.INK_900, 0.2));
     }
 
     // Доля недели по км из плана МЧИ, а без него — доля цели по шагам за день.
@@ -250,7 +288,7 @@ class MchiFaceView extends WatchUi.WatchFace {
             Graphics.RADIAL_TEXT_DIRECTION_COUNTER_CLOCKWISE);
     }
 
-    // --- Левая половина: день недели, дата, два поля под временем ---
+    // --- Левая половина: день недели, дата, две строки под временем ---
 
     private function drawLeft(dc, clock, feed) {
         var x = _w * MchiTheme.X_DATE;
@@ -259,8 +297,9 @@ class MchiFaceView extends WatchUi.WatchFace {
         var font = dc.getTextWidthInPixels(day, _large) > _w * MchiTheme.DATE_WIDTH ? _medium : _large;
         put(dc, x, _w * MchiTheme.Y_WEEKDAY, font, day, MchiTheme.WHITE, CENTER);
         put(dc, x, _w * MchiTheme.Y_DATE, _medium, dayMonth(info), MchiTheme.TEXT_2, CENTER);
-        drawField(dc, _w * MchiTheme.X_FIELD_1, _fields[0], clock, feed);
-        drawField(dc, _w * MchiTheme.X_FIELD_2, _fields[1], clock, feed);
+        for (var i = 0; i < 2; i++) {
+            drawField(dc, i, clock, feed);
+        }
     }
 
     private function weekday(info) {
@@ -271,232 +310,77 @@ class MchiFaceView extends WatchUi.WatchFace {
         return info.day + " " + _months[(info.month - 1) % 12];
     }
 
-    // Пульс и Body Battery — со значком, остальное — с подписью под числом.
-    private function drawField(dc, x, type, clock, feed) {
+    // Строка под временем: стоит посередине между слоганом и дорогой, поэтому на неё не заходит.
+    private function drawField(dc, i, clock, feed) {
+        var type = withData(_fields[i], feed);
         var value = fieldValue(type, clock, feed);
         if (value == null) {
             return;
         }
-        var y = _w * MchiTheme.Y_FIELDS;
-        if (type == F_HR || type == F_BODY_BATTERY) {
-            var icon = _w * 0.048;
-            var gap = _w * 0.010;
-            var left = x - (icon + gap + dc.getTextWidthInPixels(value, _large)) / 2;
-            if (type == F_HR) {
-                drawHeart(dc, left + icon / 2, y, icon);
-            } else {
-                drawBolt(dc, left + icon / 2, y, icon);
-            }
-            put(dc, left + icon + gap, y, _large, value, MchiTheme.WHITE, LEFT);
-        } else {
-            put(dc, x, y - _w * 0.010, _large, value, MchiTheme.WHITE, CENTER);
-            put(dc, x, y + _w * 0.044, _small, _captions[type], MchiTheme.TEXT_2, CENTER);
+        var parts = [];
+        var icon = fieldIcon(type);
+        if (icon != null) {
+            parts.add([ICON, icon[0], 0.70, icon[1]]);
+            parts.add([GAP, 0.16]);
         }
-    }
-
-    private function drawHeart(dc, x, y, s) {
-        dc.setColor(MchiTheme.MAGENTA, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x - s * 0.23, y - s * 0.14, s * 0.27);
-        dc.fillCircle(x + s * 0.23, y - s * 0.14, s * 0.27);
-        dc.fillPolygon([[x - s * 0.46, y + s * 0.01], [x + s * 0.46, y + s * 0.01], [x, y + s * 0.5]]);
-    }
-
-    private function drawBolt(dc, x, y, s) {
-        dc.setColor(MchiTheme.CYAN, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon([
-            [x + s * 0.12, y - s * 0.55], [x - s * 0.34, y + s * 0.1], [x - s * 0.02, y + s * 0.1],
-            [x - s * 0.12, y + s * 0.55], [x + s * 0.34, y - s * 0.1], [x + s * 0.02, y - s * 0.1]
+        parts.add([TEXT, value, 1.0, MchiTheme.WHITE]);
+        var caption = fieldCaption(type, icon != null);
+        if (caption != null) {
+            parts.add([GAP, 0.14]);
+            parts.add([TEXT, caption, 0.62, MchiTheme.TEXT_2]);
+        }
+        var y = _w * MchiTheme.Y_FIELDS[i];
+        var low = y + _w * 0.022 - _w / 2;
+        var r = _w * (_showSlogan ? 0.452 : 0.485);
+        row(dc, "f" + i, y, parts, 0.067, [
+            _w / 2 - Math.sqrt(r * r - low * low),
+            _road.edge(y + _w * 0.022, -1) - _w * 0.010
         ]);
     }
 
-    // --- Правая половина: панель МЧИ ---
-
-    private function drawPanel(dc, clock, feed) {
-        var ink = MchiTheme.INK_900;
-        var dim = MchiColor.mix(panelColor(), ink, 0.74);
-
-        if (_sloganFont != null) {
-            dc.setColor(ink, Graphics.COLOR_TRANSPARENT);
-            dc.drawRadialText(_w / 2, _w / 2, _medium, "mchi.site", CENTER, MchiTheme.SITE_ANGLE,
-                _w * MchiTheme.SITE_RADIUS, Graphics.RADIAL_TEXT_DIRECTION_CLOCKWISE);
+    private function fieldIcon(type) {
+        switch (type) {
+            case F_HR: return [MchiIcon.HEART, MchiTheme.MAGENTA];
+            case F_BODY_BATTERY: return [MchiIcon.BOLT, MchiTheme.CYAN];
+            case F_STRESS: return [MchiIcon.STRESS, MchiTheme.CYAN];
+            case F_RACE_DAYS: return [MchiIcon.FLAG, _accent];
+            case F_MCHI_READINESS: return [MchiIcon.RUNNER, _accent];
+            case F_WEEK_KM: return [MchiIcon.WEEK, _accent];
+            case F_STEPS: return [MchiIcon.STEPS, _accent];
+            case F_DISTANCE: return [MchiIcon.ROUTE, _accent];
+            case F_CALORIES: return [MchiIcon.FLAME, MchiTheme.ORANGE];
         }
-        if (feed != null) {
-            drawMchi(dc, clock, feed, ink, dim);
-        } else {
-            drawMetrics(dc, clock, ink, dim);
-        }
-        drawBattery(dc, ink);
+        return null;
     }
 
-    // Средний цвет панели: от него считаются подписи и линии.
-    private function panelColor() {
-        return _gradient ? MchiColor.mix(_accent, _accentTo, 0.5) : _accent;
-    }
-
-    // Без данных МЧИ: пять крупных метрик часов столбиком.
-    private function drawMetrics(dc, clock, ink, dim) {
-        var types = [F_STEPS, F_DISTANCE, F_CALORIES, withData(_fields[2], null), withData(_fields[3], null)];
-        for (var i = 0; i < types.size(); i++) {
-            var at = MchiTheme.METRICS[i];
-            var value = types[i] == F_STEPS ? stepsText() : fieldValue(types[i], clock, null);
-            if (value == null) {
-                continue;
-            }
-            // Числа выровнены по правому краю, подписи — в столбик справа от них.
-            var font = value.length() > 4 ? _large : _xl;
-            put(dc, at[0] * _w, at[1] * _w, font, value, ink, RIGHT);
-            put(dc, (at[0] + 0.016) * _w, (at[1] + 0.010) * _w, _small, caption(types[i], null), dim, LEFT);
-        }
-    }
-
-    private function drawMchi(dc, clock, feed, ink, dim) {
-        var x = _w * MchiTheme.X_PANEL;
-        dc.setColor(MchiColor.mix(panelColor(), ink, 0.35), Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
-        dc.drawLine(_w * 0.625, _w * MchiTheme.Y_LINE_1, _w * 0.935, _w * MchiTheme.Y_LINE_1);
-        dc.drawLine(_w * 0.620, _w * MchiTheme.Y_LINE_2, _w * 0.930, _w * MchiTheme.Y_LINE_2);
-
-        drawChips(dc, feed);
-        drawToday(dc, x, feed, ink);
-
-        // Неделя: «24 /42 км», ниже номер недели плана.
-        if (hasWeek(feed)) {
-            var label = _str[:week];
-            if (feed["wkIdx"] != null && feed["wkTotal"] != null) {
-                label += " " + feed["wkIdx"].toNumber() + "/" + feed["wkTotal"].toNumber();
-            }
-            pair(dc, x, _w * MchiTheme.Y_WEEK, _xl, (feed["wkDone"] != null ? feed["wkDone"] : 0.0).format("%.0f"), ink,
-                _medium, "/" + feed["wkPlan"].format("%.0f") + " " + _str[:km], ink);
-            put(dc, x, _w * MchiTheme.Y_WEEK_LABEL, _small, label, dim, CENTER);
-        } else {
-            drawRow(dc, x, _w * MchiTheme.Y_WEEK, F_STEPS, clock, feed, ink, dim);
-        }
-
-        drawRow(dc, x, _w * MchiTheme.Y_ROW_1, withData(_fields[2], feed), clock, feed, ink, dim);
-        drawRow(dc, _w * MchiTheme.X_ROW_2, _w * MchiTheme.Y_ROW_2, withData(_fields[3], feed), clock, feed, ink, dim);
-    }
-
-    // Индикаторы: Intervals, Garmin, план на следующую неделю.
-    // Контур — всё в порядке, бледный — нет данных, оранжевая заливка — внимание, красная — ошибка.
-    private function drawChips(dc, feed) {
-        var items = [["I", feed["iv"]], ["G", feed["gm"]], [_str[:plan], feed["next"]]];
-        var h = _w * 0.060;
-        var pad = _w * 0.019;
-        var gap = _w * 0.010;
-        var widths = [0, 0, 0];
-        var total = -gap;
-        for (var i = 0; i < 3; i++) {
-            widths[i] = dc.getTextWidthInPixels(items[i][0], _small) + pad * 2;
-            total += widths[i] + gap;
-        }
-        var x = _w * MchiTheme.X_CHIPS - total / 2;
-        var y = _w * MchiTheme.Y_CHIPS;
-        dc.setPenWidth(2);
-        for (var i = 0; i < 3; i++) {
-            var state = items[i][1];
-            var text = MchiTheme.INK_900;
-            var fill = null;
-            if (state == null || state.equals("off") || state.equals("none")) {
-                text = MchiColor.mix(panelColor(), text, 0.45);
-            } else if (state.equals("error")) {
-                fill = MchiTheme.SIGNAL;
-                text = MchiTheme.WHITE;
-            } else if (!state.equals("ok") && !state.equals("published")) {
-                fill = MchiTheme.ORANGE;
-            }
-            if (fill != null) {
-                dc.setColor(fill, Graphics.COLOR_TRANSPARENT);
-                dc.fillRoundedRectangle(x, y - h / 2, widths[i], h, h / 2);
-            } else {
-                dc.setColor(text, Graphics.COLOR_TRANSPARENT);
-                dc.drawRoundedRectangle(x, y - h / 2, widths[i], h, h / 2);
-            }
-            put(dc, x + widths[i] / 2, y, _small, items[i][0], text, CENTER);
-            x += widths[i] + gap;
-        }
-    }
-
-    // Тренировка дня в две строки, с галочкой, если выполнена.
-    private function drawToday(dc, x, feed, ink) {
-        if (feed["title"] == null && feed["rest"] != true) {
-            return;
-        }
-        var max = _w * MchiTheme.PANEL_WIDTH;
-        var done = feed["done"] == true;
-        var room = done ? max - _w * 0.06 : max;
-        var words = split(feed["title"] != null ? feed["title"] : _str[:rest], " ");
-        var first = words[0];
-        var i = 1;
-        while (i < words.size() && dc.getTextWidthInPixels(first + " " + words[i], _large) <= room) {
-            first += " " + words[i];
-            i++;
-        }
-        var second = "";
-        for (; i < words.size(); i++) {
-            second += (second.length() > 0 ? " " : "") + words[i];
-        }
-        var sub = feed["subtitle"];
-        if (sub != null) {
-            var both = second.length() > 0 ? second + " · " + sub : sub;
-            if (second.length() == 0 || dc.getTextWidthInPixels(both, _medium) <= max) {
-                second = both;
-            }
-        }
-
-        first = fit(dc, first, _large, room);
-        var y = _w * MchiTheme.Y_TITLE;
-        if (done) {
-            drawCheck(dc, x - dc.getTextWidthInPixels(first, _large) / 2 - _w * 0.005, y, ink);
-            x += _w * 0.028;
-        }
-        put(dc, x, y, _large, first, ink, CENTER);
-        put(dc, _w * MchiTheme.X_PANEL, _w * MchiTheme.Y_SUBTITLE, _medium, fit(dc, second, _medium, max), ink, CENTER);
-    }
-
-    private function drawCheck(dc, x, y, color) {
-        var s = _w * 0.017;
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(4);
-        dc.drawLine(x - s, y, x - s * 0.2, y + s * 0.8);
-        dc.drawLine(x - s * 0.2, y + s * 0.8, x + s * 1.2, y - s);
-    }
-
-    // Строка панели: крупное число и подпись — «8/10 оценка», «42 дня до старта», «5 восст. ч».
-    private function drawRow(dc, x, y, type, clock, feed, ink, dim) {
-        var value = type == F_STEPS ? stepsText() : fieldValue(type, clock, feed);
-        if (value == null) {
-            return;
-        }
-        var label = caption(type, feed);
-        var width = dc.getTextWidthInPixels(value, _xl) + dc.getTextWidthInPixels(label, _small);
-        pair(dc, x, y, width > _w * MchiTheme.PANEL_WIDTH * 0.92 ? _large : _xl, value, ink, _small, label, dim);
-    }
-
-    private function caption(type, feed) {
+    // Подпись нужна там, где по значку не понять единицу: «42 дн», «6.2 км».
+    private function fieldCaption(type, hasIcon) {
         if (type == F_RACE_DAYS) {
-            return raceWord(feed["race"].toNumber());
+            return _str[:day];
         }
-        if (type == F_DISTANCE && System.getDeviceSettings().distanceUnits == System.UNIT_STATUTE) {
-            return _str[:mi];
+        if (type == F_WEEK_KM) {
+            return _str[:km];
         }
-        return _captions[type];
+        if (type == F_DISTANCE) {
+            return unit();
+        }
+        return hasIcon ? null : _captions[type];
     }
 
-    private function stepsText() {
-        var steps = ActivityMonitor.getInfo().steps;
-        return steps != null ? steps.toString() : "--";
+    private function unit() {
+        return System.getDeviceSettings().distanceUnits == System.UNIT_STATUTE ? _str[:mi] : _str[:km];
     }
 
-    // Пока МЧИ не прислал нужное число, строка показывает похожую метрику часов.
+    // Пока МЧИ не прислал нужное число, поле показывает похожую метрику часов.
     private function withData(type, feed) {
         if (type == F_LAST_SCORE && feedNumber(feed, "score") == null) {
             return F_RECOVERY;
         }
         if (type == F_RACE_DAYS && feedNumber(feed, "race") == null) {
-            return F_ACTIVE_MIN;
+            return F_STEPS;
         }
         if (type == F_MCHI_READINESS && feedNumber(feed, "readiness") == null) {
-            return F_STRESS;
+            return F_BODY_BATTERY;
         }
         if (type == F_WEEK_KM && feedNumber(feed, "wkDone") == null) {
             return F_DISTANCE;
@@ -504,33 +388,363 @@ class MchiFaceView extends WatchUi.WatchFace {
         return type;
     }
 
-    // «день / дня / дней до старта». В английском формы 2 и 3 совпадают.
-    private function raceWord(n) {
-        if (_raceWords[1].equals(_raceWords[2])) {
-            return _raceWords[n == 1 ? 0 : 1];
+    // --- Правая половина ---
+
+    // Верхний слой: две вещи из трёх — пульс, погода, тренировка дня.
+    private function drawTop(dc, feed) {
+        var hr = _demo ? 62 : MchiData.heartRate();
+        var sky = _demo ? [MchiIcon.SNOW, "–3°"] : MchiData.weather();
+        if (_blocks[0] == 0) {
+            drawSpark(dc);
+            var parts = [[TEXT, hr != null ? hr.toString() : "--", 1.0, MchiTheme.PULSE]];
+            if (sky != null) {
+                parts.add([GAP, 0.34]);
+                addWeather(parts, sky);
+            }
+            right(dc, "pulse", MchiTheme.Y_PULSE, parts, 0.104);
+            return;
         }
-        var d = n % 10;
-        var teen = n % 100 >= 11 && n % 100 <= 14;
-        if (d == 1 && !teen) {
-            return _raceWords[0];
+
+        var head = [];
+        if (_blocks[0] == 2) {
+            head = [[ICON, MchiIcon.HEART, 0.9, MchiTheme.PULSE], [GAP, 0.14],
+                [TEXT, hr != null ? hr.toString() : "--", 1.0, MchiTheme.WHITE]];
+        } else if (sky != null) {
+            addWeather(head, sky);
         }
-        return _raceWords[(d >= 2 && d <= 4 && !teen) ? 1 : 2];
+        if (head.size() > 0) {
+            right(dc, "head", MchiTheme.Y_WEATHER, head, 0.068);
+        }
+        drawWorkout(dc, feed);
     }
 
-    private function drawBattery(dc, ink) {
-        var level = System.getSystemStats().battery;
-        var bw = _w * 0.084;
-        var bh = _w * 0.042;
-        var gap = _w * 0.022;
-        var text = level.format("%d") + "%";
+    private function addWeather(parts, sky) {
+        parts.add([ICON, sky[0], 0.95, sky[0].equals(MchiIcon.SUN) ? MchiTheme.YELLOW : MchiTheme.SKY]);
+        parts.add([GAP, 0.10]);
+        parts.add([TEXT, sky[1], 1.0, MchiTheme.WHITE]);
+    }
+
+    // Тренировка дня в две строки: «Интервалы» и крупно «6×800 Z4».
+    // Название с mchi.site приходит как «Лёгкий бег · 8 км», подробности — «Z2 · 45 мин».
+    private function drawWorkout(dc, feed) {
+        if (feed == null || (feed["title"] == null && feed["rest"] != true)) {
+            right(dc, "title", MchiTheme.Y_TITLE, [[TEXT, _captions[F_STEPS], 1.0, MchiTheme.WHITE]], 0.062);
+            right(dc, "work", MchiTheme.Y_WORKOUT, [[TEXT, stepsText(), 1.0, _accent]], 0.104);
+            return;
+        }
+        var name = feed["title"] != null ? feed["title"] : _str[:rest];
+        var big = null;
+        var dot = name.find(" · ");
+        if (dot != null) {
+            big = name.substring(dot + 3, name.length());
+            name = name.substring(0, dot);
+        } else {
+            // «Интервалы 6×800»: крупно — то, что начинается с цифры
+            var words = split(name, " ");
+            for (var i = 1; i < words.size() && big == null; i++) {
+                if ("0123456789".find(words[i].substring(0, 1)) != null) {
+                    name = words[0];
+                    for (var k = 1; k < i; k++) {
+                        name += " " + words[k];
+                    }
+                    big = words[i];
+                    for (var k = i + 1; k < words.size(); k++) {
+                        big += " " + words[k];
+                    }
+                }
+            }
+        }
+        var sub = feed["subtitle"];
+        var zone = null;
+        if (sub != null) {
+            var d = sub.find(" · ");
+            if (big == null) {
+                big = sub;
+            } else {
+                zone = d != null ? sub.substring(0, d) : sub;
+            }
+        }
+
+        // Длинное название обрезается, а не мельчает до нечитаемого.
+        var y = _w * MchiTheme.Y_TITLE;
+        var span = rightSpan(y, _w * MchiTheme.SIZE_TITLE_MIN * 0.63);
+        var room = span[1] - span[0] - (feed["done"] == true ? _w * 0.055 : 0);
+        var title = [[TEXT, shorten(dc, name, fontOf(_w * MchiTheme.SIZE_TITLE_MIN), room), 1.0, MchiTheme.WHITE]];
+        if (feed["done"] == true) {
+            title = [[ICON, MchiIcon.CHECK, 0.9, _accent], [GAP, 0.16], title[0]];
+        }
+        if (big == null) {
+            right(dc, "work", MchiTheme.Y_WORKOUT - 0.020, title, 0.090);
+            return;
+        }
+        right(dc, "title", MchiTheme.Y_TITLE, title, 0.062);
+        var work = [[TEXT, big, 1.0, _accent]];
+        if (zone != null && zone.length() <= 3) {
+            work.add([GAP, 0.2]);
+            work.add([TEXT, zone, 0.7, MchiTheme.WHITE]);
+        }
+        right(dc, "work", MchiTheme.Y_WORKOUT, work, 0.104);
+    }
+
+    // График пульса за четыре часа.
+    private function drawSpark(dc) {
+        var now = Time.now().value();
+        if (_sparkAt == null || now - _sparkAt > 300) {
+            _sparkAt = now;
+            _spark = _demo
+                ? [50, 49, 50, 52, 51, 50, 50, 53, 58, 55, 54, 66, 92, 118, 124, 112, 86, 70, 64, 61, 66, 60,
+                   57, 62, 74, 82, 71, 62, 58, 60, 59, 62]
+                : MchiData.heartHistory();
+        }
+        if (_spark == null) {
+            return;
+        }
+        var min = 999.0;
+        var max = 0.0;
+        for (var i = 0; i < _spark.size(); i++) {
+            min = _spark[i] < min ? _spark[i] : min;
+            max = _spark[i] > max ? _spark[i] : max;
+        }
+        if (max - min < 30) {
+            min -= 6;         // спокойные часы не должны выглядеть как тренировка
+            max = min + 36;
+        }
+        var y0 = _w * MchiTheme.Y_SPARK_0;
+        var y1 = _w * MchiTheme.Y_SPARK_1;
+        var x0 = _road.edge(y1, 1) + _w * MchiTheme.X_SPARK;
+        var r = _w * 0.478;
+        var top = _w / 2 - (y0 + (y1 - y0) * 0.75);
+        var x1 = _w / 2 + Math.sqrt(r * r - top * top);
+        var line = [];
+        for (var i = 0; i < _spark.size(); i++) {
+            line.add([x0 + (x1 - x0) * i / (_spark.size() - 1), y1 - (_spark[i] - min) * (y1 - y0) / (max - min)]);
+        }
+        var area = line.slice(0, null);
+        area.add([x1, y1 + 2]);
+        area.add([x0, y1 + 2]);
+        dc.setColor(MchiColor.mix(MchiTheme.LAYER_TOP, MchiTheme.PULSE, 0.17), Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon(area);
+        dc.setColor(MchiTheme.PULSE, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(_w > 430 ? 4 : 3);
+        for (var i = 1; i < line.size(); i++) {
+            dc.drawLine(line[i - 1][0], line[i - 1][1], line[i][0], line[i][1]);
+        }
+        var last = line[line.size() - 1];
+        dc.fillCircle(last[0], last[1], _w * 0.011);
+    }
+
+    // Средний слой: километры недели, нагрузка, пороги.
+    private function drawMiddle(dc, feed) {
+        var ink = _night ? MchiTheme.WHITE : MchiTheme.INK_900;
+        var mark = _night ? _accent : MchiTheme.INK_900;
+        var first = _blocks[1] == 2 ? loadRow(feed, ink, mark) : weekRow(feed, ink, mark);
+        var second = _blocks[1] == 0 ? loadRow(feed, ink, mark) : thresholdRow(feed, ink, mark);
+        if (first == null) {
+            first = distanceRow(ink, mark);
+        }
+        if (second == null) {
+            second = activityRow(ink, mark);
+        }
+        right(dc, "mid1", MchiTheme.Y_ROW_1, first, _blocks[1] == 2 ? 0.130 : 0.146);
+        right(dc, "mid2", MchiTheme.Y_ROW_2, second, 0.130);
+    }
+
+    private function weekRow(feed, ink, mark) {
+        if (!hasWeek(feed)) {
+            return null;
+        }
+        return [
+            [ICON, MchiIcon.WEEK, 0.82, mark], [GAP, 0.16],
+            [TEXT, (feed["wkDone"] != null ? feed["wkDone"] : 0.0).format("%.0f"), 1.0, ink],
+            [TEXT, "/" + feed["wkPlan"].format("%.0f"), 0.62, ink], [GAP, 0.10], [TEXT, _str[:km], 0.5, ink]
+        ];
+    }
+
+    private function loadRow(feed, ink, mark) {
+        if (feedNumber(feed, "fit") == null || feedNumber(feed, "fat") == null) {
+            return null;
+        }
+        var form = feedNumber(feed, "form");
+        if (form == null) {
+            form = feedNumber(feed, "fit") - feedNumber(feed, "fat");
+        }
+        return [
+            [ICON, MchiIcon.FITNESS, 0.66, mark], [GAP, 0.10], [TEXT, feedNumber(feed, "fit").toString(), 1.0, ink],
+            [GAP, 0.26], [ICON, MchiIcon.FATIGUE, 0.66, mark], [GAP, 0.04],
+            [TEXT, feedNumber(feed, "fat").toString(), 1.0, ink],
+            [GAP, 0.26], [ICON, MchiIcon.FORM, 0.70, mark], [GAP, 0.08], [TEXT, MchiData.signed(form), 1.0, ink]
+        ];
+    }
+
+    private function thresholdRow(feed, ink, mark) {
+        var lthr = feedNumber(feed, "lthr");
+        if (lthr == null) {
+            return null;
+        }
+        var aet = feedNumber(feed, "aet");
+        if (aet == null) {
+            aet = lthr * 89 / 100;   // верх зоны Z2 на mchi.site
+        }
+        return [
+            [ICON, MchiIcon.AEROBIC, 0.80, mark], [GAP, 0.12], [TEXT, aet.toString(), 1.0, ink], [GAP, 0.30],
+            [ICON, MchiIcon.LACTATE, 0.80, mark], [GAP, 0.12], [TEXT, lthr.toString(), 1.0, ink]
+        ];
+    }
+
+    // Без данных МЧИ: дистанция, шаги и калории за день.
+    private function distanceRow(ink, mark) {
+        var v = MchiData.distance();
+        return [[ICON, MchiIcon.ROUTE, 0.82, mark], [GAP, 0.16], [TEXT, v != null ? v : "--", 1.0, ink],
+            [GAP, 0.12], [TEXT, unit(), 0.5, ink]];
+    }
+
+    private function activityRow(ink, mark) {
+        var info = ActivityMonitor.getInfo();
+        return [[ICON, MchiIcon.STEPS, 0.80, mark], [GAP, 0.12], [TEXT, orDash(MchiData.compact(info.steps)), 1.0, ink],
+            [GAP, 0.30], [ICON, MchiIcon.FLAME, 0.74, mark], [GAP, 0.08],
+            [TEXT, orDash(MchiData.compact(info.calories)), 1.0, ink]];
+    }
+
+    // Нижний слой: готовность, Body Battery, стресс — два из трёх.
+    private function drawLower(dc, feed) {
+        var ready = [MchiIcon.RUNNER, _accent, feedNumber(feed, "readiness")];
+        var body = [MchiIcon.BOLT, MchiTheme.CYAN, _demo ? 88 : MchiData.bodyBattery()];
+        var stress = [MchiIcon.STRESS, MchiTheme.YELLOW, _demo ? 24 : MchiData.stress()];
+        var mode = _blocks[2];
+        var a = mode == 1 || ready[2] == null ? body : ready;
+        var b = mode == 0 && ready[2] != null ? body : stress;
+        right(dc, "low", MchiTheme.Y_ROW_3, [
+            [ICON, a[0], 0.74, a[1]], [GAP, 0.12], [TEXT, orDash(a[2]), 1.0, MchiTheme.WHITE], [GAP, 0.42],
+            [ICON, b[0], 0.74, b[1]], [GAP, 0.12], [TEXT, orDash(b[2]), 1.0, MchiTheme.WHITE]
+        ], 0.104);
+    }
+
+    // Низ: число заряда рядом с полосой и mchi.site по краю.
+    private function drawBottom(dc, level) {
+        var ink = _night ? MchiTheme.WHITE : MchiTheme.INK_900;
         var y = _w * MchiTheme.Y_BATTERY;
-        var x = _w * MchiTheme.X_BATTERY - (bw + gap + dc.getTextWidthInPixels(text, _medium)) / 2;
-        dc.setColor(level <= 15 ? MchiTheme.SIGNAL : ink, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
-        dc.drawRoundedRectangle(x, y - bh / 2, bw, bh, 3);
-        dc.fillRectangle(x + bw + 1, y - bh / 5, 3, bh / 2.5);
-        dc.fillRectangle(x + 4, y - bh / 2 + 4, (bw - 8) * level / 100.0, bh - 8);
-        put(dc, x + bw + gap, y, _medium, text, ink, LEFT);
+        var span = rightSpan(y, _w * 0.085);
+        span[0] += _w * 0.062;
+        row(dc, "bat", y, [[TEXT, level.format("%d") + "%", 1.0, ink]], 0.141, span);
+        if (_siteFont != null) {
+            dc.setColor(_night ? _accent : ink, Graphics.COLOR_TRANSPARENT);
+            dc.drawRadialText(_w / 2, _w / 2, _siteFont, "mchi.site", CENTER, MchiTheme.SITE_ANGLE,
+                _w * MchiTheme.SITE_RADIUS, Graphics.RADIAL_TEXT_DIRECTION_COUNTER_CLOCKWISE);
+        }
+    }
+
+    // Средний цвет зелёного слоя: от него считается непройденная часть полосы заряда.
+    private function panelColor() {
+        return _gradient ? MchiColor.mix(_accent, _accentTo, 0.5) : _accent;
+    }
+
+    private function orDash(v) {
+        return v != null ? v.toString() : "--";
+    }
+
+    private function stepsText() {
+        return orDash(ActivityMonitor.getInfo().steps);
+    }
+
+    // --- Строка из значков и текста, которая сама подбирает размер ---
+
+    private function right(dc, name, y, parts, max) {
+        y *= _w;
+        row(dc, name, y, parts, max, rightSpan(y, _w * max * 0.63));
+    }
+
+    // Свободное место на высоте y: слева дорога (и герой), справа край экрана.
+    private function rightSpan(y, height) {
+        var left = 0.0;
+        var to = _w;
+        for (var k = -1; k <= 1; k++) {
+            var at = y + k * height / 2;
+            var edge = _road.edge(at, 1) + _w * 0.017;
+            left = edge > left ? edge : left;
+            var d = at - _w / 2;
+            var r = _w * 0.478;
+            var end = _w / 2 + Math.sqrt(r * r - d * d);
+            to = end < to ? end : to;
+        }
+        if (_hero != null && y > _w * 0.40 && y < _w * 0.56) {
+            left = left < _w * 0.587 ? _w * 0.587 : left;
+        }
+        return [left, to];
+    }
+
+    // parts: [TEXT, строка, доля размера, цвет], [ICON, буква, доля, цвет], [GAP, доля].
+    // max — высота строки самого крупного текста в долях экрана; если не влезает, всё уменьшается.
+    private function row(dc, name, y, parts, max, span) {
+        var key = "";
+        for (var i = 0; i < parts.size(); i++) {
+            if (parts[i][0] == TEXT) {
+                key += parts[i][1] + "|";
+            }
+        }
+        var fit = _fits.get(name);
+        if (fit == null || !fit[0].equals(key)) {
+            var h = _w * max;
+            var w = rowWidth(dc, parts, h);
+            for (var n = 0; n < 12 && w > span[1] - span[0]; n++) {
+                h *= (span[1] - span[0]) / w < 0.97 ? (span[1] - span[0]) / w : 0.97;
+                w = rowWidth(dc, parts, h);
+            }
+            fit = [key, h, w];
+            _fits.put(name, fit);
+        }
+
+        var h = fit[1];
+        var em = h / 1.172;   // кегль: у шрифтов Garmin размер — это высота строки
+        var x = (span[0] + span[1] - fit[2]) / 2;
+        for (var i = 0; i < parts.size(); i++) {
+            var p = parts[i];
+            if (p[0] == GAP) {
+                x += em * p[1];
+            } else if (p[0] == TEXT) {
+                var font = fontOf(h * p[2]);
+                put(dc, x, y + 0.342 * em * (1 - p[2]), font, p[1], p[3], LEFT);
+                x += dc.getTextWidthInPixels(p[1], font);
+            } else {
+                // Значок стоит по середине следующего за ним текста
+                var k = 1.0;
+                for (var j = i + 1; j < parts.size(); j++) {
+                    if (parts[j][0] == TEXT) {
+                        k = parts[j][2];
+                        break;
+                    }
+                }
+                var icon = iconOf(em * p[2]);
+                put(dc, x + icon[1] / 2, y + 0.342 * em * (1 - k), icon[0], p[1], p[3], CENTER);
+                x += icon[1];
+            }
+        }
+    }
+
+    private function rowWidth(dc, parts, h) {
+        var em = h / 1.172;
+        var w = 0.0;
+        for (var i = 0; i < parts.size(); i++) {
+            var p = parts[i];
+            if (p[0] == GAP) {
+                w += em * p[1];
+            } else if (p[0] == TEXT) {
+                w += dc.getTextWidthInPixels(p[1], fontOf(h * p[2]));
+            } else {
+                w += iconOf(em * p[2])[1];
+            }
+        }
+        return w;
+    }
+
+    // Ближайший по размеру шрифт значков.
+    private function iconOf(size) {
+        var best = _icons[0];
+        for (var i = 1; i < _icons.size(); i++) {
+            if ((_icons[i][1] - size).abs() < (best[1] - size).abs()) {
+                best = _icons[i];
+            }
+        }
+        return best;
     }
 
     // --- Помощники рисования ---
@@ -540,16 +754,7 @@ class MchiFaceView extends WatchUi.WatchFace {
         dc.drawText(x, y, font, text, just);
     }
 
-    // Два текста разными шрифтами, вместе отцентрованные по x.
-    private function pair(dc, x, y, fontA, a, colorA, fontB, b, colorB) {
-        var gap = _w * 0.014;
-        var wa = dc.getTextWidthInPixels(a, fontA);
-        var left = x - (wa + gap + dc.getTextWidthInPixels(b, fontB)) / 2;
-        put(dc, left, y, fontA, a, colorA, LEFT);
-        put(dc, left + wa + gap, y, fontB, b, colorB, LEFT);
-    }
-
-    private function fit(dc, text, font, max) {
+    private function shorten(dc, text, font, max) {
         if (dc.getTextWidthInPixels(text, font) <= max) {
             return text;
         }
@@ -586,7 +791,7 @@ class MchiFaceView extends WatchUi.WatchFace {
         return [hour.format(fmt), clock.min.format("%02d")];
     }
 
-    // Always On на AMOLED: день недели и дата, тусклое время, слоник. Каждую минуту всё
+    // Always On на AMOLED: день недели и дата, тусклое время, герой. Каждую минуту всё
     // сдвигается на несколько пикселей, чтобы экран не выгорал (горит меньше 10% пикселей).
     private function drawAlwaysOn(dc, clock, hm) {
         dc.setColor(Graphics.COLOR_TRANSPARENT, Graphics.COLOR_BLACK);
@@ -597,11 +802,11 @@ class MchiFaceView extends WatchUi.WatchFace {
         put(dc, x, y - _w * 0.195, _large, weekday(info), MchiTheme.TEXT_2, CENTER);
         put(dc, x, y - _w * 0.128, _medium, dayMonth(info), MchiTheme.MUTED, CENTER);
         put(dc, x, y, _aodFont, hm[0] + ":" + hm[1], MchiTheme.MUTED, CENTER);
-        if (_elephant != null && _showElephant) {
-            // Слоник здесь меньше: вместе с датой всё должно уложиться в лимит Garmin.
+        if (_hero != null) {
+            // Герой здесь меньше: вместе с датой всё должно уложиться в лимит Garmin.
             var t = new Graphics.AffineTransform();
             t.scale(0.7, 0.7);
-            dc.drawBitmap2(x - _elephant.getWidth() * 0.35, y + _w * 0.095, _elephant,
+            dc.drawBitmap2(x - _hero.getWidth() * 0.35, y + _w * 0.095, _hero,
                 { :transform => t, :filterMode => Graphics.FILTER_MODE_BILINEAR });
         }
     }
@@ -685,8 +890,8 @@ class MchiFaceView extends WatchUi.WatchFace {
             return {
                 "title" => "Интервалы 6×800", "subtitle" => "Z4", "done" => false, "rest" => false,
                 "wkDone" => 24.0, "wkPlan" => 42.0, "wkIdx" => 5.0, "wkTotal" => 16.0,
-                "next" => "published", "iv" => "ok", "gm" => "ok",
-                "score" => 8.0, "race" => 42.0, "readiness" => 81.0
+                "fit" => 52.0, "fat" => 61.0, "form" => -9.0, "aet" => 149.0, "lthr" => 168.0,
+                "score" => 8.0, "race" => 42.0, "readiness" => 74.0
             };
         }
         var feed = Application.Storage.getValue("mchi");

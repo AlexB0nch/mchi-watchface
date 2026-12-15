@@ -1,17 +1,19 @@
 <properties>
     <!-- Значения по умолчанию. Номера пунктов — списки в tools/make_settings.py -->
     <property id="Language" type="number">0</property>
-    <property id="Gradients" type="boolean">true</property>
+    <property id="Style" type="number">0</property>
+    <property id="Hero" type="number">0</property>
+    <property id="Block1" type="number">0</property>
+    <property id="Block2" type="number">0</property>
+    <property id="Block3" type="number">0</property>
+    <property id="Field1" type="number">16</property>
+    <property id="Field2" type="number">5</property>
     <property id="AccentColor" type="number">0</property>
     <property id="RoadColor" type="number">3</property>
+    <property id="Gradients" type="boolean">true</property>
     <property id="BgStyle" type="number">0</property>
     <property id="TimeFontStyle" type="number">0</property>
-    <property id="Field1" type="number">1</property>
-    <property id="Field2" type="number">4</property>
-    <property id="Row1" type="number">17</property>
-    <property id="Row2" type="number">16</property>
     <property id="ShowSlogan" type="boolean">true</property>
-    <property id="ShowElephant" type="boolean">true</property>
     <property id="DemoData" type="boolean">false</property>
     <property id="MchiFeedUrl" type="string"></property>
     <property id="MchiToken" type="string"></property>

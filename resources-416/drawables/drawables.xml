@@ -1,4 +1,9 @@
 <drawables>
-    <!-- Слоник на дороге недели. packingFormat="png" нужен: картинку с палитрой Garmin не умеет поворачивать -->
-    <bitmap id="Elephant" filename="elephant.png" packingFormat="png"/>
+    <!-- Герои на дороге недели. packingFormat="png" нужен: картинку с палитрой Garmin не умеет поворачивать и масштабировать -->
+    <bitmap id="HeroDonkey" filename="donkey.png" packingFormat="png"/>
+    <bitmap id="HeroTurtle" filename="turtle.png" packingFormat="png"/>
+    <bitmap id="HeroSloth" filename="sloth.png" packingFormat="png"/>
+    <bitmap id="HeroHedgehog" filename="hedgehog.png" packingFormat="png"/>
+    <bitmap id="HeroSnail" filename="snail.png" packingFormat="png"/>
+    <bitmap id="HeroElephant" filename="elephant.png" packingFormat="png"/>
 </drawables>

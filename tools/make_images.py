@@ -2,46 +2,52 @@
 Готовит картинки для циферблата.
 
 Источники:
-  tools/elephant-source.png  слоник, растровая копия docs/elephant.svg
+  tools/heroes/*.png   герои: крупные картинки с прозрачным фоном
 
 Результат:
+  resources-390|416|454/drawables/<герой>.png   герой на дороге недели
   resources/drawables/launcher_icon.png         иконка в списке циферблатов (60x60)
-  resources-390|416|454/drawables/elephant.png  слоник на дороге недели
 
 Запуск из корня репозитория:  python tools/make_images.py
-Чтобы перерисовать слоника: поменяйте docs/elephant.svg, откройте его в браузере,
-сохраните как PNG с прозрачным фоном в tools/elephant-source.png.
+Свой герой: положите PNG с прозрачным фоном в tools/heroes, добавьте имя в HEROES,
+в tools/make_settings.py (HERO) и в MchiFaceView.mc (loadHero).
 """
 from PIL import Image, ImageDraw
 
 INK = (12, 10, 34, 255)      # #0C0A22 — фон mchi.site
 LIME = (198, 243, 43, 255)   # #C6F32B — акцент mchi.site
 
-# Ширина слоника под размер экрана
-ELEPHANT_WIDTH = {"390": 72, "416": 77, "454": 84}
+# Длинная сторона на экране 416 пикселей
+HEROES = {"donkey": 74, "turtle": 74, "sloth": 74, "hedgehog": 74, "snail": 68, "elephant": 74}
+SCREENS = (390, 416, 454)
 
 
-def load(path: str) -> Image.Image:
-    img = Image.open(path).convert("RGBA")
+def load(name: str) -> Image.Image:
+    img = Image.open(f"tools/heroes/{name}.png").convert("RGBA")
     return img.crop(img.getbbox())
 
 
-def fit_width(img: Image.Image, w: int) -> Image.Image:
-    return img.resize((w, round(img.height * w / img.width)), Image.LANCZOS)
+def fit(img: Image.Image, side: float) -> Image.Image:
+    k = side / max(img.size)
+    return img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
 
 
 def main() -> None:
-    elephant = load("tools/elephant-source.png")
-    for size, w in ELEPHANT_WIDTH.items():
-        fit_width(elephant, w).save(f"resources-{size}/drawables/elephant.png")
+    for name, side in HEROES.items():
+        for screen in SCREENS:
+            fit(load(name), side * screen / 416).save(f"resources-{screen}/drawables/{name}.png")
+    lines = "\n".join(f'    <bitmap id="Hero{n.capitalize()}" filename="{n}.png" packingFormat="png"/>' for n in HEROES)
+    for screen in SCREENS:
+        with open(f"resources-{screen}/drawables/drawables.xml", "w", encoding="utf-8", newline="\n") as f:
+            f.write("<drawables>\n    <!-- Герои на дороге недели. packingFormat=\"png\" нужен: картинку с палитрой"
+                    " Garmin не умеет поворачивать и масштабировать -->\n" + lines + "\n</drawables>\n")
 
     icon = Image.new("RGBA", (60, 60), (0, 0, 0, 0))
-    d = ImageDraw.Draw(icon)
-    d.ellipse((0, 0, 59, 59), fill=INK, outline=LIME, width=2)
-    small = fit_width(elephant, 46)
-    icon.alpha_composite(small, ((60 - small.width) // 2, (60 - small.height) // 2 + 1))
+    ImageDraw.Draw(icon).ellipse((0, 0, 59, 59), fill=INK, outline=LIME, width=2)
+    small = fit(load("donkey"), 47)
+    icon.alpha_composite(small, ((60 - small.width) // 2, (60 - small.height) // 2))
     icon.save("resources/drawables/launcher_icon.png")
-    print("ok")
+    print(len(HEROES), "heroes")
 
 
 if __name__ == "__main__":
