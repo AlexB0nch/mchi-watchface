@@ -44,64 +44,64 @@
 <circle cx="170" cy="54" r="1.7" fill="#FFFFFF"/>
 <path d="M160 46 L176 49" stroke="#0C0A22" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="176" cy="70" rx="6" ry="3.5" fill="#FF2D8A" opacity=".5"/></g></g>
 <g id="sloganTop">
-<text transform="translate(12.80 186.74) rotate(-83.78)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">С</text>
-<text transform="translate(13.80 179.02) rotate(-81.51)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Л</text>
-<text transform="translate(15.14 171.12) rotate(-79.17)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">И</text>
-<text transform="translate(17.14 161.89) rotate(-76.42)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Ш</text>
-<text transform="translate(19.50 153.03) rotate(-73.74)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">К</text>
-<text transform="translate(21.76 145.81) rotate(-71.54)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">О</text>
-<text transform="translate(24.74 137.49) rotate(-68.96)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">М</text>
-<text transform="translate(29.80 125.54) rotate(-65.17)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">М</text>
-<text transform="translate(33.40 118.17) rotate(-62.77)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Е</text>
-<text transform="translate(36.97 111.54) rotate(-60.58)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Д</text>
-<text transform="translate(41.25 104.32) rotate(-58.13)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Л</text>
-<text transform="translate(45.23 98.19) rotate(-56.00)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Е</text>
-<text transform="translate(49.39 92.25) rotate(-53.88)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Н</text>
-<text transform="translate(54.28 85.84) rotate(-51.53)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Н</text>
-<text transform="translate(60.06 78.90) rotate(-48.89)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Ы</text>
-<text transform="translate(66.12 72.27) rotate(-46.27)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Й</text>
-<text transform="translate(70.04 68.28) rotate(-44.64)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">,</text>
-<text transform="translate(76.33 62.34) rotate(-42.11)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Ч</text>
-<text transform="translate(81.97 57.43) rotate(-39.93)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Т</text>
-<text transform="translate(87.69 52.82) rotate(-37.79)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">О</text>
-<text transform="translate(93.67 48.37) rotate(-35.61)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Б</text>
-<text transform="translate(100.76 43.52) rotate(-33.10)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Ы</text>
-<text transform="translate(111.06 37.25) rotate(-29.59)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">П</text>
-<text transform="translate(118.09 33.44) rotate(-27.25)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">О</text>
-<text transform="translate(124.86 30.12) rotate(-25.05)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Б</text>
-<text transform="translate(131.08 27.34) rotate(-23.06)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Е</text>
-<text transform="translate(138.07 24.52) rotate(-20.86)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Д</text>
-<text transform="translate(145.87 21.74) rotate(-18.45)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">И</text>
-<text transform="translate(152.98 19.51) rotate(-16.27)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Т</text>
-<text transform="translate(159.86 17.64) rotate(-14.19)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Ь</text></g>
+<text transform="translate(16.99 189.94) rotate(-84.60)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">С</text>
+<text transform="translate(17.88 182.21) rotate(-82.27)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Л</text>
+<text transform="translate(19.12 174.29) rotate(-79.88)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">И</text>
+<text transform="translate(21.01 165.04) rotate(-77.06)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Ш</text>
+<text transform="translate(23.28 156.15) rotate(-74.32)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">К</text>
+<text transform="translate(25.47 148.91) rotate(-72.06)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">О</text>
+<text transform="translate(28.38 140.57) rotate(-69.42)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">М</text>
+<text transform="translate(33.35 128.58) rotate(-65.55)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">М</text>
+<text transform="translate(36.90 121.19) rotate(-63.10)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Е</text>
+<text transform="translate(40.44 114.54) rotate(-60.85)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Д</text>
+<text transform="translate(44.69 107.30) rotate(-58.34)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Л</text>
+<text transform="translate(48.64 101.16) rotate(-56.16)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Е</text>
+<text transform="translate(52.80 95.21) rotate(-53.99)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Н</text>
+<text transform="translate(57.67 88.79) rotate(-51.59)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Н</text>
+<text transform="translate(63.45 81.85) rotate(-48.89)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Ы</text>
+<text transform="translate(69.51 75.22) rotate(-46.21)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Й</text>
+<text transform="translate(73.44 71.24) rotate(-44.54)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">,</text>
+<text transform="translate(79.74 65.31) rotate(-41.95)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Ч</text>
+<text transform="translate(85.40 60.42) rotate(-39.72)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Т</text>
+<text transform="translate(91.14 55.84) rotate(-37.52)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">О</text>
+<text transform="translate(97.14 51.41) rotate(-35.30)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Б</text>
+<text transform="translate(104.26 46.61) rotate(-32.73)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Ы</text>
+<text transform="translate(114.60 40.41) rotate(-29.13)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">П</text>
+<text transform="translate(121.67 36.66) rotate(-26.74)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">О</text>
+<text transform="translate(128.47 33.40) rotate(-24.49)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Б</text>
+<text transform="translate(134.72 30.69) rotate(-22.45)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Е</text>
+<text transform="translate(141.73 27.95) rotate(-20.21)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Д</text>
+<text transform="translate(149.57 25.25) rotate(-17.73)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">И</text>
+<text transform="translate(156.71 23.12) rotate(-15.51)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Т</text>
+<text transform="translate(163.61 21.34) rotate(-13.38)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#9670FF" text-anchor="middle">Ь</text></g>
 <g id="sloganBottom">
-<text transform="translate(11.69 203.80) rotate(91.23)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">С</text>
-<text transform="translate(11.68 211.57) rotate(88.96)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Л</text>
-<text transform="translate(11.99 219.58) rotate(86.62)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">И</text>
-<text transform="translate(12.77 229.00) rotate(83.86)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Ш</text>
-<text transform="translate(13.97 238.08) rotate(81.19)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">К</text>
-<text transform="translate(15.27 245.54) rotate(78.98)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">О</text>
-<text transform="translate(17.15 254.17) rotate(76.40)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">М</text>
-<text transform="translate(20.22 265.38) rotate(73.01)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">У</text>
-<text transform="translate(22.59 272.64) rotate(70.78)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">П</text>
-<text transform="translate(25.29 279.92) rotate(68.51)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Р</text>
-<text transform="translate(28.04 286.53) rotate(66.42)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Я</text>
-<text transform="translate(31.56 294.17) rotate(63.97)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">М</text>
-<text transform="translate(36.17 303.02) rotate(61.06)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Ы</text>
-<text transform="translate(40.69 310.78) rotate(58.44)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Й</text>
-<text transform="translate(43.69 315.50) rotate(56.81)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">,</text>
-<text transform="translate(48.58 322.63) rotate(54.28)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Ч</text>
-<text transform="translate(53.07 328.62) rotate(52.10)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Т</text>
-<text transform="translate(57.68 334.33) rotate(49.96)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">О</text>
-<text transform="translate(62.59 339.95) rotate(47.78)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Б</text>
-<text transform="translate(68.50 346.18) rotate(45.27)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Ы</text>
-<text transform="translate(76.91 354.18) rotate(41.88)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Б</text>
-<text transform="translate(82.44 358.96) rotate(39.75)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Р</text>
-<text transform="translate(88.45 363.76) rotate(37.51)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">О</text>
-<text transform="translate(94.66 368.34) rotate(35.26)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">С</text>
-<text transform="translate(101.05 372.67) rotate(33.00)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">И</text>
-<text transform="translate(107.38 376.61) rotate(30.83)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Т</text>
-<text transform="translate(113.56 380.15) rotate(28.75)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Ь</text></g>
+<text transform="translate(7.17 206.15) rotate(90.53)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">С</text>
+<text transform="translate(7.24 213.92) rotate(88.31)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Л</text>
+<text transform="translate(7.64 221.93) rotate(86.02)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">И</text>
+<text transform="translate(8.52 231.33) rotate(83.33)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Ш</text>
+<text transform="translate(9.79 240.41) rotate(80.71)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">К</text>
+<text transform="translate(11.15 247.85) rotate(78.55)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">О</text>
+<text transform="translate(13.09 256.48) rotate(76.03)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">М</text>
+<text transform="translate(16.22 267.66) rotate(72.72)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">У</text>
+<text transform="translate(18.63 274.92) rotate(70.54)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">П</text>
+<text transform="translate(21.36 282.19) rotate(68.32)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Р</text>
+<text transform="translate(24.12 288.79) rotate(66.28)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Я</text>
+<text transform="translate(27.66 296.42) rotate(63.88)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">М</text>
+<text transform="translate(32.28 305.26) rotate(61.04)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Ы</text>
+<text transform="translate(36.80 313.02) rotate(58.47)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Й</text>
+<text transform="translate(39.79 317.75) rotate(56.88)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">,</text>
+<text transform="translate(44.67 324.89) rotate(54.41)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Ч</text>
+<text transform="translate(49.14 330.89) rotate(52.27)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Т</text>
+<text transform="translate(53.74 336.62) rotate(50.18)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">О</text>
+<text transform="translate(58.62 342.25) rotate(48.05)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Б</text>
+<text transform="translate(64.50 348.52) rotate(45.60)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Ы</text>
+<text transform="translate(72.86 356.57) rotate(42.29)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Б</text>
+<text transform="translate(78.35 361.40) rotate(40.20)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Р</text>
+<text transform="translate(84.32 366.25) rotate(38.01)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">О</text>
+<text transform="translate(90.49 370.88) rotate(35.81)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">С</text>
+<text transform="translate(96.84 375.28) rotate(33.61)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">И</text>
+<text transform="translate(103.12 379.28) rotate(31.48)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Т</text>
+<text transform="translate(109.26 382.90) rotate(29.45)" font-family="Roboto Condensed" font-weight="700" font-size="13.13" fill="#C6F32B" text-anchor="middle">Ь</text></g>
 <g id="weekday">
 <text x="172.22" y="61.99" font-family="Roboto Condensed" font-weight="700" font-size="25.56" fill="#FFFFFF" text-anchor="middle">ВТОРНИК</text></g>
 <g id="date">
@@ -113,15 +113,15 @@
 <path fill="#22E5D6" d="M141.7 314.3L132.6 327.3L138.9 327.3L136.9 336.3L146.1 323.3L139.7 323.3Z"/>
 <text x="153.48" y="334.05" font-family="Roboto Condensed" font-weight="700" font-size="25.56" fill="#FFFFFF" text-anchor="start">88</text></g>
 <g id="site">
-<text transform="translate(303.81 46.21) rotate(30.63)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">m</text>
-<text transform="translate(314.24 52.86) rotate(34.40)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">c</text>
-<text transform="translate(322.18 58.61) rotate(37.39)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">h</text>
-<text transform="translate(328.17 63.38) rotate(39.72)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">i</text>
-<text transform="translate(332.41 67.01) rotate(41.43)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">.</text>
-<text transform="translate(338.05 72.20) rotate(43.76)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">s</text>
-<text transform="translate(343.20 77.33) rotate(45.98)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">i</text>
-<text transform="translate(347.14 81.52) rotate(47.73)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">t</text>
-<text transform="translate(352.44 87.62) rotate(50.19)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">e</text></g>
+<text transform="translate(299.23 51.69) rotate(30.27)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">m</text>
+<text transform="translate(309.70 58.28) rotate(34.19)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">c</text>
+<text transform="translate(317.65 64.00) rotate(37.29)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">h</text>
+<text transform="translate(323.64 68.77) rotate(39.71)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">i</text>
+<text transform="translate(327.88 72.41) rotate(41.48)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">.</text>
+<text transform="translate(333.52 77.60) rotate(43.91)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">s</text>
+<text transform="translate(338.65 82.75) rotate(46.21)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">i</text>
+<text transform="translate(342.56 86.96) rotate(48.03)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">t</text>
+<text transform="translate(347.83 93.09) rotate(50.59)" font-family="Roboto Condensed" font-weight="700" font-size="20.59" fill="#0C0A22" text-anchor="middle">e</text></g>
 <g id="chips">
 <rect x="261.97" y="100.67" width="20.57" height="24.96" rx="12.48" fill="none" stroke="#0C0A22" stroke-width="2"/>
 <text x="272.26" y="118.98" font-family="Roboto Condensed" font-weight="700" font-size="17.04" fill="#0C0A22" text-anchor="middle">I</text>

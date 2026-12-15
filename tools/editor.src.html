@@ -216,7 +216,9 @@ const digits = (e, color, curves) => {
 };
 // Подпись по дуге: буквы стоят отдельно, чтобы дуга одинаково открывалась в любой программе.
 function arc(e, color, inward) {
-  const r = e.radius*W, f = em(e.size), s = String(e.text);
+  const f = em(e.size), s = String(e.text);
+  // Как на часах: радиус проходит через середину букв, поэтому внешняя и внутренняя строки стоят вровень.
+  const r = e.radius*W + (inward ? 1 : -1)*f*.342;
   ctx.font = '700 100px "Roboto Condensed"';
   const adv = t => ctx.measureText(t).width*f/100, total = adv(s);
   let out = '';
