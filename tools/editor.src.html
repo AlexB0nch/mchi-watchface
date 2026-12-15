@@ -161,6 +161,36 @@ function roadPoints(c) {
   return {pts, first, last};
 }
 const line = p => 'M' + p.map(q => q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+// Ленту дороги и левую половину сразу обрезаем по кругу. CorelDRAW не понимает
+// градиент в обводке и не прячет то, что вышло за край листа.
+const RIM = Array.from({length:180}, (_,i) => { const a = i*Math.PI/90, r = W/2/Math.cos(Math.PI/180); return [W/2+r*Math.cos(a), W/2+r*Math.sin(a)]; });
+const inRim = p => dist(p,[W/2,W/2]) <= W/2;
+function crop(poly) {
+  for (let i = 0; i < RIM.length && poly.length; i++) {
+    const a = RIM[i], b = RIM[(i+1)%RIM.length], side = p => (b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]), out = [];
+    poly.forEach((p,j) => {
+      const q = poly[(j+1)%poly.length], d = side(p), e = side(q);
+      if (d >= 0) out.push(p);
+      if ((d >= 0) !== (e >= 0)) out.push(mid(p,q,d/(d-e)));
+    });
+    poly = out;
+  }
+  return poly;
+}
+function ribbon(p, w) {
+  const l = [], r = [];
+  p.forEach((q,i) => {
+    const a = p[Math.max(i-1,0)], b = p[Math.min(i+1,p.length-1)], d = dist(a,b) || 1, x = (a[1]-b[1])/d*w/2, y = (b[0]-a[0])/d*w/2;
+    l.push([q[0]+x,q[1]+y]); r.unshift([q[0]-x,q[1]-y]);
+  });
+  return crop([...l,...r]);
+}
+function cropLine(a, b) {
+  if (!inRim(a)) [a,b] = [b,a];
+  if (!inRim(a)) return '';
+  if (!inRim(b)) { let lo = 0, hi = 1; for (let i = 0; i < 20; i++) { const t = (lo+hi)/2; if (inRim(mid(a,b,t))) lo = t; else hi = t; } b = mid(a,b,lo); }
+  return line([a,b]);
+}
 const hex = (c, i) => parseInt(c.substr(i,2), 16);
 const mix = (a, b, t) => '#' + [1,3,5].map(i => Math.round(hex(a,i)*(1-t)+hex(b,i)*t).toString(16).padStart(2,'0')).join('');
 
@@ -173,8 +203,15 @@ const wide = (s, size) => { ctx.font = '700 100px "Roboto Condensed"'; return ct
 const n = v => v.toFixed(2);
 const put = (x, y, size, s, color, anchor='middle') =>
   `<text x="${n(x)}" y="${n(y+em(size)*.342)}" font-family="Roboto Condensed" font-weight="700" font-size="${n(em(size))}" fill="${color}" text-anchor="${anchor}">${esc(s)}</text>`;
-const digits = (e, color) => {
+// В файл цифры времени идут кривыми: шрифт Saira ставить не нужно.
+const GLYPHS = @@DIGITS@@;
+const digits = (e, color, curves) => {
   const f = e.size*W/95*134;
+  if (curves) {
+    const t = [...String(e.text)].filter(c => GLYPHS[c]), k = f/1000;
+    let x = e.x*W - t.reduce((v,c) => v+GLYPHS[c][0]*k, 0);
+    return t.map(c => { const o = `<path transform="translate(${n(x)} ${n(e.y*W+f*.347)}) scale(${k.toFixed(5)})" fill="${color}" d="${GLYPHS[c][1]}"/>`; x += GLYPHS[c][0]*k; return o; }).join('');
+  }
   return `<text x="${n(e.x*W)}" y="${n(e.y*W+f*.347)}" font-family="Saira Black" font-style="italic" font-size="${n(f)}" fill="${color}" text-anchor="end">${esc(e.text)}</text>`;
 };
 // Подпись по дуге: буквы стоят отдельно, чтобы дуга одинаково открывалась в любой программе.
@@ -197,11 +234,13 @@ const pair = (e, color, dim) => {
 };
 
 // ---------- Циферблат ----------
-function draw(st, md, uid) {
+function draw(st, md, uid, file) {
   const {pts, first, last} = roadPoints(st.road.points), panel = mix(LIME,'#2FE3A0',.5), dim = mix(panel,INK,.74);
   const G = (id, body) => st[id].show && (!st[id].m || st[id].m === md) ? `<g id="${uid}${id}" data-id="${id}">${body}</g>` : '';
   const P = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${n(w)}"/>`;
-  const R = (x, y, w, h, rx, paint) => `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(rx)}" ${paint}/>`;
+  const A = (p, paint) => p.length ? `<path d="${line(p)}Z" fill="${paint}"/>` : '';
+  // Без rx="0": от него CorelDRAW рисует длинные полосы вместо прямоугольника.
+  const R = (x, y, w, h, rx, paint) => `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}"${rx ? ` rx="${n(rx)}"` : ''} ${paint}/>`;
   const OUT = `fill="none" stroke="${INK}" stroke-width="2"`, FULL = `fill="${INK}"`;
 
   const pos = first+(last-first)*st.elephant.progress/100, i = Math.min(58,Math.floor(pos)), here = mid(pts[i],pts[i+1],pos-i);
@@ -210,15 +249,15 @@ function draw(st, md, uid) {
   let s = '<defs>' + grad('gp',[0,0],[W,W],stops)
     + grad('gl',[0,0],[0,W],'<stop offset="0" stop-color="#2A1470"/><stop offset="0.34" stop-color="#05030F"/><stop offset="0.66" stop-color="#02060A"/><stop offset="1" stop-color="#06404A"/>')
     + grad('gr',pts[0],here,'<stop offset="0" stop-color="#FF6B1A"/><stop offset="1" stop-color="#FFC93D"/>') + '</defs>';
-  s += `<g id="${uid}background"><rect width="${W}" height="${W}" fill="url(#${uid}gp)"/><path d="${line(pts)}L0 0L0 ${W}Z" fill="url(#${uid}gl)"/></g>`;
-  s += G('hours', digits(st.hours,'#FFFFFF')) + G('minutes', digits(st.minutes,LIME));
+  s += `<g id="${uid}background"><circle cx="${W/2}" cy="${W/2}" r="${W/2}" fill="url(#${uid}gp)"/>${A(crop([...pts,[-W,-W],[-W,2*W]]),`url(#${uid}gl)`)}</g>`;
+  s += G('hours', digits(st.hours,'#FFFFFF',file)) + G('minutes', digits(st.minutes,LIME,file));
 
   // Дорога, разметка, флажок, слоник
   const rw = st.road.width*W, f = pts[last], q = .052*W;
   let dash = '';
-  for (let k = 0; k < 59; k += 2) dash += line([pts[k],pts[k+1]]);
-  s += G('road', P(line(pts),'#000000',rw+.024*W) + P(line(pts),'#1C2452',rw)
-    + P(line([...pts.slice(0,i+1),here]),`url(#${uid}gr)`,rw) + P(dash,'#D8D8E6',2) + P(line([f,[f[0],f[1]-q]]),'#FFFFFF',3)
+  for (let k = 0; k < 59; k += 2) dash += cropLine(pts[k],pts[k+1]);
+  s += G('road', A(ribbon(pts,rw+.024*W),'#000000') + A(ribbon(pts,rw),'#1C2452')
+    + A(ribbon([...pts.slice(0,i+1),here],rw),`url(#${uid}gr)`) + P(dash,'#D8D8E6',2) + P(line([f,[f[0],f[1]-q]]),'#FFFFFF',3)
     + `<path d="${line([[f[0],f[1]-q],[f[0]+q*.8,f[1]-q*.72],[f[0],f[1]-q*.44]])}Z" fill="#FFFFFF"/>`);
   const a = pts[Math.max(i-3,0)], b = pts[Math.min(i+3,59)], ang = Math.max(-.85, Math.atan2(b[1]-a[1],b[0]-a[0])), k = 77/210*st.elephant.scale;
   s += G('elephant', `<g transform="translate(${n(here[0])} ${n(here[1])}) rotate(${n(ang*180/Math.PI)}) translate(0 ${n(.038*W)}) scale(${k.toFixed(4)}) translate(-105 -143)">${ELEPHANT.replace(/@U@/g,uid)}</g>`);
@@ -255,6 +294,7 @@ function draw(st, md, uid) {
     const x = e.x*W-(bw+gap+wide(e.text,e.size))/2, p = Math.min(100,Math.max(0,parseFloat(e.text)||0))/100;
     s += G('battery', R(x,y-bh/2,bw,bh,3,OUT) + R(x+bw+1,y-bh/5,3,bh/2.5,0,FULL) + R(x+4,y-bh/2+4,(bw-8)*p,bh-8,0,FULL) + put(x+bw+gap,y,e.size,e.text,INK,'start'));
   }
+  if (file) return s;
   // Чёрная рамка вокруг круга
   return s + `<path id="${uid}frame" pointer-events="none" fill="#000000" fill-rule="evenodd" d="M0 0H${W}V${W}H0ZM${W/2} 0A${W/2} ${W/2} 0 1 0 ${W/2} ${W}A${W/2} ${W/2} 0 1 0 ${W/2} 0Z"/>`;
 }
@@ -406,7 +446,7 @@ $('#copy').onclick = async () => {
   setTimeout(() => { $('#copy').textContent = 'Скопировать правки'; }, 1500);
 };
 const fileSvg = (st, md) => `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="416" height="416" viewBox="0 0 416 416">`
-  + draw(st, md, '').replace(/ (data-id|pointer-events)="[^"]*"/g,'').replace(/<(g|path|text|rect)\b/g,'\n<$1') + '\n</svg>\n';
+  + draw(st, md, '', true).replace(/ (data-id|pointer-events)="[^"]*"/g,'').replace(/<(g|path|text|rect|circle)\b/g,'\n<$1') + '\n</svg>\n';
 $('#svg').onclick = () => {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([fileSvg(state,mode)], {type:'image/svg+xml'}));

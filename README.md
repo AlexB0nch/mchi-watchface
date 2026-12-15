@@ -100,7 +100,8 @@ monkeydo bin/mchi-epix2.prg epix2
 
 Для CorelDRAW, Inkscape и Figma есть SVG с живым текстом и названными группами: [`editor/tropa-1.1.svg`](editor/tropa-1.1.svg)
 (раскладка версии 1.1) и [`editor/tropa-krupno.svg`](editor/tropa-krupno.svg) (крупная правая часть, проба).
-Перед открытием установите два шрифта из `fonts/`: `Saira-BlackItalic.ttf` и `RobotoCondensed-Bold.ttf`.
+Цифры времени в них сохранены кривыми, остальной текст живой: для него нужен шрифт Roboto Condensed Bold,
+он лежит в `fonts/RobotoCondensed-Bold.ttf`.
 
 Редактор собирается из `tools/editor.src.html` командой `python tools/make_editor.py`.
 

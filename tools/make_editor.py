@@ -9,9 +9,12 @@
 """
 import base64
 import io
+import json
 import re
 
 from fontTools import subset
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 LATIN = list(range(0x20, 0x7F))
@@ -32,6 +35,19 @@ def woff(path: str, chars: list) -> str:
     return base64.b64encode(out.getvalue()).decode()
 
 
+def digits(path: str) -> str:
+    """Контуры цифр: {"0": [ширина, путь]}, кегль 1000, ось Y вниз."""
+    font = TTFont(path)
+    glyphs, cmap, k = font.getGlyphSet(), font.getBestCmap(), 1000 / font["head"].unitsPerEm
+    out = {}
+    for char in "0123456789":
+        glyph = glyphs[cmap[ord(char)]]
+        pen = SVGPathPen(glyphs, ntos=lambda v: f"{v:.1f}".rstrip("0").rstrip("."))
+        glyph.draw(TransformPen(pen, (k, 0, 0, -k, 0, 0)))
+        out[char] = [round(glyph.width * k, 1), pen.getCommands()]
+    return json.dumps(out)
+
+
 def elephant() -> str:
     """Содержимое docs/elephant.svg одной строкой. @U@ — место для приставки к id."""
     with open("docs/elephant.svg", encoding="utf8") as f:
@@ -47,6 +63,7 @@ def main() -> None:
         page = f.read()
     page = page.replace("@@ROBOTO@@", woff("fonts/RobotoCondensed-Bold.ttf", LATIN + CYRILLIC + SIGNS))
     page = page.replace("@@SAIRA@@", woff("fonts/Saira-BlackItalic.ttf", LATIN))
+    page = page.replace("@@DIGITS@@", digits("fonts/Saira-BlackItalic.ttf"))
     page = page.replace("@@ELEPHANT@@", elephant())
     with open("editor/editor.html", "w", encoding="utf8", newline="\n") as f:
         f.write(page)
