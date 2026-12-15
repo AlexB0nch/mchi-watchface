@@ -104,6 +104,7 @@ monkeydo bin/mchi-epix2.prg epix2
 (`resources-416`), Epix Pro 51 мм — 454×454 (`resources-454`). Скриптам нужен Python и Pillow.
 
 Где брать идеи и чужой код: [docs/inspiration.md](docs/inspiration.md).
+Макеты, из которых выбирали дизайн: [первый раунд](docs/concepts/round1.png), [второй раунд](docs/concepts/round2.png).
 
 ## Лицензии
 
