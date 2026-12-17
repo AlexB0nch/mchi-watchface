@@ -217,18 +217,32 @@ class MchiRoad {
             // Вверху дорога уходит вдаль, поэтому герой там меньше и не закрывает дату.
             var far = here[1] / _w;
             var size = far >= 0.45 ? 1.0 : 0.6 + 0.4 * (far > 0.1 ? far - 0.1 : 0) / 0.35;
+            if (!(dc has :drawBitmap2) || !(Graphics has :AffineTransform)) {
+                size = 1.0;
+            }
             var w = hero.getWidth() * size;
             var x = here[0] - w * 0.54;
             var y = here[1] - hero.getHeight() * size * 0.55;
             if (far > 0.40 && far < 0.60 && x + w > _w * 0.579) {
                 x = _w * 0.579 - w;
             }
-            if (size == 1.0) {
-                dc.drawBitmap(x, y, hero);
-            } else {
-                var t = new Graphics.AffineTransform();
-                t.scale(size, size);
-                dc.drawBitmap2(x, y, hero, { :transform => t, :filterMode => Graphics.FILTER_MODE_BILINEAR });
+            var drawn = false;
+            if (size != 1.0 && (dc has :drawBitmap2) && (Graphics has :AffineTransform)) {
+                try {
+                    var t = new Graphics.AffineTransform();
+                    t.scale(size, size);
+                    dc.drawBitmap2(x, y, hero, { :transform => t, :filterMode => Graphics.FILTER_MODE_BILINEAR });
+                    drawn = true;
+                } catch (ex) {
+                }
+            }
+            if (!drawn) {
+                var uw = hero.getWidth();
+                var ux = here[0] - uw * 0.54;
+                if (far > 0.40 && far < 0.60 && ux + uw > _w * 0.579) {
+                    ux = _w * 0.579 - uw;
+                }
+                dc.drawBitmap(ux, here[1] - hero.getHeight() * 0.55, hero);
             }
         }
     }

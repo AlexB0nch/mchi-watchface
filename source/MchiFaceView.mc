@@ -110,20 +110,35 @@ class MchiFaceView extends WatchUi.WatchFace {
     }
 
     private function vector(height, fallback) {
-        var f = Graphics.getVectorFont({
-            :face => ["RobotoCondensedBold", "RobotoCondensedRegular"],
-            :size => (height + 0.5).toNumber()
-        });
-        return f != null ? f : fallback;
+        if (Graphics has :getVectorFont) {
+            var f = Graphics.getVectorFont({
+                :face => ["RobotoCondensedBold", "RobotoCondensedRegular", "RobotoRegular"],
+                :size => (height + 0.5).toNumber()
+            });
+            if (f != null) {
+                return f;
+            }
+        }
+        return fallback;
     }
 
-    // Шрифт по высоте строки, из запаса.
+    // Шрифт по высоте строки, из запаса. На часах без векторных шрифтов — ближайший системный.
     private function fontOf(height) {
         var key = (height + 0.5).toNumber();
         if (!_fonts.hasKey(key)) {
-            _fonts.put(key, vector(key, Graphics.FONT_XTINY));
+            _fonts.put(key, vector(key, systemFont(key)));
         }
         return _fonts.get(key);
+    }
+
+    private function systemFont(height) {
+        var list = [Graphics.FONT_LARGE, Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY];
+        for (var i = 0; i < list.size(); i++) {
+            if (Graphics.getFontHeight(list[i]) <= height) {
+                return list[i];
+            }
+        }
+        return Graphics.FONT_XTINY;
     }
 
     // ------------------------------------------------------------------
@@ -177,7 +192,9 @@ class MchiFaceView extends WatchUi.WatchFace {
         var s = split(WatchUi.loadResource(ru ? Rez.Strings.FaceRu : Rez.Strings.FaceEn), "|");
         _str = {
             :sloganTop => s[0], :sloganBottom => s[1], :rest => s[2],
-            :km => s[3], :mi => s[4], :day => s[8]
+            :km => s[3], :mi => s[4], :day => s[8],
+            :connecting => s[9], :badCode => s[10], :offline => s[11],
+            :revoked => s[12], :rateLimit => s[13]
         };
         _captions = split(s[5], ",");
         _days = split(s[6], ",");
@@ -203,7 +220,9 @@ class MchiFaceView extends WatchUi.WatchFace {
     // ------------------------------------------------------------------
 
     function onUpdate(dc as Dc) as Void {
-        dc.setAntiAlias(true);
+        if (dc has :setAntiAlias) {
+            dc.setAntiAlias(true);
+        }
         var clock = System.getClockTime();
         var hm = timeStrings(clock);
 
@@ -215,7 +234,7 @@ class MchiFaceView extends WatchUi.WatchFace {
         var feed = freshFeed();
         var level = System.getSystemStats().battery;
         drawScene(dc, weekProgress(feed), hm, level);
-        if (_showSlogan && _sloganFont != null) {
+        if (_showSlogan && _sloganFont != null && (dc has :drawRadialText)) {
             drawSlogan(dc);
         }
         drawLeft(dc, clock, feed);
@@ -235,7 +254,9 @@ class MchiFaceView extends WatchUi.WatchFace {
                     _scene = Graphics.createBufferedBitmap({ :width => _w, :height => _w }).get();
                 }
                 var sdc = _scene.getDc();
-                sdc.setAntiAlias(true);
+                if (sdc has :setAntiAlias) {
+                    sdc.setAntiAlias(true);
+                }
                 paintScene(sdc, frac, hm, level);
             } catch (ex) {
                 _scene = null;   // не хватило графической памяти — рисуем прямо на экран
@@ -294,9 +315,23 @@ class MchiFaceView extends WatchUi.WatchFace {
         var x = _w * MchiTheme.X_DATE;
         var info = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         var day = weekday(info);
+        var dm = dayMonth(info);
         var font = dc.getTextWidthInPixels(day, _large) > _w * MchiTheme.DATE_WIDTH ? _medium : _large;
-        put(dc, x, _w * MchiTheme.Y_WEEKDAY, font, day, MchiTheme.WHITE, CENTER);
-        put(dc, x, _w * MchiTheme.Y_DATE, _medium, dayMonth(info), MchiTheme.TEXT_2, CENTER);
+        var yDay = _w * MchiTheme.Y_WEEKDAY;
+        var yDate = _w * MchiTheme.Y_DATE;
+        var half = dc.getTextWidthInPixels(day, font) / 2;
+        var dmHalf = dc.getTextWidthInPixels(dm, _medium) / 2;
+        var limit = _road.edge(yDate, -1) - _w * 0.016;
+        if (x + half > limit) {
+            font = _medium;
+            half = dc.getTextWidthInPixels(day, font) / 2;
+        }
+        if (dmHalf > half) {
+            half = dmHalf;
+        }
+        var cx = x + half > limit ? limit - half : x;
+        put(dc, cx, yDay, font, day, MchiTheme.WHITE, CENTER);
+        put(dc, cx, yDate, _medium, dm, MchiTheme.TEXT_2, CENTER);
         for (var i = 0; i < 2; i++) {
             drawField(dc, i, clock, feed);
         }
@@ -619,18 +654,83 @@ class MchiFaceView extends WatchUi.WatchFace {
         ], 0.104);
     }
 
-    // Низ: число заряда рядом с полосой и mchi.site по краю.
+    // Низ: число заряда рядом с полосой и mchi.site (или состояние подключения) по краю.
     private function drawBottom(dc, level) {
         var ink = _night ? MchiTheme.WHITE : MchiTheme.INK_900;
         var y = _w * MchiTheme.Y_BATTERY;
         var span = rightSpan(y, _w * 0.085);
         span[0] += _w * 0.062;
         row(dc, "bat", y, [[TEXT, level.format("%d") + "%", 1.0, ink]], 0.141, span);
-        if (_siteFont != null) {
-            dc.setColor(_night ? _accent : ink, Graphics.COLOR_TRANSPARENT);
-            dc.drawRadialText(_w / 2, _w / 2, _siteFont, "mchi.site", CENTER, MchiTheme.SITE_ANGLE,
+
+        var st = edgeStatus();
+        var color = _night ? (st[1] ? MchiTheme.YELLOW : _accent) : ink;
+        if (_siteFont != null && (dc has :drawRadialText)) {
+            var font = _siteFont;
+            var w = dc.getTextWidthInPixels(st[0], font);
+            var maxW = _w * 0.37;
+            if (w > maxW) {
+                font = fontOf(_w * MchiTheme.SIZE_SITE * maxW / w);
+            }
+            dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+            dc.drawRadialText(_w / 2, _w / 2, font, st[0], CENTER, MchiTheme.SITE_ANGLE,
                 _w * MchiTheme.SITE_RADIUS, Graphics.RADIAL_TEXT_DIRECTION_COUNTER_CLOCKWISE);
+        } else {
+            put(dc, _w * 0.53, _w * 0.880, Graphics.FONT_XTINY,
+                shorten(dc, st[0], Graphics.FONT_XTINY, _w * 0.31), color, LEFT);
         }
+    }
+
+    // Строка по нижнему краю: [текст, ошибка]. Когда всё хорошо или без подключения — mchi.site.
+    private function edgeStatus() {
+        if (_demo) {
+            return ["mchi.site", false];
+        }
+        var code = MchiPair.cleanCode(Application.Properties.getValue("MchiCode"));
+        if (code.length() > 0) {
+            if (!MchiPair.isValidCode(code)) {
+                return [_str[:badCode], true];
+            }
+            var auth = Application.Storage.getValue("mchiAuth");
+            if (!(auth instanceof Dictionary) || !code.equals(auth["code"])) {
+                return [_str[:connecting], false];
+            }
+            if (auth["revoked"] == true) {
+                return [_str[:revoked], true];
+            }
+            var err = auth["err"];
+            if (err == 404) {
+                return [_str[:badCode], true];
+            }
+            if (err == 429) {
+                return [_str[:rateLimit], true];
+            }
+            if (err != null) {
+                return [_str[:offline], true];
+            }
+            return feedStatusLabel();
+        }
+        if (MchiPair.hasLegacy()) {
+            return feedStatusLabel();
+        }
+        return ["mchi.site", false];
+    }
+
+    private function feedStatusLabel() {
+        var st = Application.Storage.getValue("mchiStatus");
+        if (!(st instanceof Dictionary) || st["code"] == null) {
+            var feed = Application.Storage.getValue("mchi");
+            if (feed instanceof Dictionary && feed["code"] == 200) {
+                return ["mchi.site", false];
+            }
+            return [_str[:connecting], false];
+        }
+        if (st["code"] == 401) {
+            return [_str[:revoked], true];
+        }
+        if (st["code"] != 200) {
+            return [_str[:offline], true];
+        }
+        return ["mchi.site", false];
     }
 
     // Средний цвет зелёного слоя: от него считается непройденная часть полосы заряда.
@@ -804,10 +904,20 @@ class MchiFaceView extends WatchUi.WatchFace {
         put(dc, x, y, _aodFont, hm[0] + ":" + hm[1], MchiTheme.MUTED, CENTER);
         if (_hero != null) {
             // Герой здесь меньше: вместе с датой всё должно уложиться в лимит Garmin.
-            var t = new Graphics.AffineTransform();
-            t.scale(0.7, 0.7);
-            dc.drawBitmap2(x - _hero.getWidth() * 0.35, y + _w * 0.095, _hero,
-                { :transform => t, :filterMode => Graphics.FILTER_MODE_BILINEAR });
+            var drawn = false;
+            if ((dc has :drawBitmap2) && (Graphics has :AffineTransform)) {
+                try {
+                    var t = new Graphics.AffineTransform();
+                    t.scale(0.7, 0.7);
+                    dc.drawBitmap2(x - _hero.getWidth() * 0.35, y + _w * 0.095, _hero,
+                        { :transform => t, :filterMode => Graphics.FILTER_MODE_BILINEAR });
+                    drawn = true;
+                } catch (ex) {
+                }
+            }
+            if (!drawn) {
+                dc.drawBitmap(x - _hero.getWidth() / 2, y + _w * 0.085, _hero);
+            }
         }
     }
 

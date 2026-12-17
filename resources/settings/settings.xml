@@ -131,10 +131,7 @@
     <setting propertyKey="@Properties.DemoData" title="@Strings.SDemo">
         <settingConfig type="boolean"/>
     </setting>
-    <setting propertyKey="@Properties.MchiFeedUrl" title="@Strings.SFeedUrl" prompt="@Strings.SFeedUrlPrompt">
-        <settingConfig type="alphaNumeric"/>
-    </setting>
-    <setting propertyKey="@Properties.MchiToken" title="@Strings.SToken" prompt="@Strings.STokenPrompt">
+    <setting propertyKey="@Properties.MchiCode" title="@Strings.SCode" prompt="@Strings.SCodePrompt">
         <settingConfig type="alphaNumeric"/>
     </setting>
 </settings>

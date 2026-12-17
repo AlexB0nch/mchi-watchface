@@ -5,9 +5,11 @@ Garmin не умеет TTF на часах, поэтому цифры време
 в картинку-атлас. Скрипт берёт любой TTF и делает шрифт нужной высоты.
 
 Пример:
-    python tools/make_font.py fonts/Saira-BlackItalic.ttf 96 resources-416/fonts/time
+    python tools/make_font.py fonts/Saira-BlackItalic.ttf 83 resources-360/fonts/time
     python tools/make_font.py fonts/Saira-BlackItalic.ttf 90 resources-390/fonts/time
+    python tools/make_font.py fonts/Saira-BlackItalic.ttf 96 resources-416/fonts/time
     python tools/make_font.py fonts/Saira-BlackItalic.ttf 105 resources-454/fonts/time
+    python tools/make_font.py fonts/Saira-BlackItalic.ttf 108 resources-466/fonts/time
 
 Аргументы: путь к TTF, высота цифр в пикселях, путь вывода без расширения.
 Опционально --chars "0123456789" и --spacing 4.

@@ -1,0 +1,9 @@
+<fonts>
+    <!-- Цифры времени: Saira Black Italic, в Always On более тонкий SemiBold Italic. Пересобрать: tools/make_font.py -->
+    <font id="TimeFont" filename="time.fnt" antialias="true" filter="0123456789"/>
+    <font id="AodFont" filename="aod.fnt" antialias="true" filter="0123456789:"/>
+    <!-- Значки трёх размеров, буквы A–V. Пересобрать: tools/make_icons.py -->
+    <font id="IconsS" filename="icons_s.fnt" antialias="true"/>
+    <font id="IconsM" filename="icons_m.fnt" antialias="true"/>
+    <font id="IconsL" filename="icons_l.fnt" antialias="true"/>
+</fonts>

@@ -24,6 +24,12 @@ FACE = [
     ("JANUARY,FEBRUARY,MARCH,APRIL,MAY,JUNE,JULY,AUGUST,SEPTEMBER,OCTOBER,NOVEMBER,DECEMBER",
      "ЯНВАРЯ,ФЕВРАЛЯ,МАРТА,АПРЕЛЯ,МАЯ,ИЮНЯ,ИЮЛЯ,АВГУСТА,СЕНТЯБРЯ,ОКТЯБРЯ,НОЯБРЯ,ДЕКАБРЯ"),
     ("d", "дн"),
+    # состояния подключения по нижнему краю (вместо mchi.site)
+    ("connecting", "подключаюсь"),
+    ("bad code", "код не подошёл"),
+    ("no connection", "нет связи"),
+    ("token revoked", "токен отозван"),
+    ("too many tries", "много попыток"),
 ]
 FACE_EN = "|".join(f[0] for f in FACE)
 FACE_RU = "|".join(f[1] for f in FACE)
@@ -42,10 +48,8 @@ S = [
     ("SBlock3", "Lower block", "Нижний блок"),
     ("SSlogan", "Slogan around the edge", "Слоган по краю"),
     ("SDemo", "Demo MCHI data", "Демо-данные МЧИ"),
-    ("SFeedUrl", "mchi.site feed URL", "Адрес фида mchi.site"),
-    ("SFeedUrlPrompt", "https://mchi.site/api/watch/today", "https://mchi.site/api/watch/today"),
-    ("SToken", "mchi.site watch token", "Токен часов mchi.site"),
-    ("STokenPrompt", "From mchi.site settings", "Из настроек на mchi.site"),
+    ("SCode", "Code from mchi.site", "Код с mchi.site"),
+    ("SCodePrompt", "8 characters from mchi.site", "8 символов с mchi.site"),
 ]
 
 COLORS = [("ColorLime", "Lime", "Лайм"), ("ColorCyan", "Cyan", "Бирюза"), ("ColorMagenta", "Magenta", "Маджента"),
@@ -109,7 +113,7 @@ def main():
         lst("AccentColor", "SAccent", COLORS), lst("RoadColor", "SRoad", COLORS), boolean("Gradients", "SGradients"),
         lst("BgStyle", "SBg", BG), lst("TimeFontStyle", "SFont", FONT),
         boolean("ShowSlogan", "SSlogan"), boolean("DemoData", "SDemo"),
-        text("MchiFeedUrl", "SFeedUrl", "SFeedUrlPrompt"), text("MchiToken", "SToken", "STokenPrompt"),
+        text("MchiCode", "SCode", "SCodePrompt"),
     ]
     open("resources/settings/settings.xml", "w", encoding="utf-8", newline="\n").write(
         "<settings>\n" + "\n".join(parts) + "\n</settings>\n")
