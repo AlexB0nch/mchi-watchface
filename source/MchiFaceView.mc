@@ -82,7 +82,7 @@ class MchiFaceView extends WatchUi.WatchFace {
     private var _roadStops = MchiTheme.NEON;
     private var _gradient = true;
     private var _bg = 0x000000;
-    private var _blocks = [0, 0, 0];
+    private var _blocks = [1, 0, 0];
     private var _fields = [F_RACE_DAYS, F_STRESS];
     private var _showSlogan = true;
     private var _demo = false;
@@ -160,7 +160,7 @@ class MchiFaceView extends WatchUi.WatchFace {
             : [[0.0, pick(MchiTheme.ACCENTS, road)], [1.0, pick(MchiTheme.ACCENTS_TO, road)]];
         _gradient = readBool("Gradients", true);
         _bg = pick(MchiTheme.BACKGROUNDS, readNumber("BgStyle", 0));
-        _blocks = [readNumber("Block1", 0), readNumber("Block2", 0), readNumber("Block3", 0)];
+        _blocks = [readNumber("Block1", 1), readNumber("Block2", 0), readNumber("Block3", 0)];
         _fields = [readNumber("Field1", F_RACE_DAYS), readNumber("Field2", F_STRESS)];
         _showSlogan = readBool("ShowSlogan", true);
         _demo = readBool("DemoData", false);
@@ -456,7 +456,8 @@ class MchiFaceView extends WatchUi.WatchFace {
     private function drawTop(dc, feed) {
         var hr = _demo ? 62 : MchiData.heartRate();
         var sky = _demo ? [MchiIcon.SNOW, "–3°"] : MchiData.weather();
-        if (_blocks[0] == 0) {
+        // «Тренировка и погода» без плана на сегодня показывает пульс: так блок не пустует без mchi.site.
+        if (_blocks[0] == 0 || (_blocks[0] == 1 && !hasWorkout(feed))) {
             drawSpark(dc);
             var parts = [[TEXT, hr != null ? hr.toString() : "--", 1.0, MchiTheme.PULSE]];
             if (sky != null) {
@@ -486,10 +487,14 @@ class MchiFaceView extends WatchUi.WatchFace {
         parts.add([TEXT, sky[1], 1.0, MchiTheme.WHITE]);
     }
 
+    private function hasWorkout(feed) {
+        return feed != null && (feed["title"] != null || feed["rest"] == true);
+    }
+
     // Тренировка дня в две строки: «Интервалы» и крупно «6×800 Z4».
     // Название с mchi.site приходит как «Лёгкий бег · 8 км», подробности — «Z2 · 45 мин».
     private function drawWorkout(dc, feed) {
-        if (feed == null || (feed["title"] == null && feed["rest"] != true)) {
+        if (!hasWorkout(feed)) {
             right(dc, "title", MchiTheme.Y_TITLE, [[TEXT, _captions[F_STEPS], 1.0, MchiTheme.WHITE]], 0.062);
             right(dc, "work", MchiTheme.Y_WORKOUT, [[TEXT, stepsText(), 1.0, _accent]], 0.104);
             return;
