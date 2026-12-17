@@ -82,6 +82,12 @@ Supported watches (round AMOLED, Connect IQ 3.4+):
 - Instinct 3 AMOLED (45 / 50 mm)
 - D2 Air X10, D2 Mach 1, D2 Mach 2, D2 Mach 2 Pro
 
+## Что нового в 1.3.1 (What's New)
+
+Тренировка дня теперь сразу видна в верхнем блоке. Если плана на сегодня нет, там пульс с графиком и погода.
+
+Today's workout now shows in the top block by default. With no workout for today, it shows heart rate with a graph and weather.
+
 ## Что нового в 1.3.0 (What's New)
 
 Поддержка 50 круглых AMOLED-моделей Garmin (Forerunner, fēnix E/8/9, Epix, Venu, vívoactive, MARQ, Approach, Descent, Instinct 3 AMOLED, D2 с экранами 360–466 пикселей), быстрое подключение к mchi.site коротким 8-значным кодом и показ статуса связи по краю экрана.
@@ -119,8 +125,8 @@ language choice, gradients, mchi.site along the edge.
 
 ```powershell
 # Открытая версия (загружать без галочки Beta App):
-monkeyc -e -f monkey.jungle -o bin/MchiPulse-1.3.0.iq -y <путь к developer_key.der>
+monkeyc -e -f monkey.jungle -o bin/MchiPulse-1.3.1.iq -y <путь к developer_key.der>
 
 # Бета-версия (загружать на страницу беты с галочкой Beta App):
-monkeyc -e -f beta.jungle -o bin/MchiPulse-1.3.0-beta.iq -y <путь к developer_key.der>
+monkeyc -e -f beta.jungle -o bin/MchiPulse-1.3.1-beta.iq -y <путь к developer_key.der>
 ```

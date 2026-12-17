@@ -16,7 +16,7 @@ import os
 import sys
 import xml.etree.ElementTree as ET
 
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 MIN_API = "3.4.0"
 
 OPEN_ID = "0c184ef1bb434de79e70764b8538bc2f"

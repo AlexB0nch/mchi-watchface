@@ -3,7 +3,7 @@
     <property id="Language" type="number">0</property>
     <property id="Style" type="number">0</property>
     <property id="Hero" type="number">0</property>
-    <property id="Block1" type="number">0</property>
+    <property id="Block1" type="number">1</property>
     <property id="Block2" type="number">0</property>
     <property id="Block3" type="number">0</property>
     <property id="Field1" type="number">16</property>
