@@ -1,7 +1,7 @@
 <strings>
     <string id="AppName">MCHI Pulse</string>
-    <string id="FaceEn">TOO SLOW TO WIN|TOO STUBBORN TO QUIT|Rest day|km|mi|-,bpm,steps,kcal,body,stress,battery,km,floors,active,recovery h,temp,alerts,ready,sec,km / week,race,score|SUNDAY,MONDAY,TUESDAY,WEDNESDAY,THURSDAY,FRIDAY,SATURDAY|JANUARY,FEBRUARY,MARCH,APRIL,MAY,JUNE,JULY,AUGUST,SEPTEMBER,OCTOBER,NOVEMBER,DECEMBER|d|connecting|bad code|no connection|token revoked|too many tries</string>
-    <string id="FaceRu">СЛИШКОМ МЕДЛЕННЫЙ, ЧТОБЫ ПОБЕДИТЬ|СЛИШКОМ УПРЯМЫЙ, ЧТОБЫ БРОСИТЬ|Отдых|км|ми|-,пульс,шагов,ккал,body,стресс,заряд,км,этажей,актив.,ч восст.,темп.,уведом.,готов,сек,км / нед,старт,оценка|ВОСКРЕСЕНЬЕ,ПОНЕДЕЛЬНИК,ВТОРНИК,СРЕДА,ЧЕТВЕРГ,ПЯТНИЦА,СУББОТА|ЯНВАРЯ,ФЕВРАЛЯ,МАРТА,АПРЕЛЯ,МАЯ,ИЮНЯ,ИЮЛЯ,АВГУСТА,СЕНТЯБРЯ,ОКТЯБРЯ,НОЯБРЯ,ДЕКАБРЯ|дн|подключаюсь|код не подошёл|нет связи|токен отозван|много попыток</string>
+    <string id="FaceEn">TOO SLOW TO WIN|TOO STUBBORN TO QUIT|Rest day|km|mi|-,bpm,steps,kcal,body,stress,battery,km,floors,active,recovery h,temp,alerts,ready,sec,km / week,race,score|SUNDAY,MONDAY,TUESDAY,WEDNESDAY,THURSDAY,FRIDAY,SATURDAY|JANUARY,FEBRUARY,MARCH,APRIL,MAY,JUNE,JULY,AUGUST,SEPTEMBER,OCTOBER,NOVEMBER,DECEMBER|d|connecting|bad code|no connection|token revoked|too many tries|SUN,MON,TUE,WED,THU,FRI,SAT</string>
+    <string id="FaceRu">СЛИШКОМ МЕДЛЕННЫЙ, ЧТОБЫ ПОБЕДИТЬ|СЛИШКОМ УПРЯМЫЙ, ЧТОБЫ БРОСИТЬ|Отдых|км|ми|-,пульс,шагов,ккал,body,стресс,заряд,км,этажей,актив.,ч восст.,темп.,уведом.,готов,сек,км / нед,старт,оценка|ВОСКРЕСЕНЬЕ,ПОНЕДЕЛЬНИК,ВТОРНИК,СРЕДА,ЧЕТВЕРГ,ПЯТНИЦА,СУББОТА|ЯНВАРЯ,ФЕВРАЛЯ,МАРТА,АПРЕЛЯ,МАЯ,ИЮНЯ,ИЮЛЯ,АВГУСТА,СЕНТЯБРЯ,ОКТЯБРЯ,НОЯБРЯ,ДЕКАБРЯ|дн|подключаюсь|код не подошёл|нет связи|токен отозван|много попыток|ВС,ПН,ВТ,СР,ЧТ,ПТ,СБ</string>
     <string id="SLanguage">Language / Язык</string>
     <string id="SGradients">Gradients</string>
     <string id="SAccent">Main color</string>

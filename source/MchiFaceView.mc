@@ -62,6 +62,7 @@ class MchiFaceView extends WatchUi.WatchFace {
     private var _str = {};
     private var _captions = [];
     private var _days = [];
+    private var _shortDays = [];
     private var _months = [];
 
     // Фон, время и дорога меняются раз в минуту, поэтому рисуются один раз в память
@@ -112,9 +113,13 @@ class MchiFaceView extends WatchUi.WatchFace {
     private function vector(height, fallback) {
         if (Graphics has :getVectorFont) {
             var f = Graphics.getVectorFont({
-                :face => ["RobotoCondensedBold", "RobotoCondensedRegular", "RobotoRegular"],
+                :face => ["RobotoCondensedBold", "RobotoCondensedRegular"],
                 :size => (height + 0.5).toNumber()
             });
+            if (f == null) {
+                // Venu 3: есть только обычный Roboto, он шире узкого, поэтому берём его мельче.
+                f = Graphics.getVectorFont({ :face => ["RobotoRegular"], :size => (height * 0.88 + 0.5).toNumber() });
+            }
             if (f != null) {
                 return f;
             }
@@ -199,6 +204,7 @@ class MchiFaceView extends WatchUi.WatchFace {
         _captions = split(s[5], ",");
         _days = split(s[6], ",");
         _months = split(s[7], ",");
+        _shortDays = split(s[14], ",");
     }
 
     private function readNumber(key, def) {
@@ -316,25 +322,46 @@ class MchiFaceView extends WatchUi.WatchFace {
         var info = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         var day = weekday(info);
         var dm = dayMonth(info);
-        var font = dc.getTextWidthInPixels(day, _large) > _w * MchiTheme.DATE_WIDTH ? _medium : _large;
         var yDay = _w * MchiTheme.Y_WEEKDAY;
         var yDate = _w * MchiTheme.Y_DATE;
+        var limit = _road.edge(yDate, -1) - _w * 0.016;
+        var wide = dc.getTextWidthInPixels(day, _large);
+        var font = wide > _w * MchiTheme.DATE_WIDTH || x + wide / 2 > limit ? _medium : _large;
+        // Системные шрифты шире: что не помещается между краем экрана и дорогой, пишем коротко.
+        var left = leftEdge(dc, yDay, font);
+        if (dc.getTextWidthInPixels(day, font) > limit - left) {
+            font = _medium;
+            left = leftEdge(dc, yDay, font);
+            if (dc.getTextWidthInPixels(day, font) > limit - left) {
+                day = _shortDays[(info.day_of_week - 1) % 7];
+            }
+        }
+        var leftDate = leftEdge(dc, yDate, _medium);
+        if (dc.getTextWidthInPixels(dm, _medium) > limit - leftDate) {
+            dm = info.day + " " + _months[(info.month - 1) % 12].substring(0, 3);
+        }
         var half = dc.getTextWidthInPixels(day, font) / 2;
         var dmHalf = dc.getTextWidthInPixels(dm, _medium) / 2;
-        var limit = _road.edge(yDate, -1) - _w * 0.016;
-        if (x + half > limit) {
-            font = _medium;
-            half = dc.getTextWidthInPixels(day, font) / 2;
+        var max = half > dmHalf ? half : dmHalf;
+        var cx = x + max > limit ? limit - max : x;
+        if (cx - half < left) {
+            cx = left + half;
         }
-        if (dmHalf > half) {
-            half = dmHalf;
+        if (cx - dmHalf < leftDate) {
+            cx = leftDate + dmHalf;
         }
-        var cx = x + half > limit ? limit - half : x;
         put(dc, cx, yDay, font, day, MchiTheme.WHITE, CENTER);
         put(dc, cx, yDate, _medium, dm, MchiTheme.TEXT_2, CENTER);
         for (var i = 0; i < 2; i++) {
             drawField(dc, i, clock, feed);
         }
+    }
+
+    // Левый край экрана (или слогана, если он есть) на высоте верха строки.
+    private function leftEdge(dc, y, font) {
+        var up = _w / 2 - y + dc.getFontHeight(font) * 0.36;
+        var r = _w * (_showSlogan && _sloganFont != null ? 0.460 : 0.488);
+        return _w / 2 - Math.sqrt(r * r - up * up);
     }
 
     private function weekday(info) {

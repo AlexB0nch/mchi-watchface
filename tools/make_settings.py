@@ -30,6 +30,8 @@ FACE = [
     ("no connection", "нет связи"),
     ("token revoked", "токен отозван"),
     ("too many tries", "много попыток"),
+    # дни недели коротко: для часов, где шрифт шире и полное слово не помещается
+    ("SUN,MON,TUE,WED,THU,FRI,SAT", "ВС,ПН,ВТ,СР,ЧТ,ПТ,СБ"),
 ]
 FACE_EN = "|".join(f[0] for f in FACE)
 FACE_RU = "|".join(f[1] for f in FACE)
